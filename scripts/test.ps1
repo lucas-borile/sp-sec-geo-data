@@ -1,4 +1,4 @@
-﻿param([switch]$Mobile, [switch]$Capture, [switch]$Incidents, [switch]$Http, [switch]$Analysis)
+param([switch]$Mobile, [switch]$Capture, [switch]$Incidents, [switch]$Http, [switch]$Analysis,[string]$BaseUri='http://127.0.0.1:8787/')
 $ErrorActionPreference = 'Stop'
 $projectRoot = Split-Path -Parent $PSScriptRoot
 & (Join-Path $PSScriptRoot 'build-data.ps1')
@@ -24,8 +24,8 @@ if ($Analysis) {
     $reportPath = Join-Path $testRoot "$label-browser.json"
     $capturePath = if ($Capture) { Join-Path $testRoot "$label.png" } else { '' }
 }
-if ($Http -and -not $Incidents) { $uri = 'http://127.0.0.1:8787/index.html?' + $(if ($Analysis) { 'analysistest=1' } else { 'explorertest=1' }) }
-if ($Http -and $Incidents) { $uri = 'http://127.0.0.1:8787/index.html?incidenttest=1' }
+if ($Http -and -not $Incidents) { $uri = $BaseUri.TrimEnd('/')+'/index.html?' + $(if ($Analysis) { 'analysistest=1' } else { 'explorertest=1' }) }
+if ($Http -and $Incidents) { $uri = $BaseUri.TrimEnd('/')+'/index.html?incidenttest=1' }
 & (Join-Path $PSScriptRoot 'browser-check.ps1') -PageUri $uri -Profile $profile -ReportPath $reportPath -ScreenshotPath $capturePath -Width $width -Height $height
 $report = Get-Content -LiteralPath $reportPath -Raw -Encoding UTF8 | ConvertFrom-Json
 if ($report.status -ne 'passed') { throw ($report | ConvertTo-Json -Depth 8) }

@@ -46,7 +46,7 @@ try {
     Invoke-Cdp 'Network.setBlockedURLs' @{urls=@('https://tile.openstreetmap.org/*')} | Out-Null
     Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{source="window.__smokeErrors=[];window.addEventListener('error',e=>{if(e.message)window.__smokeErrors.push(e.message)});window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push(String(e.reason)));"} | Out-Null
     Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = $Width; height = $Height; deviceScaleFactor = 1; mobile = ($Width -lt 680) } | Out-Null
-    Invoke-Cdp 'Page.navigate' @{ url = $PageUri } | Out-Null
+    $navigation=Invoke-Cdp 'Page.navigate' @{ url = $PageUri }
     $expression = @'
 new Promise((resolve, reject) => {
   let attempts = 0;
@@ -91,6 +91,7 @@ new Promise((resolve, reject) => {
 })()
 '@
     }
+    if($navigation.errorText){$expression='Promise.reject(new Error('+(("Navigation failed: "+$navigation.errorText) | ConvertTo-Json -Compress)+'))'}
     $result = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expression; awaitPromise = $true; returnByValue = $true } -TimeoutSeconds 240
     if ($result.exceptionDetails) {
         $diagnostics=Invoke-Cdp 'Runtime.evaluate' @{expression="JSON.stringify({url:location.href,title:document.title,readyState:document.readyState,appReady:!!window.SPExplorer,testSuiteLoaded:typeof window.SPBrowserTests==='function',progress:window.__browserTestProgress||null,errors:window.__smokeErrors||[],failedLocalResources:performance.getEntriesByType('resource').filter(r=>new URL(r.name).origin===location.origin&&r.responseStatus>=400).map(r=>new URL(r.name).pathname)})";returnByValue=$true}

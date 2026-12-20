@@ -32,32 +32,8 @@ jobs:
           ./tests/security-data.ps1
           ./tests/incidents-data.ps1
           ./tests/neighborhoods-data.ps1
-      - name: Start local map server
-        run: |
-          New-Item -ItemType Directory -Force .server | Out-Null
-          Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+(Join-Path $PWD 'scripts/serve.ps1')+'"')) -WindowStyle Hidden -RedirectStandardOutput .server/stdout.log -RedirectStandardError .server/stderr.log
-          $ready = $false
-          for ($attempt=0; $attempt -lt 20; $attempt++) {
-            try { $reply=Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8787/; if ($reply.Headers['X-SP-GeoData'] -eq '1') { $ready=$true; break } } catch {}
-            Start-Sleep -Milliseconds 250
-          }
-          if (-not $ready) { throw 'Map server did not start.' }
-      - name: Desktop integration
-        run: ./scripts/test.ps1 -Http
-      - name: Mobile integration
-        run: ./scripts/test.ps1 -Http -Mobile
-      - name: Validate the staged Pages project site
-        run: |
-          $site=./scripts/build-pages.ps1
-          Start-Process powershell.exe -ArgumentList @('-NoProfile','-ExecutionPolicy','Bypass','-File',('"'+(Join-Path $PWD 'scripts/serve.ps1')+'"'),'-Port','8788','-RootPath',('"'+$site.Directory+'"'),'-MountPath','sp-sec-geo-data') -WindowStyle Hidden -RedirectStandardOutput .server/pages-stdout.log -RedirectStandardError .server/pages-stderr.log
-          $ready=$false
-          for ($attempt=0; $attempt -lt 20; $attempt++) {
-            try { $reply=Invoke-WebRequest -UseBasicParsing http://127.0.0.1:8788/sp-sec-geo-data/index.html; if($reply.StatusCode -eq 200){$ready=$true;break} } catch {}
-            Start-Sleep -Milliseconds 250
-          }
-          if(-not $ready){throw 'Staged Pages server did not start.'}
-          ./scripts/smoke.ps1 -BaseUri http://127.0.0.1:8788/sp-sec-geo-data/
-          ./scripts/smoke.ps1 -Mobile -BaseUri http://127.0.0.1:8788/sp-sec-geo-data/
+      - name: Browser integration and staged Pages site
+        run: ./scripts/test-ci.ps1
       # https://github.com/actions/upload-artifact
       - uses: actions/upload-artifact@v7
         if: always()
