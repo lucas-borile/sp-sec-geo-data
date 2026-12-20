@@ -200,7 +200,6 @@
 .timeline-meta { display:flex; justify-content:space-between; gap:10px; margin-top:8px; padding-top:9px; border-top:1px solid #ffffff0b; font-size:10px; color:var(--muted); }
 .timeline-meta .fine { font-size:10px; white-space:nowrap; }
 .has-drawer .timeline { display:none; }
-.map-hint { font-size:12px; left:396px; bottom:255px; }
 .map-legend { left:396px; bottom:280px; }
 @media(max-width:1150px) and (min-width:681px) {
   .search-dock,.place-card { width:320px; }

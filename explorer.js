@@ -40,7 +40,7 @@
   window.addEventListener('error', e => fail(new Error(e.message)));
   window.addEventListener('unhandledrejection', e => fail(e.reason instanceof Error ? e.reason : new Error(String(e.reason))));
 
-  const {map, streets, boundaries, areas, labels, pointsLayer, thematic, concentration, heatCanvas, heatContext, gridRenderer, nativeLayers, gridMapButton, municipalityLayers, layerState, setLayers} = SPMapScene({reduced, testing, http, message, toggleConcentration});
+  const {map, streets, boundaries, areas, labels, pointsLayer, thematic, concentration, heatCanvas, heatContext, gridRenderer, nativeLayers, gridMapButton, municipalityLayers, layerState, setLayers, closeHelpers} = SPMapScene({reduced, testing, http, message, toggleConcentration});
   function metricValue(r, key = state.metric) { return key === 'score' || demographic.has(key) ? r[key] : r.rates[key]; }
   function change(r) { return definitions.has(state.metric) ? A.change(previous.get(r.id)?.rates[state.metric], r.rates[state.metric]) : null; }
   function changeText(d) { return !d ? '—' : d.status === 'new' ? 'Base zero' : !A.valid(d.percent) ? 'Sem dados' : `${d.percent > 0 ? '+' : ''}${fmt(d.percent, 1)}%`; }
@@ -69,7 +69,7 @@
   }
   const municipalGeometry = L.geoJSON(D.geo, {pane: 'municipalities', bubblingMouseEvents: false, style: boundaryStyle, onEachFeature(feature, layer) {
     const id = String(feature.properties.codarea); municipalityLayers.set(id, layer);
-    layer.on('mouseover', () => { layer.bindTooltip(cityTip(id), {sticky: true, className: 'city-tip'}).openTooltip(); });
+    layer.bindTooltip(()=>cityTip(id), {sticky: true, className: 'city-tip'});
     layer.on('click', e => { if (state.city === id) pickAt(e); else selectCity(id).catch(fail); });
   }}).addTo(boundaries);
   function fitBounds(bounds, maxZoom = 13) {
@@ -87,6 +87,7 @@
     entries.forEach(([c, text]) => { const s = node('span', text), swatch = node('i'); swatch.style.background = c; s.prepend(swatch); box.append(s); });
   }
   function recalculate() {
+    closeHelpers();
     rows = A.rows(D, S, state.year, state.weight); byId = new Map(rows.map(r => [r.id, r]));
     previous = new Map(A.rows(D, S, state.year - 1, state.weight).map(r => [r.id, r]));
     municipalGeometry.setStyle(boundaryStyle); drawLegend(); renderPlace(); renderRanking(); renderComparison(); renderCorrelation();
@@ -187,6 +188,7 @@
   }
   async function selectCity(id, fit = true) {
     if (!cities.has(id)) return;
+    closeHelpers();
     window.dispatchEvent(new Event('sp:selection-start'));
     const version = ++areaVersion; state.city = id; state.cityIndex = cityIndex.get(id); state.area = null; state.areaType = null; state.bairro = -1;
     ++pickVersion; lastResult = null; boIds = []; $('bo-options').replaceChildren(); areaCollection = []; areas.clearLayers(); areas.addLayer(labels); labels.clearLayers();
@@ -204,22 +206,23 @@
     } catch (error) { if (version === areaVersion) { $('area-coverage').textContent = 'Malha indisponível. O filtro de bairro do BO continua disponível.'; message(error.message); } }
   }
   function selectArea(code, fit = true) {
+    closeHelpers();
     window.dispatchEvent(new Event('sp:selection-start'));
     state.area = areaCollection.find(f => areaCode(f) === String(code)) || null;
     state.areaType = state.area ? (state.area.properties.areaType || 'neighborhood') : null;
-    state.bairro = -1; $('bo-neighborhood').value = ''; ++pickVersion; lastResult = null; map.closePopup();
+    state.bairro = -1; $('bo-neighborhood').value = ''; ++pickVersion; lastResult = null;
     if (state.area && fit) fitBounds(L.geoJSON(state.area).getBounds(), 16);
     areaPolygons?.setStyle(areaStyle); renderPlace(); updateLabels(); requestRender();
   }
   function backToState() {
+    closeHelpers();
     ++areaVersion; ++pickVersion; state.city = null; state.cityIndex = -1; state.area = null; state.areaType = null; state.bairro = -1;
-    areaCollection = []; areaPolygons = null; areas.clearLayers(); areas.addLayer(labels); labels.clearLayers(); map.closePopup();
+    areaCollection = []; areaPolygons = null; areas.clearLayers(); areas.addLayer(labels); labels.clearLayers();
     $('bo-neighborhood').disabled = true; $('bo-neighborhood').value = ''; $('bo-neighborhood').placeholder = 'Selecione uma cidade';
     municipalGeometry.setStyle(boundaryStyle); renderPlace(); requestRender(); fitBounds(municipalGeometry.getBounds(), 8);
   }
   function renderPlace() {
     $('place-card').hidden = false;
-    $('map-hint').hidden = !!state.city;
     $('place-card').classList.toggle('state-summary',!state.city);
     $('place-stats').hidden=true;
     document.querySelector('.place-actions').hidden=!state.city;
@@ -353,7 +356,7 @@
   worker.onerror = e => {const error=new Error(e.message || 'Falha na camada de ocorrências.');workerClient.fail(error);renderBusy=false;dirty=false;fail(error);};
   async function ensurePeriod() { await incidentLoader.loadMonths(activeMonths()); requestRender(); }
   function setPeriod(start, end) {
-    state.start = start; state.end = end; ++pickVersion; map.closePopup(); lastResult = null;
+    state.start = start; state.end = end; ++pickVersion; closeHelpers(); lastResult = null;
     incidentLoader.setActive(activeMonths());
     $('period-start').value = start; $('period-end').value = end;
     $('period-start-label').textContent = monthText(months[start]); $('period-end-label').textContent = monthText(months[end]);
@@ -390,8 +393,8 @@
   map.on('click', pickAt);
   map.on('overlayadd overlayremove', event => {if(event.layer===concentration)updateGridMode();document.querySelector('.crime-legend').hidden=map.hasLayer(concentration)&&!map.hasLayer(pointsLayer);canvas.hidden = !map.hasLayer(pointsLayer); municipalGeometry.setStyle(boundaryStyle); drawLegend(); requestRender(); });
   $('toggle-concentration').onclick=toggleConcentration;
-  $('grid-size').onchange=()=>{++pickVersion;map.closePopup();clearHeatInspection();concentration.clearLayers();lastGrid=null;lastHeat=null;heatCanvas.hidden=true;requestRender();};
-  $('concentration-view').onchange=()=>{++pickVersion;map.closePopup();clearHeatInspection();concentration.clearLayers();lastGrid=null;lastHeat=null;heatCanvas.hidden=true;updateConcentrationControls();requestRender();};
+  $('grid-size').onchange=()=>{++pickVersion;closeHelpers();clearHeatInspection();concentration.clearLayers();lastGrid=null;lastHeat=null;heatCanvas.hidden=true;requestRender();};
+  $('concentration-view').onchange=()=>{++pickVersion;closeHelpers();clearHeatInspection();concentration.clearLayers();lastGrid=null;lastHeat=null;heatCanvas.hidden=true;updateConcentrationControls();requestRender();};
 
   // Search covers all municipalities and the loaded local boundary names.
   function closeSearch() { $('search-results').hidden = true; $('place-search').setAttribute('aria-expanded', 'false'); $('place-search').removeAttribute('aria-activedescendant'); searchPosition = -1; }
@@ -463,9 +466,9 @@
   $('state-view').onclick = backToState; $('close-place').onclick = () => { $('place-card').hidden=true; };
   $('place-details').onclick = () => { $('place-more').hidden = !$('place-more').hidden; $('place-details').setAttribute('aria-expanded', String(!$('place-more').hidden)); $('place-details').textContent = $('place-more').hidden ? 'Detalhes ↓' : 'Detalhes ↑'; };
   $('compare-add').onclick = () => { if (compared.has(state.city)) compared.delete(state.city); else if (compared.size < 4) compared.add(state.city); renderPlace(); renderComparison(); setDrawer('analysis-panel'); setTab('comparison'); };
-  $('nature-select').onchange = () => { state.nature = Number($('nature-select').value); ++pickVersion; map.closePopup(); filterBadge(); requestRender(); };
-  $('category-select').onchange=()=>{state.category=Number($('category-select').value);state.nature=-1;renderNatureChoices();++pickVersion;map.closePopup();filterBadge();requestRender();};
-  $('bo-neighborhood').onchange = () => { const q = normalize($('bo-neighborhood').value), id = boIds.find(id => id > 0 && normalize(B.bairros[id]) === q); if (q && id === undefined) { message('Escolha um bairro da lista de BOs carregados.'); return; } state.bairro = q ? id : -1; state.area = null; state.areaType = null; ++pickVersion; areaPolygons?.setStyle(areaStyle); updateLabels(); renderPlace(); filterBadge(); requestRender(); };
+  $('nature-select').onchange = () => { state.nature = Number($('nature-select').value); ++pickVersion; closeHelpers(); filterBadge(); requestRender(); };
+  $('category-select').onchange=()=>{state.category=Number($('category-select').value);state.nature=-1;renderNatureChoices();++pickVersion;closeHelpers();filterBadge();requestRender();};
+  $('bo-neighborhood').onchange = () => { const q = normalize($('bo-neighborhood').value), id = boIds.find(id => id > 0 && normalize(B.bairros[id]) === q); if (q && id === undefined) { message('Escolha um bairro da lista de BOs carregados.'); return; } closeHelpers(); state.bairro = q ? id : -1; state.area = null; state.areaType = null; ++pickVersion; areaPolygons?.setStyle(areaStyle); updateLabels(); renderPlace(); filterBadge(); requestRender(); };
   function filterBadge() { const count = Number(state.nature >= 0) + Number(state.bairro >= 0)+Number(state.category>=0); $('filter-count').hidden = !count; $('filter-count').textContent = count; }
   S.indicators.forEach(d => { const o = node('option', d.name + ' / 100 mil'); o.value = d.key; $('metric-select').append(o); });
   ['metric-select', 'year-select', 'view-select', 'minimum-population', 'lethal-weight'].forEach(id => $(id).oninput = () => {

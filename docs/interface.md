@@ -5,6 +5,7 @@ O mapa permanece na única tela da aplicação. A interface oferece quatro entra
 ## Explorar
 
 - Buscar uma cidade ou selecioná-la no mapa; o nome e o nível territorial ficam no cartão.
+- Um único card flutuante fica aberto por vez: abrir outro hover ou popup fecha o anterior. Trocar de cidade, bairro, período ou filtros fecha os detalhes antigos. Arrastar remove os cards de hover; o popup de uma célula continua disponível durante o redesenho do mapa.
 - Usar o seletor de bairros oficiais quando disponível. A busca por nomes da SSP é uma opção separada, aberta inicialmente onde falta malha.
 - Selecionar o tipo de ocorrência no cartão ou em Filtros. A composição também funciona como filtro, com remoção explícita e indicação do recorte ativo.
 - Escolher ano pelos atalhos ou meses pelos campos nativos e slider. Os atalhos continuam visíveis com datas personalizadas fechadas.

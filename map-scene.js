@@ -3,6 +3,24 @@ window.SPMapScene = function (options) {
   const {reduced, testing, http, message, toggleConcentration} = options;
   // The basemap stays visible beneath lightly painted analytical layers.
   const map = L.map('map', {zoomControl: false, minZoom: 5, maxZoom: 19, zoomAnimation: !reduced, fadeAnimation: !reduced});
+  function closeHelpers(keep=null,tooltipsOnly=false) {
+    const previous=[];
+    map.eachLayer(layer=>{
+      const tooltip=layer instanceof L.Tooltip&&!layer.options.permanent;
+      if(layer!==keep&&(tooltip||(!tooltipsOnly&&layer instanceof L.Popup)))previous.push(layer);
+    });
+    previous.forEach(layer=>layer.remove());
+  }
+  // Leaflet coordinates popups, but hover tooltips can otherwise remain on several layers.
+  map.on('tooltipopen',event=>closeHelpers(event.tooltip));
+  map.on('popupopen',event=>closeHelpers(event.popup));
+  map.on('tooltipclose popupclose',event=>{
+    const helper=event.tooltip||event.popup;
+    // Closed Leaflet overlays normally leave fading nodes behind for 200 ms.
+    if(helper instanceof L.Popup||!helper.options.permanent)helper.getElement()?.remove();
+  });
+  map.on('movestart',()=>closeHelpers(null,true));
+  map.on('zoomstart',()=>closeHelpers());
   map.createPane('municipalities').style.zIndex = 410;
   map.createPane('points').style.zIndex = 420;
   map.createPane('concentration').style.zIndex = 425;
@@ -37,5 +55,5 @@ window.SPMapScene = function (options) {
       if (config[name]) layer.addTo(map); else map.removeLayer(layer);
     }
   }
-  return {map, streets, boundaries, areas, labels, pointsLayer, thematic, concentration, heatCanvas, heatContext, gridRenderer, nativeLayers, gridMapButton, municipalityLayers, layerState, setLayers};
+  return {map, streets, boundaries, areas, labels, pointsLayer, thematic, concentration, heatCanvas, heatContext, gridRenderer, nativeLayers, gridMapButton, municipalityLayers, layerState, setLayers, closeHelpers};
 };
