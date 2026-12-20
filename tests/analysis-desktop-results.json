@@ -1,0 +1,84 @@
+{
+    "status":  "passed",
+    "viewport":  "1440,1100",
+    "browser":  "Microsoft Edge headless",
+    "checks":  [
+                   {
+                       "name":  "645 municípios e polígonos",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Coorte completa e pesos equilibrados",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Percentil preserva empates",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Base zero não gera crescimento infinito",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Ausência não vira zero",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Pearson perfeito",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Spearman com empates",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Série constante sem correlação",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Índice relativo ordena incidência",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Pesos equilibram e alteram classificação",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Hover mostra população e homicídios",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Ingrediente ausente impede nota",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Filtro não altera índice",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Variação usa taxa e anos completos",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Resumo contém população e homicídios",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Seleção atualiza município",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "CSV registra fonte e pesos",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Gráfico e ranking renderizados",
+                       "passed":  true
+                   },
+                   {
+                       "name":  "Sem rolagem horizontal",
+                       "passed":  true
+                   }
+               ],
+    "executedAt":  "2026-12-18T03:29:22.5228781Z"
+}

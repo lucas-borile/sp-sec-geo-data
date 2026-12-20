@@ -1,0 +1,506 @@
+{
+    "producer":  "SSP-SP",
+    "page":  "https://www.ssp.sp.gov.br/estatistica/consultas",
+    "startDate":  "2022-01-01",
+    "endDate":  "2026-10-31",
+    "buildId":  "20261218T025045912",
+    "dateField":  "DATA_OCORRENCIA_BO",
+    "geographyField":  "CD_IBGE",
+    "archives":  [
+                     2022,
+                     2023,
+                     2024,
+                     2025,
+                     2026
+                 ],
+    "latestYear":  2026,
+    "latestYearPartial":  true,
+    "monthCount":  58,
+    "coverageBasis":  "Último mês encontrado em MES_ESTATISTICA e ANO_ESTATISTICA, antes dos filtros de localização; não inferido apenas a partir dos pontos. Não certifica a completude da publicação.",
+    "record":  "Um BO por cidade/unidade elaboradora/ano/número, com naturezas combinadas em catálogo. Coordenadas e data conflitantes excluem o BO.",
+    "coverage":  "Arquivos estatísticos SSP de 2022 a 2026. Inclui registros tardios nos arquivos importados; não inclui arquivos posteriores ou futuras revisões. Não equivale a todos os crimes nem à estatística oficial de ocorrências.",
+    "location":  "Somente coordenadas publicadas, não nulas, não zero e dentro da caixa aproximada de SP: lat -25.4..-19.7, lon -53.2..-44.0. Sem geocodificação de coordenadas omitidas.",
+    "bairro":  "Nome informado no BO, normalizado por município para filtro textual; não é limite oficial.",
+    "districts":  "96 distritos da capital, GeoSampa, limites atuais da coleta; associação espacial retrospectiva. Não são bairros.",
+    "binary":  "24 bytes little-endian: int32 latitude*1e6, int32 longitude*1e6, uint16 dias desde 2022-01-01, uint16 município, uint16 conjunto naturezas, uint16 distrito (1-based;0 ausente), uint32 bairro, uint16 máscara arquivos, uint16 reservado.",
+    "sources":  [
+                    {
+                        "url":  "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_2022.xlsx",
+                        "retrievedAt":  "2026-12-18T02:18:01.4321975Z",
+                        "partial":  false,
+                        "sha256":  "608399E58E40DA0D8DBB30D73DB62ADD1408B4F354191C12F629B108B8F7E810",
+                        "statisticsMonths":  [
+                                                 "2022-01",
+                                                 "2022-02",
+                                                 "2022-03",
+                                                 "2022-04",
+                                                 "2022-05",
+                                                 "2022-06",
+                                                 "2022-07",
+                                                 "2022-08",
+                                                 "2022-09",
+                                                 "2022-10",
+                                                 "2022-11",
+                                                 "2022-12"
+                                             ],
+                        "rows":  1198114,
+                        "file":  "raw/SPDadosCriminais_2022.xlsx"
+                    },
+                    {
+                        "url":  "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_2023.xlsx",
+                        "retrievedAt":  "2026-12-18T02:18:04.5127848Z",
+                        "partial":  false,
+                        "sha256":  "84C595A451251B3C532F4483A672134813E5EC3E224CA27DB58EC4854EE801DF",
+                        "statisticsMonths":  [
+                                                 "2023-01",
+                                                 "2023-02",
+                                                 "2023-03",
+                                                 "2023-04",
+                                                 "2023-05",
+                                                 "2023-06",
+                                                 "2023-07",
+                                                 "2023-08",
+                                                 "2023-09",
+                                                 "2023-10",
+                                                 "2023-11",
+                                                 "2023-12"
+                                             ],
+                        "rows":  1241912,
+                        "file":  "raw/SPDadosCriminais_2023.xlsx"
+                    },
+                    {
+                        "url":  "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_2024.xlsx",
+                        "retrievedAt":  "2026-12-18T02:48:04.0885591Z",
+                        "partial":  false,
+                        "sha256":  "B58715EFAF1128C971FC5113B5A856CBB29E3E09ECE8706E2EEC1827FBF10D26",
+                        "statisticsMonths":  [
+                                                 "2024-01",
+                                                 "2024-02",
+                                                 "2024-03",
+                                                 "2024-04",
+                                                 "2024-05",
+                                                 "2024-06",
+                                                 "2024-07",
+                                                 "2024-08",
+                                                 "2024-09",
+                                                 "2024-10",
+                                                 "2024-11",
+                                                 "2024-12"
+                                             ],
+                        "rows":  1191814,
+                        "file":  "raw/SPDadosCriminais_2024.xlsx"
+                    },
+                    {
+                        "url":  "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_2025.xlsx",
+                        "retrievedAt":  "2026-12-18T02:47:54.6660308Z",
+                        "partial":  false,
+                        "sha256":  "4AB5B40229D245A0F50B65E74EA9E9B7750BBDB3BFF7B02D961D78B9C4143D8C",
+                        "statisticsMonths":  [
+                                                 "2025-01",
+                                                 "2025-02",
+                                                 "2025-03",
+                                                 "2025-04",
+                                                 "2025-05",
+                                                 "2025-06",
+                                                 "2025-07",
+                                                 "2025-08",
+                                                 "2025-09",
+                                                 "2025-10",
+                                                 "2025-11",
+                                                 "2025-12"
+                                             ],
+                        "rows":  1161134,
+                        "file":  "raw/SPDadosCriminais_2025.xlsx"
+                    },
+                    {
+                        "url":  "https://www.ssp.sp.gov.br/assets/estatistica/transparencia/spDados/SPDadosCriminais_2026.xlsx",
+                        "retrievedAt":  "2026-12-18T02:47:54.8975846Z",
+                        "partial":  true,
+                        "sha256":  "2277A07FA5CBB5051E6B4C1314B547EC31EEF0DD1A5B4FB1D324C89E18F44F11",
+                        "statisticsMonths":  [
+                                                 "2026-01",
+                                                 "2026-02",
+                                                 "2026-03",
+                                                 "2026-04",
+                                                 "2026-05",
+                                                 "2026-06",
+                                                 "2026-07",
+                                                 "2026-08",
+                                                 "2026-09",
+                                                 "2026-10"
+                                             ],
+                        "rows":  910861,
+                        "file":  "raw/SPDadosCriminais_2026.xlsx"
+                    },
+                    {
+                        "url":  "https://wfs.geosampa.prefeitura.sp.gov.br/geoserver/geoportal/wfs?service=WFS\u0026version=1.0.0\u0026request=GetFeature\u0026typeName=geoportal:distrito_municipal\u0026outputFormat=application/json\u0026srsName=EPSG:4326",
+                        "file":  "distritos.geojson",
+                        "retrievedAt":  "2026-12-18T02:18:46.6234878Z",
+                        "sha256":  "6ED2F4FBEAAFCA4386FFD780693209111859931211766563A71E857FAE45B554"
+                    }
+                ],
+    "statistics":  {
+                       "missingLocation":  1513043,
+                       "outsidePeriod":  35053,
+                       "invalidDate":  27770,
+                       "duplicates":  33497,
+                       "points":  4086487,
+                       "outsideBounds":  7223,
+                       "invalidStatisticsRows":  144,
+                       "afterCoverageBOs":  0,
+                       "rows":  5703835,
+                       "invalidMunicipality":  0,
+                       "missingIdentity":  147,
+                       "conflictingBOs":  615
+                   },
+    "chunks":  [
+                   {
+                       "sha256":  "90367C4AEFE2D90085D3DB784455AB2D4A849CA20ECD278FF342E9A5CADA90E6",
+                       "file":  "points/20261218T025045912/2022-01.js",
+                       "count":  59022,
+                       "month":  "2022-01"
+                   },
+                   {
+                       "sha256":  "DBA58955B5F708D0AA66CA7A32EB90F649143DB66C25065B0A3A6929508F14A0",
+                       "file":  "points/20261218T025045912/2022-02.js",
+                       "count":  56385,
+                       "month":  "2022-02"
+                   },
+                   {
+                       "sha256":  "388A0F4907AAA9BC90542AE9EDA6ED1D6BB00AA9A78D5C6D143DD8E2C51B792B",
+                       "file":  "points/20261218T025045912/2022-03.js",
+                       "count":  69677,
+                       "month":  "2022-03"
+                   },
+                   {
+                       "sha256":  "1625F605A544111B5CB0899B3B47EAD646E5C07BDDA810EE74F3666B615F5464",
+                       "file":  "points/20261218T025045912/2022-04.js",
+                       "count":  68646,
+                       "month":  "2022-04"
+                   },
+                   {
+                       "sha256":  "C7F0F959DE6C9B00959A4035F1866A3685A4A7AEC47853BC374FA89FB62F4BAD",
+                       "file":  "points/20261218T025045912/2022-05.js",
+                       "count":  70082,
+                       "month":  "2022-05"
+                   },
+                   {
+                       "sha256":  "A96F9EFDFFA6EFD4CAF068987FD27F980C2E8E887512CF8A7E23E462D0FB3E7D",
+                       "file":  "points/20261218T025045912/2022-06.js",
+                       "count":  70657,
+                       "month":  "2022-06"
+                   },
+                   {
+                       "sha256":  "0649C68B0050D03487695F5201A253479C786BFAD9CFC3FCE9EF831D31D8CE47",
+                       "file":  "points/20261218T025045912/2022-07.js",
+                       "count":  69603,
+                       "month":  "2022-07"
+                   },
+                   {
+                       "sha256":  "D567397AE472569BDA0A21F8ED11CE35F50216D9635CDC08ECBC8401DAEF8CA5",
+                       "file":  "points/20261218T025045912/2022-08.js",
+                       "count":  72454,
+                       "month":  "2022-08"
+                   },
+                   {
+                       "sha256":  "6F7162CCD2DDC341D43D1A7CA2721BC6176FFF23688567E286533398FBDF11D3",
+                       "file":  "points/20261218T025045912/2022-09.js",
+                       "count":  70261,
+                       "month":  "2022-09"
+                   },
+                   {
+                       "sha256":  "576A022202666EFEFAB23495BFB2ADED4947349C1F6D9EB1E74CE85BC01CF72B",
+                       "file":  "points/20261218T025045912/2022-10.js",
+                       "count":  76915,
+                       "month":  "2022-10"
+                   },
+                   {
+                       "sha256":  "58E6695F18CE804CF6F1CA0658EC20AFD2BD126E8AE0ED4BE92156623595712E",
+                       "file":  "points/20261218T025045912/2022-11.js",
+                       "count":  73507,
+                       "month":  "2022-11"
+                   },
+                   {
+                       "sha256":  "25A7DD3CC0DF73C43156F6A94CB3F5CC82BEB4B710AD1FD57E5F5437FF3867FF",
+                       "file":  "points/20261218T025045912/2022-12.js",
+                       "count":  75231,
+                       "month":  "2022-12"
+                   },
+                   {
+                       "sha256":  "83836FBBB2E08E6E7368CE852025AB8B83122EC37D201CB140583D5C57FB5C89",
+                       "file":  "points/20261218T025045912/2023-01.js",
+                       "count":  72075,
+                       "month":  "2023-01"
+                   },
+                   {
+                       "sha256":  "08473067C5936974AFF6FC4A9D575DE8CC85F0429D88060A6B57BAEE7B0C7059",
+                       "file":  "points/20261218T025045912/2023-02.js",
+                       "count":  71704,
+                       "month":  "2023-02"
+                   },
+                   {
+                       "sha256":  "2012ABC569D64DECB6C4F5A41E6CCE1C47317868D88E460C4DA951521293EC9D",
+                       "file":  "points/20261218T025045912/2023-03.js",
+                       "count":  78672,
+                       "month":  "2023-03"
+                   },
+                   {
+                       "sha256":  "8DCB5F193AB35E3A2A8ADAC35AE5F47E9368238754A107F709705FEE91B9FC9D",
+                       "file":  "points/20261218T025045912/2023-04.js",
+                       "count":  71823,
+                       "month":  "2023-04"
+                   },
+                   {
+                       "sha256":  "C9A55C35B1EA561B1D8762B434B7E70C037BD8FAFF5FF4BBCC5E642461A237EC",
+                       "file":  "points/20261218T025045912/2023-05.js",
+                       "count":  75010,
+                       "month":  "2023-05"
+                   },
+                   {
+                       "sha256":  "3D3D4D757A792A46BD015F9B776FC01D97CB649E4056540C735DCB4BB5953862",
+                       "file":  "points/20261218T025045912/2023-06.js",
+                       "count":  73865,
+                       "month":  "2023-06"
+                   },
+                   {
+                       "sha256":  "F0A0AAD2FA0511F0FB18FF3BDB4A1ECA3213A88666F42547D7D099309A62C123",
+                       "file":  "points/20261218T025045912/2023-07.js",
+                       "count":  72540,
+                       "month":  "2023-07"
+                   },
+                   {
+                       "sha256":  "0EA317DA19095FEF7A7F5C8E805F7518614AF72DAFBEA425AE1A88A99E5951A5",
+                       "file":  "points/20261218T025045912/2023-08.js",
+                       "count":  75457,
+                       "month":  "2023-08"
+                   },
+                   {
+                       "sha256":  "7400AA0C8E0C69AA5A2212DBF557221BAB0BBA9F8BE711CA3E891FFDCA7816BA",
+                       "file":  "points/20261218T025045912/2023-09.js",
+                       "count":  75824,
+                       "month":  "2023-09"
+                   },
+                   {
+                       "sha256":  "074F78DF67A0DB9BFA1BB3B1010DF604C6AA5BA5C83159161CA989F480FCA01D",
+                       "file":  "points/20261218T025045912/2023-10.js",
+                       "count":  75518,
+                       "month":  "2023-10"
+                   },
+                   {
+                       "sha256":  "1A870062678E5D8BED86248D1B7FA38923E2CC9C080C03FEC4C3348C8CF21833",
+                       "file":  "points/20261218T025045912/2023-11.js",
+                       "count":  74936,
+                       "month":  "2023-11"
+                   },
+                   {
+                       "sha256":  "E94A114EEF533E00B64D8395B57B5D81D4648670FAB30ED03D6DE664471AAE31",
+                       "file":  "points/20261218T025045912/2023-12.js",
+                       "count":  75162,
+                       "month":  "2023-12"
+                   },
+                   {
+                       "sha256":  "9102C874DF1A9AF4CBB1D3A82E934F9DD8FB5B72EA09E8FEF32C5C2413C157F5",
+                       "file":  "points/20261218T025045912/2024-01.js",
+                       "count":  68839,
+                       "month":  "2024-01"
+                   },
+                   {
+                       "sha256":  "E10C2543D7193A6E77FB6DAC91756D5584E2AFD69AC9E7708B1AD3188F8292FA",
+                       "file":  "points/20261218T025045912/2024-02.js",
+                       "count":  70016,
+                       "month":  "2024-02"
+                   },
+                   {
+                       "sha256":  "277F0AD14C223F2DE5A6E2AA1E1ACD6C04AFE2B7D08885FDBB1628915033DE66",
+                       "file":  "points/20261218T025045912/2024-03.js",
+                       "count":  72472,
+                       "month":  "2024-03"
+                   },
+                   {
+                       "sha256":  "168E7053B620D92CFD637C6967A8FACC24081B582B797A31B60AEFDDB0A03BC7",
+                       "file":  "points/20261218T025045912/2024-04.js",
+                       "count":  70800,
+                       "month":  "2024-04"
+                   },
+                   {
+                       "sha256":  "D5D975D0A8D089F471FFC8903EAE2126F8CA8087C155A6606D4229D181DB011E",
+                       "file":  "points/20261218T025045912/2024-05.js",
+                       "count":  70527,
+                       "month":  "2024-05"
+                   },
+                   {
+                       "sha256":  "6404E63A5F597C870C64D293B03C96879FBFAFAE1CD67F38FF38DB8C5441A969",
+                       "file":  "points/20261218T025045912/2024-06.js",
+                       "count":  71042,
+                       "month":  "2024-06"
+                   },
+                   {
+                       "sha256":  "76AAB2468A541959676EDD1AA2B3195DBB8D16D1B4BD8475E0851801CC9E8C02",
+                       "file":  "points/20261218T025045912/2024-07.js",
+                       "count":  68738,
+                       "month":  "2024-07"
+                   },
+                   {
+                       "sha256":  "008A6CE4A17059B79666BD822483B0370772021A7733C597D91067E4412CBBA2",
+                       "file":  "points/20261218T025045912/2024-08.js",
+                       "count":  71286,
+                       "month":  "2024-08"
+                   },
+                   {
+                       "sha256":  "E1FE8931039CBEEB89B3D72406DB9242741DFB2F6393DA125A1927D2EF7C6B36",
+                       "file":  "points/20261218T025045912/2024-09.js",
+                       "count":  70015,
+                       "month":  "2024-09"
+                   },
+                   {
+                       "sha256":  "4554C6BC15E8E41988B30173B1A0011A9CF9301CCAC54CC7A7CD54CD877A08CE",
+                       "file":  "points/20261218T025045912/2024-10.js",
+                       "count":  74117,
+                       "month":  "2024-10"
+                   },
+                   {
+                       "sha256":  "4E4001CEDF0E5F2EB79B3C6160C8F444D7E6F0D90802B7E36132A0EE896A2DAE",
+                       "file":  "points/20261218T025045912/2024-11.js",
+                       "count":  71516,
+                       "month":  "2024-11"
+                   },
+                   {
+                       "sha256":  "C1E9E18DC3DE7EC15B44C6939F3D5E716852423A0156BDDC49CBB67D3FE04046",
+                       "file":  "points/20261218T025045912/2024-12.js",
+                       "count":  70915,
+                       "month":  "2024-12"
+                   },
+                   {
+                       "sha256":  "2D0504348C66B3DB2C5F501B58081087CDFA644415CE9F647451A10FB6A19431",
+                       "file":  "points/20261218T025045912/2025-01.js",
+                       "count":  70559,
+                       "month":  "2025-01"
+                   },
+                   {
+                       "sha256":  "6BD4F450C4B8F68EEC7BD3115327674BD580DEE4AFF375295BC2F78861FF2CA2",
+                       "file":  "points/20261218T025045912/2025-02.js",
+                       "count":  68004,
+                       "month":  "2025-02"
+                   },
+                   {
+                       "sha256":  "646EF4D1DDB7F51CBDC3E57B06DE41C94A4D871F9E65D862709EF2D426C5C0ED",
+                       "file":  "points/20261218T025045912/2025-03.js",
+                       "count":  65825,
+                       "month":  "2025-03"
+                   },
+                   {
+                       "sha256":  "45882EC757DA01A1F906ED05B3D0152B42F39F4CC2C70B6F99D273511D900DE8",
+                       "file":  "points/20261218T025045912/2025-04.js",
+                       "count":  67966,
+                       "month":  "2025-04"
+                   },
+                   {
+                       "sha256":  "2BD5A39BB1957D84A77D56B3D71E67D2FE3D905534FDE45D7DC3D302633A347E",
+                       "file":  "points/20261218T025045912/2025-05.js",
+                       "count":  70812,
+                       "month":  "2025-05"
+                   },
+                   {
+                       "sha256":  "91867D94FA64CA5EBDD269E56A3BF82003455D977DAB94F4204AE553CCA67E28",
+                       "file":  "points/20261218T025045912/2025-06.js",
+                       "count":  67048,
+                       "month":  "2025-06"
+                   },
+                   {
+                       "sha256":  "4721A2C13BC2071E62FC6BD53BC78CDDF0519AA0AABC84C4D6B0246B807B3842",
+                       "file":  "points/20261218T025045912/2025-07.js",
+                       "count":  68848,
+                       "month":  "2025-07"
+                   },
+                   {
+                       "sha256":  "C2DC36B12B7DBF2F6E47975E20C922B07BB46DCDE31EF2FD6FEA901393C02CC6",
+                       "file":  "points/20261218T025045912/2025-08.js",
+                       "count":  70728,
+                       "month":  "2025-08"
+                   },
+                   {
+                       "sha256":  "7726EC09010AD66FC2A1E7CF49FBC4B54E5E7D982C5B2289A0D5286696684CE7",
+                       "file":  "points/20261218T025045912/2025-09.js",
+                       "count":  70563,
+                       "month":  "2025-09"
+                   },
+                   {
+                       "sha256":  "9AE71A32628A115D9C9308F472AACA34A7913C38F8095A8065D1212F1E2D608C",
+                       "file":  "points/20261218T025045912/2025-10.js",
+                       "count":  69713,
+                       "month":  "2025-10"
+                   },
+                   {
+                       "sha256":  "CFA632A751245E0369281456187F0114E9616B5D1EFE24C99FE1B671D1C7B0F7",
+                       "file":  "points/20261218T025045912/2025-11.js",
+                       "count":  67063,
+                       "month":  "2025-11"
+                   },
+                   {
+                       "sha256":  "D353D67EA54CDBF7ABED4768A8EC6C2594FF480744C2D057855985C98744EA48",
+                       "file":  "points/20261218T025045912/2025-12.js",
+                       "count":  64792,
+                       "month":  "2025-12"
+                   },
+                   {
+                       "sha256":  "59DFCE8B6B2D69D405A8FF2FA8029F766DCEBDD0CA57D2CA563E6C3664E1121D",
+                       "file":  "points/20261218T025045912/2026-01.js",
+                       "count":  64257,
+                       "month":  "2026-01"
+                   },
+                   {
+                       "sha256":  "AB58B14A240935D11A0D26455AD9F3EC3723E71A7F131B83DD15A11882C28A6B",
+                       "file":  "points/20261218T025045912/2026-02.js",
+                       "count":  63361,
+                       "month":  "2026-02"
+                   },
+                   {
+                       "sha256":  "CBA6DECD75F80B54B0C5D86F065EC80614B0AC2CD85E18FF2518959B05D2E3AF",
+                       "file":  "points/20261218T025045912/2026-03.js",
+                       "count":  71181,
+                       "month":  "2026-03"
+                   },
+                   {
+                       "sha256":  "4F401927A06EB09C8044388AFDDEA240CB24B89DA887390D2DDF3D4AE41FF6A0",
+                       "file":  "points/20261218T025045912/2026-04.js",
+                       "count":  72500,
+                       "month":  "2026-04"
+                   },
+                   {
+                       "sha256":  "1DC5874D0ACC5D08DAE6B1C50A4A308523DB7CA8EF35D9A873E9E0725397FAA2",
+                       "file":  "points/20261218T025045912/2026-05.js",
+                       "count":  74600,
+                       "month":  "2026-05"
+                   },
+                   {
+                       "sha256":  "19CCE2FDB6FCFED8CF9B19D867576EB657DA76A6B65FA64DC71920973DD9F887",
+                       "file":  "points/20261218T025045912/2026-06.js",
+                       "count":  69705,
+                       "month":  "2026-06"
+                   },
+                   {
+                       "sha256":  "806D5B6EBA37B180E12F654E8083F61D0F4EA018EA32561925AB879A606F4E61",
+                       "file":  "points/20261218T025045912/2026-07.js",
+                       "count":  71280,
+                       "month":  "2026-07"
+                   },
+                   {
+                       "sha256":  "16F4F5A466F98CD1442BBB8D0CB1E342D54F079AAF2BAD14395611CB2E491829",
+                       "file":  "points/20261218T025045912/2026-08.js",
+                       "count":  70381,
+                       "month":  "2026-08"
+                   },
+                   {
+                       "sha256":  "FC8BDD12BA8FAB83AF09844D83375B4DD7BD8FB3A7E4F5D9DEE0C3FC6C97D3BB",
+                       "file":  "points/20261218T025045912/2026-09.js",
+                       "count":  66627,
+                       "month":  "2026-09"
+                   },
+                   {
+                       "sha256":  "297D080AA4A961DA3CC2F275142D28300147591CCE3F0DF504DCF26E7D7B87BB",
+                       "file":  "points/20261218T025045912/2026-10.js",
+                       "count":  65365,
+                       "month":  "2026-10"
+                   }
+               ]
+}

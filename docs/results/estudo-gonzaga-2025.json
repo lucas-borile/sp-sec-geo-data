@@ -1,0 +1,131 @@
+{
+    "scope":  "Gonzaga, Santos; comparison with Santos",
+    "reference":  "2025-01 to 2025-12",
+    "comparisonReference":  "2024-01 to 2024-12",
+    "cellMeters":  250,
+    "producer":  "SSP-SP",
+    "sourcePage":  "https://www.ssp.sp.gov.br/estatistica/consultas",
+    "sourceManifest":  "data/incidents/manifest.json",
+    "manifestSha256":  "0271EE2ECB54784B7C796C3F0FAA07443E25E2BBCD0D9C81344A86790C6F6223",
+    "pointVersion":  "20261218T025045912",
+    "derivedAt":  "2026-12-20T03:04:46.3756054Z",
+    "result":  {
+                   "region":  "Gonzaga",
+                   "months":  [
+                                  "2025-01",
+                                  "2025-02",
+                                  "2025-03",
+                                  "2025-04",
+                                  "2025-05",
+                                  "2025-06",
+                                  "2025-07",
+                                  "2025-08",
+                                  "2025-09",
+                                  "2025-10",
+                                  "2025-11",
+                                  "2025-12"
+                              ],
+                   "size":  250,
+                   "total":  816,
+                   "occupied":  27,
+                   "top":  {
+                               "total":  816,
+                               "occupied":  27,
+                               "target":  3,
+                               "selected":  3,
+                               "cutoff":  50,
+                               "share":  0.47181372549019607,
+                               "fraction":  0.1111111111111111,
+                               "allTied":  false
+                           },
+                   "eligibleMonths":  12,
+                   "recurringCells":  1,
+                   "recurringBOs":  281,
+                   "byCategory":  [
+                                      {
+                                          "total":  0,
+                                          "occupied":  0,
+                                          "target":  0,
+                                          "selected":  0,
+                                          "cutoff":  null,
+                                          "share":  null,
+                                          "fraction":  null,
+                                          "allTied":  false
+                                      },
+                                      {
+                                          "total":  716,
+                                          "occupied":  27,
+                                          "target":  3,
+                                          "selected":  3,
+                                          "cutoff":  42,
+                                          "share":  0.4818435754189944,
+                                          "fraction":  0.1111111111111111,
+                                          "allTied":  false
+                                      },
+                                      {
+                                          "total":  0,
+                                          "occupied":  0,
+                                          "target":  0,
+                                          "selected":  0,
+                                          "cutoff":  null,
+                                          "share":  null,
+                                          "fraction":  null,
+                                          "allTied":  false
+                                      },
+                                      {
+                                          "total":  89,
+                                          "occupied":  21,
+                                          "target":  3,
+                                          "selected":  3,
+                                          "cutoff":  8,
+                                          "share":  0.43820224719101125,
+                                          "fraction":  0.14285714285714285,
+                                          "allTied":  false
+                                      },
+                                      {
+                                          "total":  10,
+                                          "occupied":  9,
+                                          "target":  1,
+                                          "selected":  1,
+                                          "cutoff":  2,
+                                          "share":  0.2,
+                                          "fraction":  0.1111111111111111,
+                                          "allTied":  false
+                                      },
+                                      {
+                                          "total":  1,
+                                          "occupied":  1,
+                                          "target":  1,
+                                          "selected":  1,
+                                          "cutoff":  1,
+                                          "share":  1,
+                                          "fraction":  1,
+                                          "allTied":  true
+                                      }
+                                  ],
+                   "comparison":  [
+                                      {
+                                          "name":  "Gonzaga",
+                                          "total":  816,
+                                          "before":  827,
+                                          "occupied":  27,
+                                          "topShare":  0.47181372549019607,
+                                          "topCells":  3,
+                                          "topFraction":  0.1111111111111111,
+                                          "eligible":  12,
+                                          "recurring":  1
+                                      },
+                                      {
+                                          "name":  "Santos",
+                                          "total":  8394,
+                                          "before":  8715,
+                                          "occupied":  569,
+                                          "topShare":  0.39254229211341435,
+                                          "topCells":  61,
+                                          "topFraction":  0.10720562390158173,
+                                          "eligible":  12,
+                                          "recurring":  31
+                                      }
+                                  ]
+               }
+}

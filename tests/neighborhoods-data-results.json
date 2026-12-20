@@ -1,0 +1,15 @@
+{
+    "neighborhoods":  2170,
+    "status":  "passed",
+    "executedAt":  "2026-12-20T04:51:58.5783848Z",
+    "checks":  [
+                   "Shapefile exteriors, holes and islands remain separate in GeoJSON",
+                   "Source archive SHA-256 matches its provenance",
+                   "SHP/DBF pair has 2170 valid coded polygons in the expected source CRS",
+                   "All municipal packages match source codes, references, counts and hashes",
+                   "Coverage is explicit for 58 of 645 municipalities",
+                   "Santos coverage has 70 neighborhoods and Guarulhos 47",
+                   "Capital districts and municipalities without this IBGE coverage are not mislabeled as neighborhoods"
+               ],
+    "municipalities":  58
+}

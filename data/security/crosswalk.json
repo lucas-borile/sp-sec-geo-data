@@ -1,0 +1,4517 @@
+[
+    {
+        "sspId":  1,
+        "sspName":  "Adamantina",
+        "ibgeId":  "3500105",
+        "ibgeName":  "Adamantina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  2,
+        "sspName":  "Adolfo",
+        "ibgeId":  "3500204",
+        "ibgeName":  "Adolfo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  3,
+        "sspName":  "Aguaí",
+        "ibgeId":  "3500303",
+        "ibgeName":  "Aguaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  4,
+        "sspName":  "Águas da Prata",
+        "ibgeId":  "3500402",
+        "ibgeName":  "Águas da Prata",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  5,
+        "sspName":  "Águas de Lindóia",
+        "ibgeId":  "3500501",
+        "ibgeName":  "Águas de Lindóia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  6,
+        "sspName":  "Águas de Santa Bárbara",
+        "ibgeId":  "3500550",
+        "ibgeName":  "Águas de Santa Bárbara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  7,
+        "sspName":  "Águas de São Pedro",
+        "ibgeId":  "3500600",
+        "ibgeName":  "Águas de São Pedro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  8,
+        "sspName":  "Agudos",
+        "ibgeId":  "3500709",
+        "ibgeName":  "Agudos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  9,
+        "sspName":  "Alambari",
+        "ibgeId":  "3500758",
+        "ibgeName":  "Alambari",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  10,
+        "sspName":  "Alfredo Marcondes",
+        "ibgeId":  "3500808",
+        "ibgeName":  "Alfredo Marcondes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  11,
+        "sspName":  "Altair",
+        "ibgeId":  "3500907",
+        "ibgeName":  "Altair",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  12,
+        "sspName":  "Altinópolis",
+        "ibgeId":  "3501004",
+        "ibgeName":  "Altinópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  13,
+        "sspName":  "Alto Alegre",
+        "ibgeId":  "3501103",
+        "ibgeName":  "Alto Alegre",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  14,
+        "sspName":  "Alumínio",
+        "ibgeId":  "3501152",
+        "ibgeName":  "Alumínio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  15,
+        "sspName":  "Álvares Florence",
+        "ibgeId":  "3501202",
+        "ibgeName":  "Álvares Florence",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  16,
+        "sspName":  "Álvares Machado",
+        "ibgeId":  "3501301",
+        "ibgeName":  "Álvares Machado",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  17,
+        "sspName":  "Álvaro de Carvalho",
+        "ibgeId":  "3501400",
+        "ibgeName":  "Álvaro de Carvalho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  18,
+        "sspName":  "Alvinlândia",
+        "ibgeId":  "3501509",
+        "ibgeName":  "Alvinlândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  19,
+        "sspName":  "Americana",
+        "ibgeId":  "3501608",
+        "ibgeName":  "Americana",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  20,
+        "sspName":  "Américo Brasiliense",
+        "ibgeId":  "3501707",
+        "ibgeName":  "Américo Brasiliense",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  21,
+        "sspName":  "Américo de Campos",
+        "ibgeId":  "3501806",
+        "ibgeName":  "Américo de Campos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  22,
+        "sspName":  "Amparo",
+        "ibgeId":  "3501905",
+        "ibgeName":  "Amparo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  23,
+        "sspName":  "Analândia",
+        "ibgeId":  "3502002",
+        "ibgeName":  "Analândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  24,
+        "sspName":  "Andradina",
+        "ibgeId":  "3502101",
+        "ibgeName":  "Andradina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  25,
+        "sspName":  "Angatuba",
+        "ibgeId":  "3502200",
+        "ibgeName":  "Angatuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  26,
+        "sspName":  "Anhembi",
+        "ibgeId":  "3502309",
+        "ibgeName":  "Anhembi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  27,
+        "sspName":  "Anhumas",
+        "ibgeId":  "3502408",
+        "ibgeName":  "Anhumas",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  28,
+        "sspName":  "Aparecida",
+        "ibgeId":  "3502507",
+        "ibgeName":  "Aparecida",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  29,
+        "sspName":  "Aparecida d\u0027Oeste",
+        "ibgeId":  "3502606",
+        "ibgeName":  "Aparecida d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  30,
+        "sspName":  "Apiaí",
+        "ibgeId":  "3502705",
+        "ibgeName":  "Apiaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  31,
+        "sspName":  "Araçariguama",
+        "ibgeId":  "3502754",
+        "ibgeName":  "Araçariguama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  32,
+        "sspName":  "Araçatuba",
+        "ibgeId":  "3502804",
+        "ibgeName":  "Araçatuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  33,
+        "sspName":  "Araçoiaba da Serra",
+        "ibgeId":  "3502903",
+        "ibgeName":  "Araçoiaba da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  34,
+        "sspName":  "Aramina",
+        "ibgeId":  "3503000",
+        "ibgeName":  "Aramina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  35,
+        "sspName":  "Arandu",
+        "ibgeId":  "3503109",
+        "ibgeName":  "Arandu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  36,
+        "sspName":  "Arapeí",
+        "ibgeId":  "3503158",
+        "ibgeName":  "Arapeí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  37,
+        "sspName":  "Araraquara",
+        "ibgeId":  "3503208",
+        "ibgeName":  "Araraquara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  38,
+        "sspName":  "Araras",
+        "ibgeId":  "3503307",
+        "ibgeName":  "Araras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  39,
+        "sspName":  "Arco-Íris",
+        "ibgeId":  "3503356",
+        "ibgeName":  "Arco-Íris",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  40,
+        "sspName":  "Arealva",
+        "ibgeId":  "3503406",
+        "ibgeName":  "Arealva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  41,
+        "sspName":  "Areias",
+        "ibgeId":  "3503505",
+        "ibgeName":  "Areias",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  42,
+        "sspName":  "Areiópolis",
+        "ibgeId":  "3503604",
+        "ibgeName":  "Areiópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  43,
+        "sspName":  "Ariranha",
+        "ibgeId":  "3503703",
+        "ibgeName":  "Ariranha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  44,
+        "sspName":  "Artur Nogueira",
+        "ibgeId":  "3503802",
+        "ibgeName":  "Artur Nogueira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  45,
+        "sspName":  "Arujá",
+        "ibgeId":  "3503901",
+        "ibgeName":  "Arujá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  46,
+        "sspName":  "Aspásia",
+        "ibgeId":  "3503950",
+        "ibgeName":  "Aspásia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  47,
+        "sspName":  "Assis",
+        "ibgeId":  "3504008",
+        "ibgeName":  "Assis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  48,
+        "sspName":  "Atibaia",
+        "ibgeId":  "3504107",
+        "ibgeName":  "Atibaia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  49,
+        "sspName":  "Auriflama",
+        "ibgeId":  "3504206",
+        "ibgeName":  "Auriflama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  50,
+        "sspName":  "Avaí",
+        "ibgeId":  "3504305",
+        "ibgeName":  "Avaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  51,
+        "sspName":  "Avanhandava",
+        "ibgeId":  "3504404",
+        "ibgeName":  "Avanhandava",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  52,
+        "sspName":  "Avaré",
+        "ibgeId":  "3504503",
+        "ibgeName":  "Avaré",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  53,
+        "sspName":  "Bady Bassitt",
+        "ibgeId":  "3504602",
+        "ibgeName":  "Bady Bassitt",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  54,
+        "sspName":  "Balbinos",
+        "ibgeId":  "3504701",
+        "ibgeName":  "Balbinos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  55,
+        "sspName":  "Bálsamo",
+        "ibgeId":  "3504800",
+        "ibgeName":  "Bálsamo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  56,
+        "sspName":  "Bananal",
+        "ibgeId":  "3504909",
+        "ibgeName":  "Bananal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  57,
+        "sspName":  "Barão de Antonina",
+        "ibgeId":  "3505005",
+        "ibgeName":  "Barão de Antonina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  58,
+        "sspName":  "Barbosa",
+        "ibgeId":  "3505104",
+        "ibgeName":  "Barbosa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  59,
+        "sspName":  "Bariri",
+        "ibgeId":  "3505203",
+        "ibgeName":  "Bariri",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  60,
+        "sspName":  "Barra Bonita",
+        "ibgeId":  "3505302",
+        "ibgeName":  "Barra Bonita",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  61,
+        "sspName":  "Barra do Chapéu",
+        "ibgeId":  "3505351",
+        "ibgeName":  "Barra do Chapéu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  62,
+        "sspName":  "Barra do Turvo",
+        "ibgeId":  "3505401",
+        "ibgeName":  "Barra do Turvo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  63,
+        "sspName":  "Barretos",
+        "ibgeId":  "3505500",
+        "ibgeName":  "Barretos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  64,
+        "sspName":  "Barrinha",
+        "ibgeId":  "3505609",
+        "ibgeName":  "Barrinha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  65,
+        "sspName":  "Barueri",
+        "ibgeId":  "3505708",
+        "ibgeName":  "Barueri",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  66,
+        "sspName":  "Bastos",
+        "ibgeId":  "3505807",
+        "ibgeName":  "Bastos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  67,
+        "sspName":  "Batatais",
+        "ibgeId":  "3505906",
+        "ibgeName":  "Batatais",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  68,
+        "sspName":  "Bauru",
+        "ibgeId":  "3506003",
+        "ibgeName":  "Bauru",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  69,
+        "sspName":  "Bebedouro",
+        "ibgeId":  "3506102",
+        "ibgeName":  "Bebedouro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  70,
+        "sspName":  "Bento de Abreu",
+        "ibgeId":  "3506201",
+        "ibgeName":  "Bento de Abreu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  71,
+        "sspName":  "Bernardino de Campos",
+        "ibgeId":  "3506300",
+        "ibgeName":  "Bernardino de Campos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  72,
+        "sspName":  "Bertioga",
+        "ibgeId":  "3506359",
+        "ibgeName":  "Bertioga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  73,
+        "sspName":  "Bilac",
+        "ibgeId":  "3506409",
+        "ibgeName":  "Bilac",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  74,
+        "sspName":  "Birigui",
+        "ibgeId":  "3506508",
+        "ibgeName":  "Birigui",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  75,
+        "sspName":  "Biritiba Mirim",
+        "ibgeId":  "3506607",
+        "ibgeName":  "Biritiba Mirim",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  76,
+        "sspName":  "Boa Esperança do Sul",
+        "ibgeId":  "3506706",
+        "ibgeName":  "Boa Esperança do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  77,
+        "sspName":  "Bocaina",
+        "ibgeId":  "3506805",
+        "ibgeName":  "Bocaina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  78,
+        "sspName":  "Bofete",
+        "ibgeId":  "3506904",
+        "ibgeName":  "Bofete",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  79,
+        "sspName":  "Boituva",
+        "ibgeId":  "3507001",
+        "ibgeName":  "Boituva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  80,
+        "sspName":  "Bom Jesus dos Perdões",
+        "ibgeId":  "3507100",
+        "ibgeName":  "Bom Jesus dos Perdões",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  81,
+        "sspName":  "Bom Sucesso de Itararé",
+        "ibgeId":  "3507159",
+        "ibgeName":  "Bom Sucesso de Itararé",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  82,
+        "sspName":  "Borá",
+        "ibgeId":  "3507209",
+        "ibgeName":  "Borá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  83,
+        "sspName":  "Boracéia",
+        "ibgeId":  "3507308",
+        "ibgeName":  "Boracéia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  84,
+        "sspName":  "Borborema",
+        "ibgeId":  "3507407",
+        "ibgeName":  "Borborema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  85,
+        "sspName":  "Borebi",
+        "ibgeId":  "3507456",
+        "ibgeName":  "Borebi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  86,
+        "sspName":  "Botucatu",
+        "ibgeId":  "3507506",
+        "ibgeName":  "Botucatu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  87,
+        "sspName":  "Bragança Paulista",
+        "ibgeId":  "3507605",
+        "ibgeName":  "Bragança Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  88,
+        "sspName":  "Braúna",
+        "ibgeId":  "3507704",
+        "ibgeName":  "Braúna",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  89,
+        "sspName":  "Brejo Alegre",
+        "ibgeId":  "3507753",
+        "ibgeName":  "Brejo Alegre",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  90,
+        "sspName":  "Brodowski",
+        "ibgeId":  "3507803",
+        "ibgeName":  "Brodowski",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  91,
+        "sspName":  "Brotas",
+        "ibgeId":  "3507902",
+        "ibgeName":  "Brotas",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  92,
+        "sspName":  "Buri",
+        "ibgeId":  "3508009",
+        "ibgeName":  "Buri",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  93,
+        "sspName":  "Buritama",
+        "ibgeId":  "3508108",
+        "ibgeName":  "Buritama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  94,
+        "sspName":  "Buritizal",
+        "ibgeId":  "3508207",
+        "ibgeName":  "Buritizal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  95,
+        "sspName":  "Cabrália Paulista",
+        "ibgeId":  "3508306",
+        "ibgeName":  "Cabrália Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  96,
+        "sspName":  "Cabreúva",
+        "ibgeId":  "3508405",
+        "ibgeName":  "Cabreúva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  97,
+        "sspName":  "Caçapava",
+        "ibgeId":  "3508504",
+        "ibgeName":  "Caçapava",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  98,
+        "sspName":  "Cachoeira Paulista",
+        "ibgeId":  "3508603",
+        "ibgeName":  "Cachoeira Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  99,
+        "sspName":  "Caconde",
+        "ibgeId":  "3508702",
+        "ibgeName":  "Caconde",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  100,
+        "sspName":  "Cafelândia",
+        "ibgeId":  "3508801",
+        "ibgeName":  "Cafelândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  101,
+        "sspName":  "Caiabu",
+        "ibgeId":  "3508900",
+        "ibgeName":  "Caiabu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  102,
+        "sspName":  "Caieiras",
+        "ibgeId":  "3509007",
+        "ibgeName":  "Caieiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  103,
+        "sspName":  "Caiuá",
+        "ibgeId":  "3509106",
+        "ibgeName":  "Caiuá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  104,
+        "sspName":  "Cajamar",
+        "ibgeId":  "3509205",
+        "ibgeName":  "Cajamar",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  105,
+        "sspName":  "Cajati",
+        "ibgeId":  "3509254",
+        "ibgeName":  "Cajati",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  106,
+        "sspName":  "Cajobi",
+        "ibgeId":  "3509304",
+        "ibgeName":  "Cajobi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  107,
+        "sspName":  "Cajuru",
+        "ibgeId":  "3509403",
+        "ibgeName":  "Cajuru",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  108,
+        "sspName":  "Campina do Monte Alegre",
+        "ibgeId":  "3509452",
+        "ibgeName":  "Campina do Monte Alegre",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  109,
+        "sspName":  "Campinas",
+        "ibgeId":  "3509502",
+        "ibgeName":  "Campinas",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  110,
+        "sspName":  "Campo Limpo Paulista",
+        "ibgeId":  "3509601",
+        "ibgeName":  "Campo Limpo Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  111,
+        "sspName":  "Campos do Jordão",
+        "ibgeId":  "3509700",
+        "ibgeName":  "Campos do Jordão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  112,
+        "sspName":  "Campos Novos Paulista",
+        "ibgeId":  "3509809",
+        "ibgeName":  "Campos Novos Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  113,
+        "sspName":  "Cananéia",
+        "ibgeId":  "3509908",
+        "ibgeName":  "Cananéia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  114,
+        "sspName":  "Canas",
+        "ibgeId":  "3509957",
+        "ibgeName":  "Canas",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  115,
+        "sspName":  "Cândido Mota",
+        "ibgeId":  "3510005",
+        "ibgeName":  "Cândido Mota",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  116,
+        "sspName":  "Cândido Rodrigues",
+        "ibgeId":  "3510104",
+        "ibgeName":  "Cândido Rodrigues",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  117,
+        "sspName":  "Canitar",
+        "ibgeId":  "3510153",
+        "ibgeName":  "Canitar",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  118,
+        "sspName":  "Capão Bonito",
+        "ibgeId":  "3510203",
+        "ibgeName":  "Capão Bonito",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  119,
+        "sspName":  "Capela do Alto",
+        "ibgeId":  "3510302",
+        "ibgeName":  "Capela do Alto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  120,
+        "sspName":  "Capivari",
+        "ibgeId":  "3510401",
+        "ibgeName":  "Capivari",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  121,
+        "sspName":  "Caraguatatuba",
+        "ibgeId":  "3510500",
+        "ibgeName":  "Caraguatatuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  122,
+        "sspName":  "Carapicuíba",
+        "ibgeId":  "3510609",
+        "ibgeName":  "Carapicuíba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  123,
+        "sspName":  "Cardoso",
+        "ibgeId":  "3510708",
+        "ibgeName":  "Cardoso",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  124,
+        "sspName":  "Casa Branca",
+        "ibgeId":  "3510807",
+        "ibgeName":  "Casa Branca",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  125,
+        "sspName":  "Cássia dos Coqueiros",
+        "ibgeId":  "3510906",
+        "ibgeName":  "Cássia dos Coqueiros",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  126,
+        "sspName":  "Castilho",
+        "ibgeId":  "3511003",
+        "ibgeName":  "Castilho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  127,
+        "sspName":  "Catanduva",
+        "ibgeId":  "3511102",
+        "ibgeName":  "Catanduva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  128,
+        "sspName":  "Catiguá",
+        "ibgeId":  "3511201",
+        "ibgeName":  "Catiguá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  129,
+        "sspName":  "Cedral",
+        "ibgeId":  "3511300",
+        "ibgeName":  "Cedral",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  130,
+        "sspName":  "Cerqueira César",
+        "ibgeId":  "3511409",
+        "ibgeName":  "Cerqueira César",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  131,
+        "sspName":  "Cerquilho",
+        "ibgeId":  "3511508",
+        "ibgeName":  "Cerquilho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  132,
+        "sspName":  "Cesário Lange",
+        "ibgeId":  "3511607",
+        "ibgeName":  "Cesário Lange",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  133,
+        "sspName":  "Charqueada",
+        "ibgeId":  "3511706",
+        "ibgeName":  "Charqueada",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  134,
+        "sspName":  "Chavantes",
+        "ibgeId":  "3557204",
+        "ibgeName":  "Chavantes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  135,
+        "sspName":  "Clementina",
+        "ibgeId":  "3511904",
+        "ibgeName":  "Clementina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  136,
+        "sspName":  "Colina",
+        "ibgeId":  "3512001",
+        "ibgeName":  "Colina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  137,
+        "sspName":  "Colômbia",
+        "ibgeId":  "3512100",
+        "ibgeName":  "Colômbia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  138,
+        "sspName":  "Conchal",
+        "ibgeId":  "3512209",
+        "ibgeName":  "Conchal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  139,
+        "sspName":  "Conchas",
+        "ibgeId":  "3512308",
+        "ibgeName":  "Conchas",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  140,
+        "sspName":  "Cordeirópolis",
+        "ibgeId":  "3512407",
+        "ibgeName":  "Cordeirópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  141,
+        "sspName":  "Coroados",
+        "ibgeId":  "3512506",
+        "ibgeName":  "Coroados",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  142,
+        "sspName":  "Coronel Macedo",
+        "ibgeId":  "3512605",
+        "ibgeName":  "Coronel Macedo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  143,
+        "sspName":  "Corumbataí",
+        "ibgeId":  "3512704",
+        "ibgeName":  "Corumbataí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  144,
+        "sspName":  "Cosmópolis",
+        "ibgeId":  "3512803",
+        "ibgeName":  "Cosmópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  145,
+        "sspName":  "Cosmorama",
+        "ibgeId":  "3512902",
+        "ibgeName":  "Cosmorama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  146,
+        "sspName":  "Cotia",
+        "ibgeId":  "3513009",
+        "ibgeName":  "Cotia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  147,
+        "sspName":  "Cravinhos",
+        "ibgeId":  "3513108",
+        "ibgeName":  "Cravinhos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  148,
+        "sspName":  "Cristais Paulista",
+        "ibgeId":  "3513207",
+        "ibgeName":  "Cristais Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  149,
+        "sspName":  "Cruzália",
+        "ibgeId":  "3513306",
+        "ibgeName":  "Cruzália",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  150,
+        "sspName":  "Cruzeiro",
+        "ibgeId":  "3513405",
+        "ibgeName":  "Cruzeiro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  151,
+        "sspName":  "Cubatão",
+        "ibgeId":  "3513504",
+        "ibgeName":  "Cubatão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  152,
+        "sspName":  "Cunha",
+        "ibgeId":  "3513603",
+        "ibgeName":  "Cunha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  153,
+        "sspName":  "Descalvado",
+        "ibgeId":  "3513702",
+        "ibgeName":  "Descalvado",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  154,
+        "sspName":  "Diadema",
+        "ibgeId":  "3513801",
+        "ibgeName":  "Diadema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  155,
+        "sspName":  "Dirce Reis",
+        "ibgeId":  "3513850",
+        "ibgeName":  "Dirce Reis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  156,
+        "sspName":  "Divinolândia",
+        "ibgeId":  "3513900",
+        "ibgeName":  "Divinolândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  157,
+        "sspName":  "Dobrada",
+        "ibgeId":  "3514007",
+        "ibgeName":  "Dobrada",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  158,
+        "sspName":  "Dois Córregos",
+        "ibgeId":  "3514106",
+        "ibgeName":  "Dois Córregos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  159,
+        "sspName":  "Dolcinópolis",
+        "ibgeId":  "3514205",
+        "ibgeName":  "Dolcinópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  160,
+        "sspName":  "Dourado",
+        "ibgeId":  "3514304",
+        "ibgeName":  "Dourado",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  161,
+        "sspName":  "Dracena",
+        "ibgeId":  "3514403",
+        "ibgeName":  "Dracena",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  162,
+        "sspName":  "Duartina",
+        "ibgeId":  "3514502",
+        "ibgeName":  "Duartina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  163,
+        "sspName":  "Dumont",
+        "ibgeId":  "3514601",
+        "ibgeName":  "Dumont",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  164,
+        "sspName":  "Echaporã",
+        "ibgeId":  "3514700",
+        "ibgeName":  "Echaporã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  165,
+        "sspName":  "Eldorado",
+        "ibgeId":  "3514809",
+        "ibgeName":  "Eldorado",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  166,
+        "sspName":  "Elias Fausto",
+        "ibgeId":  "3514908",
+        "ibgeName":  "Elias Fausto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  167,
+        "sspName":  "Elisiário",
+        "ibgeId":  "3514924",
+        "ibgeName":  "Elisiário",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  168,
+        "sspName":  "Embaúba",
+        "ibgeId":  "3514957",
+        "ibgeName":  "Embaúba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  169,
+        "sspName":  "Embu das Artes",
+        "ibgeId":  "3515004",
+        "ibgeName":  "Embu das Artes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  170,
+        "sspName":  "Embu Guaçú",
+        "ibgeId":  "3515103",
+        "ibgeName":  "Embu-Guaçu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  171,
+        "sspName":  "Emilianópolis",
+        "ibgeId":  "3515129",
+        "ibgeName":  "Emilianópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  172,
+        "sspName":  "Engenheiro Coelho",
+        "ibgeId":  "3515152",
+        "ibgeName":  "Engenheiro Coelho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  173,
+        "sspName":  "Espírito Santo do Pinhal",
+        "ibgeId":  "3515186",
+        "ibgeName":  "Espírito Santo do Pinhal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  174,
+        "sspName":  "Espírito Santo do Turvo",
+        "ibgeId":  "3515194",
+        "ibgeName":  "Espírito Santo do Turvo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  175,
+        "sspName":  "Estiva Gerbi",
+        "ibgeId":  "3557303",
+        "ibgeName":  "Estiva Gerbi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  177,
+        "sspName":  "Estrela d\u0027Oeste",
+        "ibgeId":  "3515202",
+        "ibgeName":  "Estrela d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  176,
+        "sspName":  "Estrela do Norte",
+        "ibgeId":  "3515301",
+        "ibgeName":  "Estrela do Norte",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  178,
+        "sspName":  "Euclides da Cunha Paulista",
+        "ibgeId":  "3515350",
+        "ibgeName":  "Euclides da Cunha Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  179,
+        "sspName":  "Fartura",
+        "ibgeId":  "3515400",
+        "ibgeName":  "Fartura",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  180,
+        "sspName":  "Fernando Prestes",
+        "ibgeId":  "3515608",
+        "ibgeName":  "Fernando Prestes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  181,
+        "sspName":  "Fernandópolis",
+        "ibgeId":  "3515509",
+        "ibgeName":  "Fernandópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  182,
+        "sspName":  "Fernão",
+        "ibgeId":  "3515657",
+        "ibgeName":  "Fernão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  183,
+        "sspName":  "Ferraz de Vasconcelos",
+        "ibgeId":  "3515707",
+        "ibgeName":  "Ferraz de Vasconcelos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  184,
+        "sspName":  "Flora Rica",
+        "ibgeId":  "3515806",
+        "ibgeName":  "Flora Rica",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  185,
+        "sspName":  "Floreal",
+        "ibgeId":  "3515905",
+        "ibgeName":  "Floreal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  186,
+        "sspName":  "Flórida Paulista",
+        "ibgeId":  "3516002",
+        "ibgeName":  "Flórida Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  187,
+        "sspName":  "Florínia",
+        "ibgeId":  "3516101",
+        "ibgeName":  "Florínea",
+        "method":  "reviewed-alias"
+    },
+    {
+        "sspId":  188,
+        "sspName":  "Franca",
+        "ibgeId":  "3516200",
+        "ibgeName":  "Franca",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  189,
+        "sspName":  "Francisco Morato",
+        "ibgeId":  "3516309",
+        "ibgeName":  "Francisco Morato",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  190,
+        "sspName":  "Franco da Rocha",
+        "ibgeId":  "3516408",
+        "ibgeName":  "Franco da Rocha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  191,
+        "sspName":  "Gabriel Monteiro",
+        "ibgeId":  "3516507",
+        "ibgeName":  "Gabriel Monteiro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  192,
+        "sspName":  "Gália",
+        "ibgeId":  "3516606",
+        "ibgeName":  "Gália",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  193,
+        "sspName":  "Garça",
+        "ibgeId":  "3516705",
+        "ibgeName":  "Garça",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  194,
+        "sspName":  "Gastão Vidigal",
+        "ibgeId":  "3516804",
+        "ibgeName":  "Gastão Vidigal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  195,
+        "sspName":  "Gavião Peixoto",
+        "ibgeId":  "3516853",
+        "ibgeName":  "Gavião Peixoto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  196,
+        "sspName":  "General Salgado",
+        "ibgeId":  "3516903",
+        "ibgeName":  "General Salgado",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  197,
+        "sspName":  "Getulina",
+        "ibgeId":  "3517000",
+        "ibgeName":  "Getulina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  198,
+        "sspName":  "Glicério",
+        "ibgeId":  "3517109",
+        "ibgeName":  "Glicério",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  199,
+        "sspName":  "Guaiçara",
+        "ibgeId":  "3517208",
+        "ibgeName":  "Guaiçara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  200,
+        "sspName":  "Guaimbê",
+        "ibgeId":  "3517307",
+        "ibgeName":  "Guaimbê",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  201,
+        "sspName":  "Guaíra",
+        "ibgeId":  "3517406",
+        "ibgeName":  "Guaíra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  202,
+        "sspName":  "Guapiaçu",
+        "ibgeId":  "3517505",
+        "ibgeName":  "Guapiaçu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  203,
+        "sspName":  "Guapiara",
+        "ibgeId":  "3517604",
+        "ibgeName":  "Guapiara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  204,
+        "sspName":  "Guará",
+        "ibgeId":  "3517703",
+        "ibgeName":  "Guará",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  205,
+        "sspName":  "Guaraçaí",
+        "ibgeId":  "3517802",
+        "ibgeName":  "Guaraçaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  206,
+        "sspName":  "Guaraci",
+        "ibgeId":  "3517901",
+        "ibgeName":  "Guaraci",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  207,
+        "sspName":  "Guarani d\u0027Oeste",
+        "ibgeId":  "3518008",
+        "ibgeName":  "Guarani d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  208,
+        "sspName":  "Guarantã",
+        "ibgeId":  "3518107",
+        "ibgeName":  "Guarantã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  209,
+        "sspName":  "Guararapes",
+        "ibgeId":  "3518206",
+        "ibgeName":  "Guararapes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  210,
+        "sspName":  "Guararema",
+        "ibgeId":  "3518305",
+        "ibgeName":  "Guararema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  211,
+        "sspName":  "Guaratinguetá",
+        "ibgeId":  "3518404",
+        "ibgeName":  "Guaratinguetá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  212,
+        "sspName":  "Guareí",
+        "ibgeId":  "3518503",
+        "ibgeName":  "Guareí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  213,
+        "sspName":  "Guariba",
+        "ibgeId":  "3518602",
+        "ibgeName":  "Guariba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  214,
+        "sspName":  "Guarujá",
+        "ibgeId":  "3518701",
+        "ibgeName":  "Guarujá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  215,
+        "sspName":  "Guarulhos",
+        "ibgeId":  "3518800",
+        "ibgeName":  "Guarulhos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  216,
+        "sspName":  "Guatapará",
+        "ibgeId":  "3518859",
+        "ibgeName":  "Guatapará",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  217,
+        "sspName":  "Guzolândia",
+        "ibgeId":  "3518909",
+        "ibgeName":  "Guzolândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  218,
+        "sspName":  "Herculândia",
+        "ibgeId":  "3519006",
+        "ibgeName":  "Herculândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  219,
+        "sspName":  "Holambra",
+        "ibgeId":  "3519055",
+        "ibgeName":  "Holambra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  220,
+        "sspName":  "Hortolândia",
+        "ibgeId":  "3519071",
+        "ibgeName":  "Hortolândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  221,
+        "sspName":  "Iacanga",
+        "ibgeId":  "3519105",
+        "ibgeName":  "Iacanga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  222,
+        "sspName":  "Iacri",
+        "ibgeId":  "3519204",
+        "ibgeName":  "Iacri",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  223,
+        "sspName":  "Iaras",
+        "ibgeId":  "3519253",
+        "ibgeName":  "Iaras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  224,
+        "sspName":  "Ibaté",
+        "ibgeId":  "3519303",
+        "ibgeName":  "Ibaté",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  225,
+        "sspName":  "Ibirá",
+        "ibgeId":  "3519402",
+        "ibgeName":  "Ibirá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  226,
+        "sspName":  "Ibirarema",
+        "ibgeId":  "3519501",
+        "ibgeName":  "Ibirarema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  227,
+        "sspName":  "Ibitinga",
+        "ibgeId":  "3519600",
+        "ibgeName":  "Ibitinga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  228,
+        "sspName":  "Ibiúna",
+        "ibgeId":  "3519709",
+        "ibgeName":  "Ibiúna",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  229,
+        "sspName":  "Icém",
+        "ibgeId":  "3519808",
+        "ibgeName":  "Icém",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  230,
+        "sspName":  "Iepê",
+        "ibgeId":  "3519907",
+        "ibgeName":  "Iepê",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  231,
+        "sspName":  "Igaraçu do Tietê",
+        "ibgeId":  "3520004",
+        "ibgeName":  "Igaraçu do Tietê",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  232,
+        "sspName":  "Igarapava",
+        "ibgeId":  "3520103",
+        "ibgeName":  "Igarapava",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  233,
+        "sspName":  "Igaratá",
+        "ibgeId":  "3520202",
+        "ibgeName":  "Igaratá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  234,
+        "sspName":  "Iguape",
+        "ibgeId":  "3520301",
+        "ibgeName":  "Iguape",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  235,
+        "sspName":  "Ilha Comprida",
+        "ibgeId":  "3520426",
+        "ibgeName":  "Ilha Comprida",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  236,
+        "sspName":  "Ilha Solteira",
+        "ibgeId":  "3520442",
+        "ibgeName":  "Ilha Solteira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  237,
+        "sspName":  "Ilhabela",
+        "ibgeId":  "3520400",
+        "ibgeName":  "Ilhabela",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  238,
+        "sspName":  "Indaiatuba",
+        "ibgeId":  "3520509",
+        "ibgeName":  "Indaiatuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  239,
+        "sspName":  "Indiana",
+        "ibgeId":  "3520608",
+        "ibgeName":  "Indiana",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  240,
+        "sspName":  "Indiaporã",
+        "ibgeId":  "3520707",
+        "ibgeName":  "Indiaporã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  241,
+        "sspName":  "Inúbia Paulista",
+        "ibgeId":  "3520806",
+        "ibgeName":  "Inúbia Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  242,
+        "sspName":  "Ipaussu",
+        "ibgeId":  "3520905",
+        "ibgeName":  "Ipaussu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  243,
+        "sspName":  "Iperó",
+        "ibgeId":  "3521002",
+        "ibgeName":  "Iperó",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  244,
+        "sspName":  "Ipeúna",
+        "ibgeId":  "3521101",
+        "ibgeName":  "Ipeúna",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  245,
+        "sspName":  "Ipiguá",
+        "ibgeId":  "3521150",
+        "ibgeName":  "Ipiguá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  246,
+        "sspName":  "Iporanga",
+        "ibgeId":  "3521200",
+        "ibgeName":  "Iporanga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  247,
+        "sspName":  "Ipuã",
+        "ibgeId":  "3521309",
+        "ibgeName":  "Ipuã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  248,
+        "sspName":  "Iracemápolis",
+        "ibgeId":  "3521408",
+        "ibgeName":  "Iracemápolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  249,
+        "sspName":  "Irapuã",
+        "ibgeId":  "3521507",
+        "ibgeName":  "Irapuã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  250,
+        "sspName":  "Irapuru",
+        "ibgeId":  "3521606",
+        "ibgeName":  "Irapuru",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  251,
+        "sspName":  "Itaberá",
+        "ibgeId":  "3521705",
+        "ibgeName":  "Itaberá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  252,
+        "sspName":  "Itaí",
+        "ibgeId":  "3521804",
+        "ibgeName":  "Itaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  253,
+        "sspName":  "Itajobi",
+        "ibgeId":  "3521903",
+        "ibgeName":  "Itajobi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  254,
+        "sspName":  "Itaju",
+        "ibgeId":  "3522000",
+        "ibgeName":  "Itaju",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  255,
+        "sspName":  "Itanhaém",
+        "ibgeId":  "3522109",
+        "ibgeName":  "Itanhaém",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  256,
+        "sspName":  "Itaóca",
+        "ibgeId":  "3522158",
+        "ibgeName":  "Itaoca",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  257,
+        "sspName":  "Itapecerica da Serra",
+        "ibgeId":  "3522208",
+        "ibgeName":  "Itapecerica da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  258,
+        "sspName":  "Itapetininga",
+        "ibgeId":  "3522307",
+        "ibgeName":  "Itapetininga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  259,
+        "sspName":  "Itapeva",
+        "ibgeId":  "3522406",
+        "ibgeName":  "Itapeva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  260,
+        "sspName":  "Itapevi",
+        "ibgeId":  "3522505",
+        "ibgeName":  "Itapevi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  261,
+        "sspName":  "Itapira",
+        "ibgeId":  "3522604",
+        "ibgeName":  "Itapira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  262,
+        "sspName":  "Itapirapuã Paulista",
+        "ibgeId":  "3522653",
+        "ibgeName":  "Itapirapuã Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  263,
+        "sspName":  "Itápolis",
+        "ibgeId":  "3522703",
+        "ibgeName":  "Itápolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  264,
+        "sspName":  "Itaporanga",
+        "ibgeId":  "3522802",
+        "ibgeName":  "Itaporanga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  265,
+        "sspName":  "Itapuí",
+        "ibgeId":  "3522901",
+        "ibgeName":  "Itapuí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  266,
+        "sspName":  "Itapura",
+        "ibgeId":  "3523008",
+        "ibgeName":  "Itapura",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  267,
+        "sspName":  "Itaquaquecetuba",
+        "ibgeId":  "3523107",
+        "ibgeName":  "Itaquaquecetuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  268,
+        "sspName":  "Itararé",
+        "ibgeId":  "3523206",
+        "ibgeName":  "Itararé",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  269,
+        "sspName":  "Itariri",
+        "ibgeId":  "3523305",
+        "ibgeName":  "Itariri",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  270,
+        "sspName":  "Itatiba",
+        "ibgeId":  "3523404",
+        "ibgeName":  "Itatiba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  271,
+        "sspName":  "Itatinga",
+        "ibgeId":  "3523503",
+        "ibgeName":  "Itatinga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  272,
+        "sspName":  "Itirapina",
+        "ibgeId":  "3523602",
+        "ibgeName":  "Itirapina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  273,
+        "sspName":  "Itirapuã",
+        "ibgeId":  "3523701",
+        "ibgeName":  "Itirapuã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  274,
+        "sspName":  "Itobi",
+        "ibgeId":  "3523800",
+        "ibgeName":  "Itobi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  275,
+        "sspName":  "Itu",
+        "ibgeId":  "3523909",
+        "ibgeName":  "Itu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  276,
+        "sspName":  "Itupeva",
+        "ibgeId":  "3524006",
+        "ibgeName":  "Itupeva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  277,
+        "sspName":  "Ituverava",
+        "ibgeId":  "3524105",
+        "ibgeName":  "Ituverava",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  278,
+        "sspName":  "Jaborandi",
+        "ibgeId":  "3524204",
+        "ibgeName":  "Jaborandi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  279,
+        "sspName":  "Jaboticabal",
+        "ibgeId":  "3524303",
+        "ibgeName":  "Jaboticabal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  280,
+        "sspName":  "Jacareí",
+        "ibgeId":  "3524402",
+        "ibgeName":  "Jacareí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  281,
+        "sspName":  "Jaci",
+        "ibgeId":  "3524501",
+        "ibgeName":  "Jaci",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  282,
+        "sspName":  "Jacupiranga",
+        "ibgeId":  "3524600",
+        "ibgeName":  "Jacupiranga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  283,
+        "sspName":  "Jaguariúna",
+        "ibgeId":  "3524709",
+        "ibgeName":  "Jaguariúna",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  284,
+        "sspName":  "Jales",
+        "ibgeId":  "3524808",
+        "ibgeName":  "Jales",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  285,
+        "sspName":  "Jambeiro",
+        "ibgeId":  "3524907",
+        "ibgeName":  "Jambeiro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  286,
+        "sspName":  "Jandira",
+        "ibgeId":  "3525003",
+        "ibgeName":  "Jandira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  287,
+        "sspName":  "Jardinópolis",
+        "ibgeId":  "3525102",
+        "ibgeName":  "Jardinópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  288,
+        "sspName":  "Jarinu",
+        "ibgeId":  "3525201",
+        "ibgeName":  "Jarinu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  289,
+        "sspName":  "Jaú",
+        "ibgeId":  "3525300",
+        "ibgeName":  "Jaú",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  290,
+        "sspName":  "Jeriquara",
+        "ibgeId":  "3525409",
+        "ibgeName":  "Jeriquara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  291,
+        "sspName":  "Joanópolis",
+        "ibgeId":  "3525508",
+        "ibgeName":  "Joanópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  292,
+        "sspName":  "João Ramalho",
+        "ibgeId":  "3525607",
+        "ibgeName":  "João Ramalho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  293,
+        "sspName":  "José Bonifácio",
+        "ibgeId":  "3525706",
+        "ibgeName":  "José Bonifácio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  294,
+        "sspName":  "Júlio Mesquita",
+        "ibgeId":  "3525805",
+        "ibgeName":  "Júlio Mesquita",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  295,
+        "sspName":  "Jumirim",
+        "ibgeId":  "3525854",
+        "ibgeName":  "Jumirim",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  296,
+        "sspName":  "Jundiaí",
+        "ibgeId":  "3525904",
+        "ibgeName":  "Jundiaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  297,
+        "sspName":  "Junqueirópolis",
+        "ibgeId":  "3526001",
+        "ibgeName":  "Junqueirópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  298,
+        "sspName":  "Juquiá",
+        "ibgeId":  "3526100",
+        "ibgeName":  "Juquiá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  299,
+        "sspName":  "Juquitiba",
+        "ibgeId":  "3526209",
+        "ibgeName":  "Juquitiba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  300,
+        "sspName":  "Lagoinha",
+        "ibgeId":  "3526308",
+        "ibgeName":  "Lagoinha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  301,
+        "sspName":  "Laranjal Paulista",
+        "ibgeId":  "3526407",
+        "ibgeName":  "Laranjal Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  302,
+        "sspName":  "Lavínia",
+        "ibgeId":  "3526506",
+        "ibgeName":  "Lavínia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  303,
+        "sspName":  "Lavrinhas",
+        "ibgeId":  "3526605",
+        "ibgeName":  "Lavrinhas",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  304,
+        "sspName":  "Leme",
+        "ibgeId":  "3526704",
+        "ibgeName":  "Leme",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  305,
+        "sspName":  "Lençóis Paulista",
+        "ibgeId":  "3526803",
+        "ibgeName":  "Lençóis Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  306,
+        "sspName":  "Limeira",
+        "ibgeId":  "3526902",
+        "ibgeName":  "Limeira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  307,
+        "sspName":  "Lindóia",
+        "ibgeId":  "3527009",
+        "ibgeName":  "Lindóia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  308,
+        "sspName":  "Lins",
+        "ibgeId":  "3527108",
+        "ibgeName":  "Lins",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  309,
+        "sspName":  "Lorena",
+        "ibgeId":  "3527207",
+        "ibgeName":  "Lorena",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  310,
+        "sspName":  "Lourdes",
+        "ibgeId":  "3527256",
+        "ibgeName":  "Lourdes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  311,
+        "sspName":  "Louveira",
+        "ibgeId":  "3527306",
+        "ibgeName":  "Louveira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  312,
+        "sspName":  "Lucélia",
+        "ibgeId":  "3527405",
+        "ibgeName":  "Lucélia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  313,
+        "sspName":  "Lucianópolis",
+        "ibgeId":  "3527504",
+        "ibgeName":  "Lucianópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  314,
+        "sspName":  "Luís Antônio",
+        "ibgeId":  "3527603",
+        "ibgeName":  "Luís Antônio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  315,
+        "sspName":  "Luiziânia",
+        "ibgeId":  "3527702",
+        "ibgeName":  "Luiziânia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  316,
+        "sspName":  "Lupércio",
+        "ibgeId":  "3527801",
+        "ibgeName":  "Lupércio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  317,
+        "sspName":  "Lutécia",
+        "ibgeId":  "3527900",
+        "ibgeName":  "Lutécia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  318,
+        "sspName":  "Macatuba",
+        "ibgeId":  "3528007",
+        "ibgeName":  "Macatuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  319,
+        "sspName":  "Macaubal",
+        "ibgeId":  "3528106",
+        "ibgeName":  "Macaubal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  320,
+        "sspName":  "Macedônia",
+        "ibgeId":  "3528205",
+        "ibgeName":  "Macedônia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  321,
+        "sspName":  "Magda",
+        "ibgeId":  "3528304",
+        "ibgeName":  "Magda",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  322,
+        "sspName":  "Mairinque",
+        "ibgeId":  "3528403",
+        "ibgeName":  "Mairinque",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  323,
+        "sspName":  "Mairiporã",
+        "ibgeId":  "3528502",
+        "ibgeName":  "Mairiporã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  324,
+        "sspName":  "Manduri",
+        "ibgeId":  "3528601",
+        "ibgeName":  "Manduri",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  325,
+        "sspName":  "Marabá Paulista",
+        "ibgeId":  "3528700",
+        "ibgeName":  "Marabá Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  326,
+        "sspName":  "Maracaí",
+        "ibgeId":  "3528809",
+        "ibgeName":  "Maracaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  327,
+        "sspName":  "Marapoama",
+        "ibgeId":  "3528858",
+        "ibgeName":  "Marapoama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  328,
+        "sspName":  "Mariápolis",
+        "ibgeId":  "3528908",
+        "ibgeName":  "Mariápolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  329,
+        "sspName":  "Marília",
+        "ibgeId":  "3529005",
+        "ibgeName":  "Marília",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  330,
+        "sspName":  "Marinópolis",
+        "ibgeId":  "3529104",
+        "ibgeName":  "Marinópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  331,
+        "sspName":  "Martinópolis",
+        "ibgeId":  "3529203",
+        "ibgeName":  "Martinópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  332,
+        "sspName":  "Matão",
+        "ibgeId":  "3529302",
+        "ibgeName":  "Matão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  333,
+        "sspName":  "Mauá",
+        "ibgeId":  "3529401",
+        "ibgeName":  "Mauá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  334,
+        "sspName":  "Mendonça",
+        "ibgeId":  "3529500",
+        "ibgeName":  "Mendonça",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  335,
+        "sspName":  "Meridiano",
+        "ibgeId":  "3529609",
+        "ibgeName":  "Meridiano",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  336,
+        "sspName":  "Mesópolis",
+        "ibgeId":  "3529658",
+        "ibgeName":  "Mesópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  337,
+        "sspName":  "Miguelópolis",
+        "ibgeId":  "3529708",
+        "ibgeName":  "Miguelópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  338,
+        "sspName":  "Mineiros do Tietê",
+        "ibgeId":  "3529807",
+        "ibgeName":  "Mineiros do Tietê",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  339,
+        "sspName":  "Mira Estrela",
+        "ibgeId":  "3530003",
+        "ibgeName":  "Mira Estrela",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  340,
+        "sspName":  "Miracatu",
+        "ibgeId":  "3529906",
+        "ibgeName":  "Miracatu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  341,
+        "sspName":  "Mirandópolis",
+        "ibgeId":  "3530102",
+        "ibgeName":  "Mirandópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  342,
+        "sspName":  "Mirante do Paranapanema",
+        "ibgeId":  "3530201",
+        "ibgeName":  "Mirante do Paranapanema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  343,
+        "sspName":  "Mirassol",
+        "ibgeId":  "3530300",
+        "ibgeName":  "Mirassol",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  344,
+        "sspName":  "Mirassolândia",
+        "ibgeId":  "3530409",
+        "ibgeName":  "Mirassolândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  345,
+        "sspName":  "Mococa",
+        "ibgeId":  "3530508",
+        "ibgeName":  "Mococa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  346,
+        "sspName":  "Mogi das Cruzes",
+        "ibgeId":  "3530607",
+        "ibgeName":  "Mogi das Cruzes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  347,
+        "sspName":  "Mogi Guaçu",
+        "ibgeId":  "3530706",
+        "ibgeName":  "Mogi Guaçu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  348,
+        "sspName":  "Mogi Mirim",
+        "ibgeId":  "3530805",
+        "ibgeName":  "Mogi Mirim",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  349,
+        "sspName":  "Mombuca",
+        "ibgeId":  "3530904",
+        "ibgeName":  "Mombuca",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  350,
+        "sspName":  "Monções",
+        "ibgeId":  "3531001",
+        "ibgeName":  "Monções",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  351,
+        "sspName":  "Mongaguá",
+        "ibgeId":  "3531100",
+        "ibgeName":  "Mongaguá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  352,
+        "sspName":  "Monte Alegre do Sul",
+        "ibgeId":  "3531209",
+        "ibgeName":  "Monte Alegre do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  353,
+        "sspName":  "Monte Alto",
+        "ibgeId":  "3531308",
+        "ibgeName":  "Monte Alto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  354,
+        "sspName":  "Monte Aprazível",
+        "ibgeId":  "3531407",
+        "ibgeName":  "Monte Aprazível",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  355,
+        "sspName":  "Monte Azul Paulista",
+        "ibgeId":  "3531506",
+        "ibgeName":  "Monte Azul Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  356,
+        "sspName":  "Monte Castelo",
+        "ibgeId":  "3531605",
+        "ibgeName":  "Monte Castelo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  357,
+        "sspName":  "Monte Mor",
+        "ibgeId":  "3531803",
+        "ibgeName":  "Monte Mor",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  358,
+        "sspName":  "Monteiro Lobato",
+        "ibgeId":  "3531704",
+        "ibgeName":  "Monteiro Lobato",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  359,
+        "sspName":  "Morro Agudo",
+        "ibgeId":  "3531902",
+        "ibgeName":  "Morro Agudo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  360,
+        "sspName":  "Morungaba",
+        "ibgeId":  "3532009",
+        "ibgeName":  "Morungaba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  361,
+        "sspName":  "Motuca",
+        "ibgeId":  "3532058",
+        "ibgeName":  "Motuca",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  362,
+        "sspName":  "Murutinga do Sul",
+        "ibgeId":  "3532108",
+        "ibgeName":  "Murutinga do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  363,
+        "sspName":  "Nantes",
+        "ibgeId":  "3532157",
+        "ibgeName":  "Nantes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  364,
+        "sspName":  "Narandiba",
+        "ibgeId":  "3532207",
+        "ibgeName":  "Narandiba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  365,
+        "sspName":  "Natividade da Serra",
+        "ibgeId":  "3532306",
+        "ibgeName":  "Natividade da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  366,
+        "sspName":  "Nazaré Paulista",
+        "ibgeId":  "3532405",
+        "ibgeName":  "Nazaré Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  367,
+        "sspName":  "Neves Paulista",
+        "ibgeId":  "3532504",
+        "ibgeName":  "Neves Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  368,
+        "sspName":  "Nhandeara",
+        "ibgeId":  "3532603",
+        "ibgeName":  "Nhandeara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  369,
+        "sspName":  "Nipoã",
+        "ibgeId":  "3532702",
+        "ibgeName":  "Nipoã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  370,
+        "sspName":  "Nova Aliança",
+        "ibgeId":  "3532801",
+        "ibgeName":  "Nova Aliança",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  371,
+        "sspName":  "Nova Campina",
+        "ibgeId":  "3532827",
+        "ibgeName":  "Nova Campina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  372,
+        "sspName":  "Nova Canaã Paulista",
+        "ibgeId":  "3532843",
+        "ibgeName":  "Nova Canaã Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  373,
+        "sspName":  "Nova Castilho",
+        "ibgeId":  "3532868",
+        "ibgeName":  "Nova Castilho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  374,
+        "sspName":  "Nova Europa",
+        "ibgeId":  "3532900",
+        "ibgeName":  "Nova Europa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  375,
+        "sspName":  "Nova Granada",
+        "ibgeId":  "3533007",
+        "ibgeName":  "Nova Granada",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  376,
+        "sspName":  "Nova Guataporanga",
+        "ibgeId":  "3533106",
+        "ibgeName":  "Nova Guataporanga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  377,
+        "sspName":  "Nova Independência",
+        "ibgeId":  "3533205",
+        "ibgeName":  "Nova Independência",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  378,
+        "sspName":  "Nova Luzitânia",
+        "ibgeId":  "3533304",
+        "ibgeName":  "Nova Luzitânia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  379,
+        "sspName":  "Nova Odessa",
+        "ibgeId":  "3533403",
+        "ibgeName":  "Nova Odessa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  380,
+        "sspName":  "Novais",
+        "ibgeId":  "3533254",
+        "ibgeName":  "Novais",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  381,
+        "sspName":  "Novo Horizonte",
+        "ibgeId":  "3533502",
+        "ibgeName":  "Novo Horizonte",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  382,
+        "sspName":  "Nuporanga",
+        "ibgeId":  "3533601",
+        "ibgeName":  "Nuporanga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  383,
+        "sspName":  "Ocauçu",
+        "ibgeId":  "3533700",
+        "ibgeName":  "Ocauçu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  384,
+        "sspName":  "Óleo",
+        "ibgeId":  "3533809",
+        "ibgeName":  "Óleo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  385,
+        "sspName":  "Olímpia",
+        "ibgeId":  "3533908",
+        "ibgeName":  "Olímpia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  386,
+        "sspName":  "Onda Verde",
+        "ibgeId":  "3534005",
+        "ibgeName":  "Onda Verde",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  387,
+        "sspName":  "Oriente",
+        "ibgeId":  "3534104",
+        "ibgeName":  "Oriente",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  388,
+        "sspName":  "Orindiúva",
+        "ibgeId":  "3534203",
+        "ibgeName":  "Orindiúva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  389,
+        "sspName":  "Orlândia",
+        "ibgeId":  "3534302",
+        "ibgeName":  "Orlândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  390,
+        "sspName":  "Osasco",
+        "ibgeId":  "3534401",
+        "ibgeName":  "Osasco",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  391,
+        "sspName":  "Oscar Bressane",
+        "ibgeId":  "3534500",
+        "ibgeName":  "Oscar Bressane",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  392,
+        "sspName":  "Osvaldo Cruz",
+        "ibgeId":  "3534609",
+        "ibgeName":  "Osvaldo Cruz",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  393,
+        "sspName":  "Ourinhos",
+        "ibgeId":  "3534708",
+        "ibgeName":  "Ourinhos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  394,
+        "sspName":  "Ouro Verde",
+        "ibgeId":  "3534807",
+        "ibgeName":  "Ouro Verde",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  395,
+        "sspName":  "Ouroeste",
+        "ibgeId":  "3534757",
+        "ibgeName":  "Ouroeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  396,
+        "sspName":  "Pacaembu",
+        "ibgeId":  "3534906",
+        "ibgeName":  "Pacaembu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  397,
+        "sspName":  "Palestina",
+        "ibgeId":  "3535002",
+        "ibgeName":  "Palestina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  398,
+        "sspName":  "Palmares Paulista",
+        "ibgeId":  "3535101",
+        "ibgeName":  "Palmares Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  399,
+        "sspName":  "Palmeira d\u0027Oeste",
+        "ibgeId":  "3535200",
+        "ibgeName":  "Palmeira d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  400,
+        "sspName":  "Palmital",
+        "ibgeId":  "3535309",
+        "ibgeName":  "Palmital",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  401,
+        "sspName":  "Panorama",
+        "ibgeId":  "3535408",
+        "ibgeName":  "Panorama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  402,
+        "sspName":  "Paraguaçu Paulista",
+        "ibgeId":  "3535507",
+        "ibgeName":  "Paraguaçu Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  403,
+        "sspName":  "Paraibuna",
+        "ibgeId":  "3535606",
+        "ibgeName":  "Paraibuna",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  404,
+        "sspName":  "Paraíso",
+        "ibgeId":  "3535705",
+        "ibgeName":  "Paraíso",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  405,
+        "sspName":  "Paranapanema",
+        "ibgeId":  "3535804",
+        "ibgeName":  "Paranapanema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  406,
+        "sspName":  "Paranapuã",
+        "ibgeId":  "3535903",
+        "ibgeName":  "Paranapuã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  407,
+        "sspName":  "Parapuã",
+        "ibgeId":  "3536000",
+        "ibgeName":  "Parapuã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  408,
+        "sspName":  "Pardinho",
+        "ibgeId":  "3536109",
+        "ibgeName":  "Pardinho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  409,
+        "sspName":  "Pariquera-Açu",
+        "ibgeId":  "3536208",
+        "ibgeName":  "Pariquera-Açu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  410,
+        "sspName":  "Parisi",
+        "ibgeId":  "3536257",
+        "ibgeName":  "Parisi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  411,
+        "sspName":  "Patrocínio Paulista",
+        "ibgeId":  "3536307",
+        "ibgeName":  "Patrocínio Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  412,
+        "sspName":  "Paulicéia",
+        "ibgeId":  "3536406",
+        "ibgeName":  "Paulicéia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  413,
+        "sspName":  "Paulínia",
+        "ibgeId":  "3536505",
+        "ibgeName":  "Paulínia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  414,
+        "sspName":  "Paulistânia",
+        "ibgeId":  "3536570",
+        "ibgeName":  "Paulistânia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  415,
+        "sspName":  "Paulo de Faria",
+        "ibgeId":  "3536604",
+        "ibgeName":  "Paulo de Faria",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  416,
+        "sspName":  "Pederneiras",
+        "ibgeId":  "3536703",
+        "ibgeName":  "Pederneiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  417,
+        "sspName":  "Pedra Bela",
+        "ibgeId":  "3536802",
+        "ibgeName":  "Pedra Bela",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  418,
+        "sspName":  "Pedranópolis",
+        "ibgeId":  "3536901",
+        "ibgeName":  "Pedranópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  419,
+        "sspName":  "Pedregulho",
+        "ibgeId":  "3537008",
+        "ibgeName":  "Pedregulho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  420,
+        "sspName":  "Pedreira",
+        "ibgeId":  "3537107",
+        "ibgeName":  "Pedreira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  421,
+        "sspName":  "Pedrinhas Paulista",
+        "ibgeId":  "3537156",
+        "ibgeName":  "Pedrinhas Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  422,
+        "sspName":  "Pedro de Toledo",
+        "ibgeId":  "3537206",
+        "ibgeName":  "Pedro de Toledo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  423,
+        "sspName":  "Penápolis",
+        "ibgeId":  "3537305",
+        "ibgeName":  "Penápolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  424,
+        "sspName":  "Pereira Barreto",
+        "ibgeId":  "3537404",
+        "ibgeName":  "Pereira Barreto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  425,
+        "sspName":  "Pereiras",
+        "ibgeId":  "3537503",
+        "ibgeName":  "Pereiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  426,
+        "sspName":  "Peruíbe",
+        "ibgeId":  "3537602",
+        "ibgeName":  "Peruíbe",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  427,
+        "sspName":  "Piacatu",
+        "ibgeId":  "3537701",
+        "ibgeName":  "Piacatu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  428,
+        "sspName":  "Piedade",
+        "ibgeId":  "3537800",
+        "ibgeName":  "Piedade",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  429,
+        "sspName":  "Pilar do Sul",
+        "ibgeId":  "3537909",
+        "ibgeName":  "Pilar do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  430,
+        "sspName":  "Pindamonhangaba",
+        "ibgeId":  "3538006",
+        "ibgeName":  "Pindamonhangaba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  431,
+        "sspName":  "Pindorama",
+        "ibgeId":  "3538105",
+        "ibgeName":  "Pindorama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  432,
+        "sspName":  "Pinhalzinho",
+        "ibgeId":  "3538204",
+        "ibgeName":  "Pinhalzinho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  433,
+        "sspName":  "Piquerobi",
+        "ibgeId":  "3538303",
+        "ibgeName":  "Piquerobi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  434,
+        "sspName":  "Piquete",
+        "ibgeId":  "3538501",
+        "ibgeName":  "Piquete",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  435,
+        "sspName":  "Piracaia",
+        "ibgeId":  "3538600",
+        "ibgeName":  "Piracaia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  436,
+        "sspName":  "Piracicaba",
+        "ibgeId":  "3538709",
+        "ibgeName":  "Piracicaba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  437,
+        "sspName":  "Piraju",
+        "ibgeId":  "3538808",
+        "ibgeName":  "Piraju",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  438,
+        "sspName":  "Pirajuí",
+        "ibgeId":  "3538907",
+        "ibgeName":  "Pirajuí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  439,
+        "sspName":  "Pirangi",
+        "ibgeId":  "3539004",
+        "ibgeName":  "Pirangi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  440,
+        "sspName":  "Pirapora do Bom Jesus",
+        "ibgeId":  "3539103",
+        "ibgeName":  "Pirapora do Bom Jesus",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  441,
+        "sspName":  "Pirapozinho",
+        "ibgeId":  "3539202",
+        "ibgeName":  "Pirapozinho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  442,
+        "sspName":  "Pirassununga",
+        "ibgeId":  "3539301",
+        "ibgeName":  "Pirassununga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  443,
+        "sspName":  "Piratininga",
+        "ibgeId":  "3539400",
+        "ibgeName":  "Piratininga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  444,
+        "sspName":  "Pitangueiras",
+        "ibgeId":  "3539509",
+        "ibgeName":  "Pitangueiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  445,
+        "sspName":  "Planalto",
+        "ibgeId":  "3539608",
+        "ibgeName":  "Planalto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  446,
+        "sspName":  "Platina",
+        "ibgeId":  "3539707",
+        "ibgeName":  "Platina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  447,
+        "sspName":  "Poá",
+        "ibgeId":  "3539806",
+        "ibgeName":  "Poá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  448,
+        "sspName":  "Poloni",
+        "ibgeId":  "3539905",
+        "ibgeName":  "Poloni",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  449,
+        "sspName":  "Pompéia",
+        "ibgeId":  "3540002",
+        "ibgeName":  "Pompéia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  450,
+        "sspName":  "Pongaí",
+        "ibgeId":  "3540101",
+        "ibgeName":  "Pongaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  451,
+        "sspName":  "Pontal",
+        "ibgeId":  "3540200",
+        "ibgeName":  "Pontal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  452,
+        "sspName":  "Pontalinda",
+        "ibgeId":  "3540259",
+        "ibgeName":  "Pontalinda",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  453,
+        "sspName":  "Pontes Gestal",
+        "ibgeId":  "3540309",
+        "ibgeName":  "Pontes Gestal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  454,
+        "sspName":  "Populina",
+        "ibgeId":  "3540408",
+        "ibgeName":  "Populina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  455,
+        "sspName":  "Porangaba",
+        "ibgeId":  "3540507",
+        "ibgeName":  "Porangaba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  456,
+        "sspName":  "Porto Feliz",
+        "ibgeId":  "3540606",
+        "ibgeName":  "Porto Feliz",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  457,
+        "sspName":  "Porto Ferreira",
+        "ibgeId":  "3540705",
+        "ibgeName":  "Porto Ferreira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  458,
+        "sspName":  "Potim",
+        "ibgeId":  "3540754",
+        "ibgeName":  "Potim",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  459,
+        "sspName":  "Potirendaba",
+        "ibgeId":  "3540804",
+        "ibgeName":  "Potirendaba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  460,
+        "sspName":  "Pracinha",
+        "ibgeId":  "3540853",
+        "ibgeName":  "Pracinha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  461,
+        "sspName":  "Pradópolis",
+        "ibgeId":  "3540903",
+        "ibgeName":  "Pradópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  462,
+        "sspName":  "Praia Grande",
+        "ibgeId":  "3541000",
+        "ibgeName":  "Praia Grande",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  463,
+        "sspName":  "Pratânia",
+        "ibgeId":  "3541059",
+        "ibgeName":  "Pratânia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  464,
+        "sspName":  "Presidente Alves",
+        "ibgeId":  "3541109",
+        "ibgeName":  "Presidente Alves",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  465,
+        "sspName":  "Presidente Bernardes",
+        "ibgeId":  "3541208",
+        "ibgeName":  "Presidente Bernardes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  466,
+        "sspName":  "Presidente Epitácio",
+        "ibgeId":  "3541307",
+        "ibgeName":  "Presidente Epitácio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  467,
+        "sspName":  "Presidente Prudente",
+        "ibgeId":  "3541406",
+        "ibgeName":  "Presidente Prudente",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  468,
+        "sspName":  "Presidente Venceslau",
+        "ibgeId":  "3541505",
+        "ibgeName":  "Presidente Venceslau",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  469,
+        "sspName":  "Promissão",
+        "ibgeId":  "3541604",
+        "ibgeName":  "Promissão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  470,
+        "sspName":  "Quadra",
+        "ibgeId":  "3541653",
+        "ibgeName":  "Quadra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  471,
+        "sspName":  "Quatá",
+        "ibgeId":  "3541703",
+        "ibgeName":  "Quatá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  472,
+        "sspName":  "Queiroz",
+        "ibgeId":  "3541802",
+        "ibgeName":  "Queiroz",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  473,
+        "sspName":  "Queluz",
+        "ibgeId":  "3541901",
+        "ibgeName":  "Queluz",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  474,
+        "sspName":  "Quintana",
+        "ibgeId":  "3542008",
+        "ibgeName":  "Quintana",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  475,
+        "sspName":  "Rafard",
+        "ibgeId":  "3542107",
+        "ibgeName":  "Rafard",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  476,
+        "sspName":  "Rancharia",
+        "ibgeId":  "3542206",
+        "ibgeName":  "Rancharia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  477,
+        "sspName":  "Redenção da Serra",
+        "ibgeId":  "3542305",
+        "ibgeName":  "Redenção da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  478,
+        "sspName":  "Regente Feijó",
+        "ibgeId":  "3542404",
+        "ibgeName":  "Regente Feijó",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  479,
+        "sspName":  "Reginópolis",
+        "ibgeId":  "3542503",
+        "ibgeName":  "Reginópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  480,
+        "sspName":  "Registro",
+        "ibgeId":  "3542602",
+        "ibgeName":  "Registro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  481,
+        "sspName":  "Restinga",
+        "ibgeId":  "3542701",
+        "ibgeName":  "Restinga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  482,
+        "sspName":  "Ribeira",
+        "ibgeId":  "3542800",
+        "ibgeName":  "Ribeira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  483,
+        "sspName":  "Ribeirão Bonito",
+        "ibgeId":  "3542909",
+        "ibgeName":  "Ribeirão Bonito",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  484,
+        "sspName":  "Ribeirão Branco",
+        "ibgeId":  "3543006",
+        "ibgeName":  "Ribeirão Branco",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  485,
+        "sspName":  "Ribeirão Corrente",
+        "ibgeId":  "3543105",
+        "ibgeName":  "Ribeirão Corrente",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  486,
+        "sspName":  "Ribeirão do Sul",
+        "ibgeId":  "3543204",
+        "ibgeName":  "Ribeirão do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  487,
+        "sspName":  "Ribeirão dos Índios",
+        "ibgeId":  "3543238",
+        "ibgeName":  "Ribeirão dos Índios",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  488,
+        "sspName":  "Ribeirão Grande",
+        "ibgeId":  "3543253",
+        "ibgeName":  "Ribeirão Grande",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  489,
+        "sspName":  "Ribeirão Pires",
+        "ibgeId":  "3543303",
+        "ibgeName":  "Ribeirão Pires",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  490,
+        "sspName":  "Ribeirão Preto",
+        "ibgeId":  "3543402",
+        "ibgeName":  "Ribeirão Preto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  491,
+        "sspName":  "Rifaina",
+        "ibgeId":  "3543600",
+        "ibgeName":  "Rifaina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  492,
+        "sspName":  "Rincão",
+        "ibgeId":  "3543709",
+        "ibgeName":  "Rincão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  493,
+        "sspName":  "Rinópolis",
+        "ibgeId":  "3543808",
+        "ibgeName":  "Rinópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  494,
+        "sspName":  "Rio Claro",
+        "ibgeId":  "3543907",
+        "ibgeName":  "Rio Claro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  495,
+        "sspName":  "Rio das Pedras",
+        "ibgeId":  "3544004",
+        "ibgeName":  "Rio das Pedras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  496,
+        "sspName":  "Rio Grande da Serra",
+        "ibgeId":  "3544103",
+        "ibgeName":  "Rio Grande da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  497,
+        "sspName":  "Riolândia",
+        "ibgeId":  "3544202",
+        "ibgeName":  "Riolândia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  498,
+        "sspName":  "Riversul",
+        "ibgeId":  "3543501",
+        "ibgeName":  "Riversul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  499,
+        "sspName":  "Rosana",
+        "ibgeId":  "3544251",
+        "ibgeName":  "Rosana",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  500,
+        "sspName":  "Roseira",
+        "ibgeId":  "3544301",
+        "ibgeName":  "Roseira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  501,
+        "sspName":  "Rubiácea",
+        "ibgeId":  "3544400",
+        "ibgeName":  "Rubiácea",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  502,
+        "sspName":  "Rubinéia",
+        "ibgeId":  "3544509",
+        "ibgeName":  "Rubinéia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  503,
+        "sspName":  "Sabino",
+        "ibgeId":  "3544608",
+        "ibgeName":  "Sabino",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  504,
+        "sspName":  "Sagres",
+        "ibgeId":  "3544707",
+        "ibgeName":  "Sagres",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  505,
+        "sspName":  "Sales",
+        "ibgeId":  "3544806",
+        "ibgeName":  "Sales",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  506,
+        "sspName":  "Sales Oliveira",
+        "ibgeId":  "3544905",
+        "ibgeName":  "Sales Oliveira",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  507,
+        "sspName":  "Salesópolis",
+        "ibgeId":  "3545001",
+        "ibgeName":  "Salesópolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  508,
+        "sspName":  "Salmourão",
+        "ibgeId":  "3545100",
+        "ibgeName":  "Salmourão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  509,
+        "sspName":  "Saltinho",
+        "ibgeId":  "3545159",
+        "ibgeName":  "Saltinho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  510,
+        "sspName":  "Salto",
+        "ibgeId":  "3545209",
+        "ibgeName":  "Salto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  511,
+        "sspName":  "Salto de Pirapora",
+        "ibgeId":  "3545308",
+        "ibgeName":  "Salto de Pirapora",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  512,
+        "sspName":  "Salto Grande",
+        "ibgeId":  "3545407",
+        "ibgeName":  "Salto Grande",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  513,
+        "sspName":  "Sandovalina",
+        "ibgeId":  "3545506",
+        "ibgeName":  "Sandovalina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  514,
+        "sspName":  "Santa Adélia",
+        "ibgeId":  "3545605",
+        "ibgeName":  "Santa Adélia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  515,
+        "sspName":  "Santa Albertina",
+        "ibgeId":  "3545704",
+        "ibgeName":  "Santa Albertina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  516,
+        "sspName":  "Santa Bárbara d\u0027Oeste",
+        "ibgeId":  "3545803",
+        "ibgeName":  "Santa Bárbara d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  517,
+        "sspName":  "Santa Branca",
+        "ibgeId":  "3546009",
+        "ibgeName":  "Santa Branca",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  518,
+        "sspName":  "Santa Clara d\u0027Oeste",
+        "ibgeId":  "3546108",
+        "ibgeName":  "Santa Clara d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  519,
+        "sspName":  "Santa Cruz da Conceição",
+        "ibgeId":  "3546207",
+        "ibgeName":  "Santa Cruz da Conceição",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  520,
+        "sspName":  "Santa Cruz da Esperança",
+        "ibgeId":  "3546256",
+        "ibgeName":  "Santa Cruz da Esperança",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  521,
+        "sspName":  "Santa Cruz das Palmeiras",
+        "ibgeId":  "3546306",
+        "ibgeName":  "Santa Cruz das Palmeiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  522,
+        "sspName":  "Santa Cruz do Rio Pardo",
+        "ibgeId":  "3546405",
+        "ibgeName":  "Santa Cruz do Rio Pardo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  523,
+        "sspName":  "Santa Ernestina",
+        "ibgeId":  "3546504",
+        "ibgeName":  "Santa Ernestina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  524,
+        "sspName":  "Santa Fé do Sul",
+        "ibgeId":  "3546603",
+        "ibgeName":  "Santa Fé do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  525,
+        "sspName":  "Santa Gertrudes",
+        "ibgeId":  "3546702",
+        "ibgeName":  "Santa Gertrudes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  526,
+        "sspName":  "Santa Isabel",
+        "ibgeId":  "3546801",
+        "ibgeName":  "Santa Isabel",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  527,
+        "sspName":  "Santa Lúcia",
+        "ibgeId":  "3546900",
+        "ibgeName":  "Santa Lúcia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  528,
+        "sspName":  "Santa Maria da Serra",
+        "ibgeId":  "3547007",
+        "ibgeName":  "Santa Maria da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  529,
+        "sspName":  "Santa Mercedes",
+        "ibgeId":  "3547106",
+        "ibgeName":  "Santa Mercedes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  531,
+        "sspName":  "Santa Rita d\u0027Oeste",
+        "ibgeId":  "3547403",
+        "ibgeName":  "Santa Rita d\u0027Oeste",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  530,
+        "sspName":  "Santa Rita do Passa Quatro",
+        "ibgeId":  "3547502",
+        "ibgeName":  "Santa Rita do Passa Quatro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  532,
+        "sspName":  "Santa Rosa do Viterbo",
+        "ibgeId":  "3547601",
+        "ibgeName":  "Santa Rosa de Viterbo",
+        "method":  "reviewed-alias"
+    },
+    {
+        "sspId":  533,
+        "sspName":  "Santa Salete",
+        "ibgeId":  "3547650",
+        "ibgeName":  "Santa Salete",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  534,
+        "sspName":  "Santana da Ponte Pensa",
+        "ibgeId":  "3547205",
+        "ibgeName":  "Santana da Ponte Pensa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  535,
+        "sspName":  "Santana de Parnaíba",
+        "ibgeId":  "3547304",
+        "ibgeName":  "Santana de Parnaíba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  536,
+        "sspName":  "Santo Anastácio",
+        "ibgeId":  "3547700",
+        "ibgeName":  "Santo Anastácio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  537,
+        "sspName":  "Santo André",
+        "ibgeId":  "3547809",
+        "ibgeName":  "Santo André",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  538,
+        "sspName":  "Santo Antônio da Alegria",
+        "ibgeId":  "3547908",
+        "ibgeName":  "Santo Antônio da Alegria",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  539,
+        "sspName":  "Santo Antônio de Posse",
+        "ibgeId":  "3548005",
+        "ibgeName":  "Santo Antônio de Posse",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  540,
+        "sspName":  "Santo Antônio do Aracanguá",
+        "ibgeId":  "3548054",
+        "ibgeName":  "Santo Antônio do Aracanguá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  541,
+        "sspName":  "Santo Antônio do Jardim",
+        "ibgeId":  "3548104",
+        "ibgeName":  "Santo Antônio do Jardim",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  542,
+        "sspName":  "Santo Antônio do Pinhal",
+        "ibgeId":  "3548203",
+        "ibgeName":  "Santo Antônio do Pinhal",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  543,
+        "sspName":  "Santo Expedito",
+        "ibgeId":  "3548302",
+        "ibgeName":  "Santo Expedito",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  544,
+        "sspName":  "Santópolis do Aguapeí",
+        "ibgeId":  "3548401",
+        "ibgeName":  "Santópolis do Aguapeí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  545,
+        "sspName":  "Santos",
+        "ibgeId":  "3548500",
+        "ibgeName":  "Santos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  546,
+        "sspName":  "São Bento do Sapucaí",
+        "ibgeId":  "3548609",
+        "ibgeName":  "São Bento do Sapucaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  547,
+        "sspName":  "São Bernardo do Campo",
+        "ibgeId":  "3548708",
+        "ibgeName":  "São Bernardo do Campo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  548,
+        "sspName":  "São Caetano do Sul",
+        "ibgeId":  "3548807",
+        "ibgeName":  "São Caetano do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  549,
+        "sspName":  "São Carlos",
+        "ibgeId":  "3548906",
+        "ibgeName":  "São Carlos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  550,
+        "sspName":  "São Francisco",
+        "ibgeId":  "3549003",
+        "ibgeName":  "São Francisco",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  551,
+        "sspName":  "São João da Boa Vista",
+        "ibgeId":  "3549102",
+        "ibgeName":  "São João da Boa Vista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  552,
+        "sspName":  "São João das Duas Pontes",
+        "ibgeId":  "3549201",
+        "ibgeName":  "São João das Duas Pontes",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  553,
+        "sspName":  "São João de Iracema",
+        "ibgeId":  "3549250",
+        "ibgeName":  "São João de Iracema",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  554,
+        "sspName":  "São João do Pau d\u0027Alho",
+        "ibgeId":  "3549300",
+        "ibgeName":  "São João do Pau d\u0027Alho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  555,
+        "sspName":  "São Joaquim da Barra",
+        "ibgeId":  "3549409",
+        "ibgeName":  "São Joaquim da Barra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  556,
+        "sspName":  "São José da Bela Vista",
+        "ibgeId":  "3549508",
+        "ibgeName":  "São José da Bela Vista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  557,
+        "sspName":  "São José do Barreiro",
+        "ibgeId":  "3549607",
+        "ibgeName":  "São José do Barreiro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  558,
+        "sspName":  "São José do Rio Pardo",
+        "ibgeId":  "3549706",
+        "ibgeName":  "São José do Rio Pardo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  559,
+        "sspName":  "São José do Rio Preto",
+        "ibgeId":  "3549805",
+        "ibgeName":  "São José do Rio Preto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  560,
+        "sspName":  "São José dos Campos",
+        "ibgeId":  "3549904",
+        "ibgeName":  "São José dos Campos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  561,
+        "sspName":  "São Lourenço da Serra",
+        "ibgeId":  "3549953",
+        "ibgeName":  "São Lourenço da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  562,
+        "sspName":  "São Luís do Paraitinga",
+        "ibgeId":  "3550001",
+        "ibgeName":  "São Luiz do Paraitinga",
+        "method":  "reviewed-alias"
+    },
+    {
+        "sspId":  563,
+        "sspName":  "São Manuel",
+        "ibgeId":  "3550100",
+        "ibgeName":  "São Manuel",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  564,
+        "sspName":  "São Miguel Arcanjo",
+        "ibgeId":  "3550209",
+        "ibgeName":  "São Miguel Arcanjo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  565,
+        "sspName":  "São Paulo",
+        "ibgeId":  "3550308",
+        "ibgeName":  "São Paulo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  566,
+        "sspName":  "São Pedro",
+        "ibgeId":  "3550407",
+        "ibgeName":  "São Pedro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  567,
+        "sspName":  "São Pedro do Turvo",
+        "ibgeId":  "3550506",
+        "ibgeName":  "São Pedro do Turvo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  568,
+        "sspName":  "São Roque",
+        "ibgeId":  "3550605",
+        "ibgeName":  "São Roque",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  569,
+        "sspName":  "São Sebastião",
+        "ibgeId":  "3550704",
+        "ibgeName":  "São Sebastião",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  570,
+        "sspName":  "São Sebastião da Grama",
+        "ibgeId":  "3550803",
+        "ibgeName":  "São Sebastião da Grama",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  571,
+        "sspName":  "São Simão",
+        "ibgeId":  "3550902",
+        "ibgeName":  "São Simão",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  572,
+        "sspName":  "São Vicente",
+        "ibgeId":  "3551009",
+        "ibgeName":  "São Vicente",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  573,
+        "sspName":  "Sarapuí",
+        "ibgeId":  "3551108",
+        "ibgeName":  "Sarapuí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  574,
+        "sspName":  "Sarutaiá",
+        "ibgeId":  "3551207",
+        "ibgeName":  "Sarutaiá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  575,
+        "sspName":  "Sebastianópolis do Sul",
+        "ibgeId":  "3551306",
+        "ibgeName":  "Sebastianópolis do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  576,
+        "sspName":  "Serra Azul",
+        "ibgeId":  "3551405",
+        "ibgeName":  "Serra Azul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  577,
+        "sspName":  "Serra Negra",
+        "ibgeId":  "3551603",
+        "ibgeName":  "Serra Negra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  578,
+        "sspName":  "Serrana",
+        "ibgeId":  "3551504",
+        "ibgeName":  "Serrana",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  579,
+        "sspName":  "Sertãozinho",
+        "ibgeId":  "3551702",
+        "ibgeName":  "Sertãozinho",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  580,
+        "sspName":  "Sete Barras",
+        "ibgeId":  "3551801",
+        "ibgeName":  "Sete Barras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  581,
+        "sspName":  "Severínia",
+        "ibgeId":  "3551900",
+        "ibgeName":  "Severínia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  582,
+        "sspName":  "Silveiras",
+        "ibgeId":  "3552007",
+        "ibgeName":  "Silveiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  583,
+        "sspName":  "Socorro",
+        "ibgeId":  "3552106",
+        "ibgeName":  "Socorro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  584,
+        "sspName":  "Sorocaba",
+        "ibgeId":  "3552205",
+        "ibgeName":  "Sorocaba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  585,
+        "sspName":  "Sud Mennucci",
+        "ibgeId":  "3552304",
+        "ibgeName":  "Sud Mennucci",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  586,
+        "sspName":  "Sumaré",
+        "ibgeId":  "3552403",
+        "ibgeName":  "Sumaré",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  587,
+        "sspName":  "Suzanápolis",
+        "ibgeId":  "3552551",
+        "ibgeName":  "Suzanápolis",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  588,
+        "sspName":  "Suzano",
+        "ibgeId":  "3552502",
+        "ibgeName":  "Suzano",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  589,
+        "sspName":  "Tabapuã",
+        "ibgeId":  "3552601",
+        "ibgeName":  "Tabapuã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  590,
+        "sspName":  "Tabatinga",
+        "ibgeId":  "3552700",
+        "ibgeName":  "Tabatinga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  591,
+        "sspName":  "Taboão da Serra",
+        "ibgeId":  "3552809",
+        "ibgeName":  "Taboão da Serra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  592,
+        "sspName":  "Taciba",
+        "ibgeId":  "3552908",
+        "ibgeName":  "Taciba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  593,
+        "sspName":  "Taguaí",
+        "ibgeId":  "3553005",
+        "ibgeName":  "Taguaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  594,
+        "sspName":  "Taiaçu",
+        "ibgeId":  "3553104",
+        "ibgeName":  "Taiaçu",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  595,
+        "sspName":  "Taiúva",
+        "ibgeId":  "3553203",
+        "ibgeName":  "Taiúva",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  596,
+        "sspName":  "Tambaú",
+        "ibgeId":  "3553302",
+        "ibgeName":  "Tambaú",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  597,
+        "sspName":  "Tanabi",
+        "ibgeId":  "3553401",
+        "ibgeName":  "Tanabi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  598,
+        "sspName":  "Tapiraí",
+        "ibgeId":  "3553500",
+        "ibgeName":  "Tapiraí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  599,
+        "sspName":  "Tapiratiba",
+        "ibgeId":  "3553609",
+        "ibgeName":  "Tapiratiba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  600,
+        "sspName":  "Taquaral",
+        "ibgeId":  "3553658",
+        "ibgeName":  "Taquaral",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  601,
+        "sspName":  "Taquaritinga",
+        "ibgeId":  "3553708",
+        "ibgeName":  "Taquaritinga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  602,
+        "sspName":  "Taquarituba",
+        "ibgeId":  "3553807",
+        "ibgeName":  "Taquarituba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  603,
+        "sspName":  "Taquarivaí",
+        "ibgeId":  "3553856",
+        "ibgeName":  "Taquarivaí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  604,
+        "sspName":  "Tarabaí",
+        "ibgeId":  "3553906",
+        "ibgeName":  "Tarabai",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  605,
+        "sspName":  "Tarumã",
+        "ibgeId":  "3553955",
+        "ibgeName":  "Tarumã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  606,
+        "sspName":  "Tatuí",
+        "ibgeId":  "3554003",
+        "ibgeName":  "Tatuí",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  607,
+        "sspName":  "Taubaté",
+        "ibgeId":  "3554102",
+        "ibgeName":  "Taubaté",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  608,
+        "sspName":  "Tejupá",
+        "ibgeId":  "3554201",
+        "ibgeName":  "Tejupá",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  609,
+        "sspName":  "Teodoro Sampaio",
+        "ibgeId":  "3554300",
+        "ibgeName":  "Teodoro Sampaio",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  610,
+        "sspName":  "Terra Roxa",
+        "ibgeId":  "3554409",
+        "ibgeName":  "Terra Roxa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  611,
+        "sspName":  "Tietê",
+        "ibgeId":  "3554508",
+        "ibgeName":  "Tietê",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  612,
+        "sspName":  "Timburi",
+        "ibgeId":  "3554607",
+        "ibgeName":  "Timburi",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  613,
+        "sspName":  "Torre de Pedra",
+        "ibgeId":  "3554656",
+        "ibgeName":  "Torre de Pedra",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  614,
+        "sspName":  "Torrinha",
+        "ibgeId":  "3554706",
+        "ibgeName":  "Torrinha",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  615,
+        "sspName":  "Trabiju",
+        "ibgeId":  "3554755",
+        "ibgeName":  "Trabiju",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  616,
+        "sspName":  "Tremembé",
+        "ibgeId":  "3554805",
+        "ibgeName":  "Tremembé",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  617,
+        "sspName":  "Três Fronteiras",
+        "ibgeId":  "3554904",
+        "ibgeName":  "Três Fronteiras",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  618,
+        "sspName":  "Tuiuti",
+        "ibgeId":  "3554953",
+        "ibgeName":  "Tuiuti",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  619,
+        "sspName":  "Tupã",
+        "ibgeId":  "3555000",
+        "ibgeName":  "Tupã",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  620,
+        "sspName":  "Tupi Paulista",
+        "ibgeId":  "3555109",
+        "ibgeName":  "Tupi Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  621,
+        "sspName":  "Turiúba",
+        "ibgeId":  "3555208",
+        "ibgeName":  "Turiúba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  622,
+        "sspName":  "Turmalina",
+        "ibgeId":  "3555307",
+        "ibgeName":  "Turmalina",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  623,
+        "sspName":  "Ubarana",
+        "ibgeId":  "3555356",
+        "ibgeName":  "Ubarana",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  624,
+        "sspName":  "Ubatuba",
+        "ibgeId":  "3555406",
+        "ibgeName":  "Ubatuba",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  625,
+        "sspName":  "Ubirajara",
+        "ibgeId":  "3555505",
+        "ibgeName":  "Ubirajara",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  626,
+        "sspName":  "Uchôa",
+        "ibgeId":  "3555604",
+        "ibgeName":  "Uchoa",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  627,
+        "sspName":  "União Paulista",
+        "ibgeId":  "3555703",
+        "ibgeName":  "União Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  628,
+        "sspName":  "Urânia",
+        "ibgeId":  "3555802",
+        "ibgeName":  "Urânia",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  629,
+        "sspName":  "Uru",
+        "ibgeId":  "3555901",
+        "ibgeName":  "Uru",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  630,
+        "sspName":  "Urupês",
+        "ibgeId":  "3556008",
+        "ibgeName":  "Urupês",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  631,
+        "sspName":  "Valentim Gentil",
+        "ibgeId":  "3556107",
+        "ibgeName":  "Valentim Gentil",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  632,
+        "sspName":  "Valinhos",
+        "ibgeId":  "3556206",
+        "ibgeName":  "Valinhos",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  633,
+        "sspName":  "Valparaíso",
+        "ibgeId":  "3556305",
+        "ibgeName":  "Valparaíso",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  634,
+        "sspName":  "Vargem",
+        "ibgeId":  "3556354",
+        "ibgeName":  "Vargem",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  635,
+        "sspName":  "Vargem Grande do Sul",
+        "ibgeId":  "3556404",
+        "ibgeName":  "Vargem Grande do Sul",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  636,
+        "sspName":  "Vargem Grande Paulista",
+        "ibgeId":  "3556453",
+        "ibgeName":  "Vargem Grande Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  637,
+        "sspName":  "Várzea Paulista",
+        "ibgeId":  "3556503",
+        "ibgeName":  "Várzea Paulista",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  638,
+        "sspName":  "Vera Cruz",
+        "ibgeId":  "3556602",
+        "ibgeName":  "Vera Cruz",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  639,
+        "sspName":  "Vinhedo",
+        "ibgeId":  "3556701",
+        "ibgeName":  "Vinhedo",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  640,
+        "sspName":  "Viradouro",
+        "ibgeId":  "3556800",
+        "ibgeName":  "Viradouro",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  641,
+        "sspName":  "Vista Alegre do Alto",
+        "ibgeId":  "3556909",
+        "ibgeName":  "Vista Alegre do Alto",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  642,
+        "sspName":  "Vitória Brasil",
+        "ibgeId":  "3556958",
+        "ibgeName":  "Vitória Brasil",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  643,
+        "sspName":  "Votorantim",
+        "ibgeId":  "3557006",
+        "ibgeName":  "Votorantim",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  644,
+        "sspName":  "Votuporanga",
+        "ibgeId":  "3557105",
+        "ibgeName":  "Votuporanga",
+        "method":  "normalized-exact-name"
+    },
+    {
+        "sspId":  645,
+        "sspName":  "Zacarias",
+        "ibgeId":  "3557154",
+        "ibgeName":  "Zacarias",
+        "method":  "normalized-exact-name"
+    }
+]

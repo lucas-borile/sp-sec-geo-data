@@ -1,0 +1,23 @@
+* text=auto
+
+*.js text eol=lf
+*.css text eol=lf
+*.html text eol=lf
+*.md text eol=lf
+*.yml text eol=lf
+*.yaml text eol=lf
+*.cs text eol=lf
+*.ps1 text eol=crlf
+*.cmd text eol=crlf
+
+# Preserve the exact source snapshot bytes: manifests verify their hashes.
+data/** -text
+vendor/** -text
+data/incidents/points/** -diff
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.zip binary
+*.xlsx binary

@@ -1,0 +1,15 @@
+{
+    "status":  "passed",
+    "checks":  [
+                   "Published zeros remain observed zero",
+                   "Unpublished zero placeholders become null, with no annual total",
+                   "Missing month never becomes zero or a complete annual total",
+                   "Absent indicator has twelve null months",
+                   "Source total inconsistent with monthly sum is rejected",
+                   "Negative counts are rejected",
+                   "Fractional counts are rejected",
+                   "Sixteen statewide reconciliations match with full municipal coverage",
+                   "Three explicit aliases and 645 unique municipality links"
+               ],
+    "executedAt":  "2026-12-20T05:38:54.5924947Z"
+}

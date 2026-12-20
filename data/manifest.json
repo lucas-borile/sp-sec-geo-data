@@ -1,0 +1,23 @@
+{
+    "producer":  "IBGE",
+    "table":  "4714",
+    "period":  "2022",
+    "territory":  "Municípios de São Paulo",
+    "count":  645,
+    "geometry":  "API de Malhas v3; qualidade mínima; versão territorial não informada na resposta. Snapshot pela data e SHA-256.",
+    "producerUrl":  "https://www.ibge.gov.br/acesso-informacao/institucional/o-ibge.html",
+    "files":  [
+                  {
+                      "file":  "indicadores-raw.json",
+                      "url":  "https://servicodados.ibge.gov.br/api/v3/agregados/4714/periodos/2022/variaveis/93%7C614%7C6318?localidades=N6[N3[35]]",
+                      "sha256":  "2CEBEFE230B99D6E827EAC8D1C243DD6B624AB3B2F90230ED8D6C1AF3D013EA3",
+                      "retrievedAt":  "2026-12-17T01:31:25.5615104Z"
+                  },
+                  {
+                      "file":  "municipios.geojson",
+                      "url":  "https://servicodados.ibge.gov.br/api/v3/malhas/estados/35?formato=application/vnd.geo%2Bjson\u0026intrarregiao=municipio\u0026qualidade=minima",
+                      "sha256":  "7DB0D263E8930E581223181F4C009D139B0A14A5398A332C130CAB6BD7E90DFF",
+                      "retrievedAt":  "2026-12-17T01:31:44.0068918Z"
+                  }
+              ]
+}

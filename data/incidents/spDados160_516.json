@@ -1,0 +1,55 @@
+﻿{
+  "data": [
+    {
+      "nome": "Dados criminais",
+      "lista": [
+        {
+          "periodo": "2022",
+          "arquivo": "assets/estatistica/transparencia/spDados/SPDadosCriminais_2022.xlsx"
+        },
+        {
+          "periodo": "2023",
+          "arquivo": "assets/estatistica/transparencia/spDados/SPDadosCriminais_2023.xlsx"
+        },
+        {
+          "periodo": "2024",
+          "arquivo": "assets/estatistica/transparencia/spDados/SPDadosCriminais_2024.xlsx"
+        },
+        {
+          "periodo": "2025",
+          "arquivo": "assets/estatistica/transparencia/spDados/SPDadosCriminais_2025.xlsx"
+        },
+        {
+          "periodo": "2026",
+          "arquivo": "assets/estatistica/transparencia/spDados/SPDadosCriminais_2026.xlsx"
+        }
+      ]
+    },
+    {
+      "nome": "Dados de Produtividade",
+      "lista": [
+        {
+          "periodo": "2024",
+          "arquivo": "assets/estatistica/transparencia/spDados/DadosProdutividade_2024.xlsx"
+        },
+        {
+          "periodo": "2025",
+          "arquivo": "assets/estatistica/transparencia/spDados/DadosProdutividade_2025.xlsx"
+        },
+        {
+          "periodo": "2026",
+          "arquivo": "assets/estatistica/transparencia/spDados/DadosProdutividade_2026.xlsx"
+        }
+      ]
+    },
+    {
+      "nome": "Morte Decorrente de Intervenção Policial",
+      "lista": [
+        {
+          "periodo": "Dados a partir de 2013",
+          "arquivo": "assets/estatistica/transparencia/spDados/MDIP_2026.xlsx"
+        }
+      ]
+    }
+  ]
+}

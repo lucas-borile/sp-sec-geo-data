@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#131519">
+  <title>SP Sec Geo Data</title>
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="explorer.css">
+  <script defer src="vendor/leaflet.js"></script>
+  <script defer src="data/bundle.js"></script>
+  <script defer src="data/security/bundle.js"></script>
+  <script defer src="data/incidents/index.js"></script>
+  <script defer src="data/incidents/districts.js"></script>
+  <script defer src="data/neighborhoods/index.js"></script>
+  <script defer src="indicator-catalog.js"></script>
+  <script defer src="data-health.js"></script>
+  <script defer src="analysis-core.js"></script>
+  <script defer src="app-state.js"></script>
+  <script defer src="csv.js"></script>
+  <script defer src="worker-client.js"></script>
+  <script defer src="incident-loader.js"></script>
+  <script defer src="map-scene.js"></script>
+  <script defer src="crime-categories.js"></script>
+  <script defer src="region-profile.js"></script>
+  <script defer src="temporal-core.js"></script>
+  <script defer src="profile-panel.js"></script>
+  <script defer src="spatial-grid.js"></script>
+  <script defer src="heatmap-core.js"></script>
+  <script defer src="spatial-study.js"></script>
+  <script defer src="incident-worker.js"></script>
+  <script defer src="explorer.js"></script>
+  <script defer src="spatial-study-ui.js"></script>
+  <script defer src="data/flags/index.js"></script>
+  <script defer src="general-ranking-ui.js"></script>
+  <script defer src="query-state.js"></script>
+  <script defer src="friendly-ui.js"></script>
+  <link rel="stylesheet" href="friendly-ui.css">
+</head>
+<body>
+  <svg class="map-palette" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <filter id="map-colors" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" type="saturate" values="0" result="gray"/>
+      <feComponentTransfer in="gray" result="dark"><feFuncR type="table" tableValues=".72 .05"/><feFuncG type="table" tableValues=".72 .05"/><feFuncB type="table" tableValues=".72 .05"/></feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  .8504 2.8608 .2888 0 -2" result="light-mask"/>
+      <feComponentTransfer in="light-mask" result="light"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -20 20 0 0 -.25" result="green-mask"/>
+      <feComponentTransfer in="green-mask" result="green"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+      <feComposite in="green" in2="light" operator="in" result="vegetation-mask"/>
+      <feFlood flood-color="#183b2c" result="vegetation-color"/>
+      <feComposite in="vegetation-color" in2="vegetation-mask" operator="in" result="vegetation"/>
+      <feComposite in="vegetation" in2="dark" operator="over" result="land"/>
+      <feColorMatrix in="SourceGraphic" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -10 0 10 0 -.5" result="water-mask"/>
+      <feComponentTransfer in="water-mask" result="blue"><feFuncA type="discrete" tableValues="0 1"/></feComponentTransfer>
+      <feComposite in="blue" in2="light" operator="in" result="water-area"/>
+      <feFlood flood-color="#183846" result="water-color"/>
+      <feComposite in="water-color" in2="water-area" operator="in" result="water"/>
+      <feComposite in="water" in2="land" operator="over"/>
+    </filter>
+  </defs></svg>
+  <a class="skip" href="#map">Ir para o mapa</a>
+  <main id="map" aria-label="Mapa de São Paulo" tabindex="0"></main>
+
+  <div class="search-dock surface">
+    <div class="brand"><span aria-hidden="true">◈</span><strong>SP Sec Geo Data</strong><span class="brand-caption">Mapa de segurança</span><button id="share-query" type="button" title="Copiar link da consulta" aria-label="Copiar link da consulta">⧉</button></div>
+    <form id="search-form" role="search" autocomplete="off">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="place-search" placeholder="Buscar uma cidade" aria-label="Buscar uma cidade" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
+      <button id="search-clear" type="button" aria-label="Limpar busca">×</button>
+    </form>
+    <ul id="search-results" role="listbox" hidden></ul>
+    <nav class="dock-actions" aria-label="Ferramentas"><button id="open-analysis" type="button" aria-controls="analysis-panel" aria-expanded="false">Resumo</button><button id="open-ranking" type="button" aria-controls="analysis-panel">Ranking</button><button id="open-comparison" type="button" aria-controls="analysis-panel">Comparar</button><button id="open-filters" type="button" aria-controls="filter-panel" aria-expanded="false">Filtros<span id="filter-count" class="badge" hidden></span></button></nav>
+  </div>
+
+  <section id="place-card" class="place-card surface" aria-label="Local selecionado" hidden>
+    <div class="place-breadcrumb"><button id="city-back" type="button">São Paulo</button><span id="area-breadcrumb"></span><button id="close-place" class="close" type="button" aria-label="Recolher resumo" aria-controls="place-content" aria-expanded="true">−</button></div>
+    <div class="place-title"><h1 id="place-name"></h1><button id="place-summary-toggle" type="button" aria-controls="place-content" aria-expanded="true">Recolher</button></div>
+    <p id="place-mini-summary" class="fine" hidden></p>
+    <div id="place-content">
+    <p id="place-type" class="muted"></p>
+    <label id="area-picker-label" for="area-select">Escolha um bairro</label>
+    <select id="area-select" aria-label="Selecionar bairro ou distrito"></select>
+    <p id="area-coverage" class="fine"></p>
+    <details id="reported-neighborhood" class="reported-neighborhood" hidden><summary>Buscar outro bairro pelo nome</summary><label for="bo-neighborhood">Bairro informado nas ocorrências</label><input id="bo-neighborhood" list="bo-options" placeholder="Selecione uma cidade" disabled autocomplete="off"><datalist id="bo-options"></datalist><p class="fine">Nomes da SSP; podem diferir dos limites do mapa.</p></details>
+    <div id="place-stats" class="place-stats"></div>
+    <section id="region-hud" class="region-hud" aria-label="Composição e frequência das ocorrências" aria-busy="true">
+      <div class="crime-filter"><label for="category-select">Tipo de ocorrência</label><select id="category-select"><option value="-1">Todos os tipos</option></select></div>
+      <div id="active-crime-filters" class="active-crime-filters" aria-label="Filtros de crime ativos" hidden></div>
+      <div class="region-hud-heading"><h2>Registros na região</h2><span id="region-load-state"></span></div>
+      <p id="region-period" class="fine"></p>
+      <div id="region-frequency" class="region-frequency"></div>
+      <div id="region-composition-bar" class="region-composition-bar" role="img" aria-label="Composição por categoria"></div>
+      <div id="region-composition" class="region-composition"></div>
+      <button id="open-region-profile" class="primary-region-action" type="button">Ver resumo e evolução <span aria-hidden="true">→</span></button>
+      <details class="region-more"><summary>Mais análises da região</summary><div class="hud-tools"><button id="toggle-concentration" class="profile-button" type="button" aria-pressed="false">Mapa de calor <span aria-hidden="true">◉</span></button><button id="open-spatial-study" class="study-launch" type="button">Concentração no tempo <span aria-hidden="true">→</span></button></div></details>
+      <details id="region-evolution"><summary>Evolução mensal</summary><div id="region-monthly" class="region-monthly"></div><p id="region-monthly-note" class="fine"></p></details>
+    </section>
+    <div class="place-actions"><button id="place-details" type="button" aria-expanded="false" aria-controls="place-more">Detalhes ↓</button><button id="compare-add" type="button">+ Comparar</button></div>
+    <div id="place-more" hidden><dl id="place-metrics"></dl><h2 id="monthly-title">Série mensal</h2><div id="monthly-bars"></div><p id="monthly-note" class="fine"></p></div>
+    </div>
+    <button id="state-view" class="state-link" type="button">← Todo o estado</button>
+  </section>
+
+  <section id="filter-panel" class="drawer surface" aria-label="Filtros" hidden>
+    <header><h2>Filtros</h2><button class="close" data-close="filter-panel" aria-label="Fechar filtros">×</button></header>
+    <div class="drawer-body">
+      <h3>Filtrar registros</h3>
+      <label for="nature-select">Crime específico</label><select id="nature-select"><option value="-1">Todos os crimes da categoria</option></select>
+      <p class="fine">O período é escolhido na barra do mapa.</p>
+      <details id="municipal-options" class="advanced-options"><summary>Indicadores das cidades</summary>
+      <label for="metric-select">Indicador</label><select id="metric-select"><option value="score">Índice geral · exploratório</option><option value="population">População estimada</option><option value="density2022">Densidade · Censo 2022</option><option value="area2022">Área · Censo 2022</option></select>
+      <div class="field-pair"><div><label for="year-select">Ano</label><select id="year-select"><option>2025</option><option>2024</option></select></div><div><label for="view-select">Medida</label><select id="view-select"><option value="level">Nível</option><option value="trend">Variação 2025 / 2024</option></select></div></div>
+      <label for="minimum-population">População mínima no mapa e nas relações</label><select id="minimum-population"><option value="0">Todas as cidades</option><option value="20000" selected>20 mil habitantes</option><option value="50000">50 mil habitantes</option><option value="100000">100 mil habitantes</option></select>
+      <label for="lethal-weight">Peso do índice <output id="weight-label">Letal 50% · Patrimonial 50%</output></label><input id="lethal-weight" type="range" min="0" max="100" step="5" value="50">
+      <p class="fine">Dados anuais de todas as ocorrências contabilizadas pela SSP. O período dos pontos no mapa é um filtro separado.</p>
+      </details>
+      <button id="reset-filters" class="wide-button" type="button">Restaurar configurações iniciais</button>
+      <details class="source-notes"><summary>Fontes e método</summary><p>Heatmap: manchas calculadas diretamente dos BOs filtrados, com suavização aproximada gaussiana e intensidade contínua. O raio pode ser automático ou fixado em metros. A intensidade não é uma contagem exata por pixel; clique para contar BOs reais no círculo. No heatmap, vermelho significa maior intensidade; nos pontos individuais, vermelho significa categoria letal. A suavização pode ultrapassar os limites da região sem indicar que houve um BO fora dela. A grade de contagem continua como visualização alternativa.</p><p>Concentração: grade fixa de células equivalentes, com lado aproximado entre 250 m e 16 km. Automático ajusta a resolução ao zoom; o tamanho efetivo aparece na legenda. A intensidade usa faixas absolutas de BOs por célula, não risco por morador. Cada célula visível inclui todos os seus BOs filtrados, mesmo fora da tela. Nas bordas da região, só conta a parcela selecionada. Compare mantendo o mesmo tamanho e período. Células vazias não são realçadas e não comprovam ausência de crime.</p><p>Categorias do projeto: letais (homicídios consumados, dolosos ou culposos, latrocínio e lesão seguida de morte); patrimoniais (furtos, roubos e extorsões); lesões e tentativas de homicídio; drogas; armas; outras. Vermelho para letais, laranja para patrimoniais e tons discretos para as demais. Cada BO recebe uma categoria principal, na prioridade: letal, patrimonial, lesões e tentativas, drogas, armas, outras. Isso evita dupla contagem na composição; as naturezas originais continuam no detalhe. Pontos letais prevalecem em sobreposições.</p><p>A HUD conta todos os BOs localizados da região selecionada, mesmo fora da tela, no período e filtros escolhidos. A composição usa uma categoria por BO. Médias diárias dividem pelo número de dias corridos da janela; médias mensais, pelo número de meses, incluindo meses com zero. Frequência não é taxa por habitante nem estimativa de risco. Durante carregamento, o resumo fica em atualização. O gráfico mensal usa os pontos locais, separado da série municipal anual. Categorias e cobertura limitam-se ao catálogo importado; ausência de registros não comprova ausência de crime.</p><p>BOs SSP-SP: janeiro de 2022 a outubro de 2026; 2026 parcial. Pontos sem coordenadas válidas não são exibidos. Os pontos não equivalem aos totais oficiais municipais.</p><p>Taxas municipais: SSP 2024 e 2025 completos, por 100 mil habitantes, com população IBGE do mesmo ano. Densidade e área: Censo 2022.</p><p>Índice exploratório: 100 menos a média ponderada dos percentis das taxas. Eixo letal: vítimas de homicídio doloso e ocorrências de latrocínio. Patrimonial: roubos e furtos, separados entre veículos e demais. Pesos iguais dentro de cada eixo. Maior nota significa menor incidência relativa; não é probabilidade de segurança.</p><p>Classificação: abaixo de 33, maior incidência; de 33 a menos de 66, intermediária; a partir de 66, menor incidência relativa. Coorte completa antes dos filtros. Dados ausentes não recebem zero; cidades pequenas têm taxas instáveis.</p><p>Bairros IBGE: 2.170 polígonos em 58 municípios, referência 2022. Capital: 96 distritos GeoSampa. Limites e bairro textual do BO são recortes distintos. Sem denominadores comparáveis, não há ranking de segurança de bairros.</p><a href="data/incidents/manifest.json" target="_blank" rel="noopener">Procedência dos pontos ↗</a><a href="data/security/manifest.json" target="_blank" rel="noopener">Indicadores municipais ↗</a><a href="data/neighborhoods/manifest.json" target="_blank" rel="noopener">Cobertura de bairros ↗</a></details>
+    </div>
+  </section>
+
+  <section id="analysis-panel" class="drawer analysis-drawer surface" aria-label="Análises" hidden>
+    <header><h2 id="analysis-title">Análises</h2><button class="close" data-close="analysis-panel" aria-label="Fechar análises">×</button></header>
+    <div class="analysis-navigation"><div class="analysis-tabs" role="tablist" aria-label="Análises principais"><button id="tab-profile" role="tab" aria-selected="false" aria-controls="profile-view" data-tab="profile" tabindex="-1">Resumo</button><button id="tab-ranking" role="tab" aria-selected="true" aria-controls="ranking-view" data-tab="ranking">Ranking</button><button id="tab-comparison" role="tab" aria-selected="false" aria-controls="comparison-view" data-tab="comparison" tabindex="-1">Comparar <span id="comparison-count">0</span></button></div><button id="more-analysis-toggle" type="button" aria-expanded="false" aria-controls="more-analysis-menu">Mais análises ▾</button><div id="more-analysis-menu" role="tablist" aria-label="Análises detalhadas" hidden><button id="tab-study" role="tab" aria-selected="false" aria-controls="study-view" data-tab="study" tabindex="-1">Concentração no tempo</button><button id="tab-correlation" role="tab" aria-selected="false" aria-controls="correlation-view" data-tab="correlation" tabindex="-1">Relações entre indicadores</button></div></div>
+    <div class="drawer-body">
+      <div id="analysis-reference" class="analysis-reference"></div>
+      <div class="analysis-intro"><p id="analysis-description" class="fine"></p><button id="analysis-period" type="button">Alterar período</button></div>
+      <div id="study-view" role="tabpanel" aria-labelledby="tab-study" aria-busy="false" hidden>
+        <div class="study-controls"><div><label for="study-size">Tamanho das áreas</label><select id="study-size"><option value="250" selected>250 m</option><option value="500">500 m</option><option value="1000">1 km</option></select></div><button id="study-pin" type="button">Salvar região</button><button id="study-export" type="button" title="Baixar dados em CSV" disabled>Exportar</button></div>
+        <div id="study-saved" class="study-saved"></div>
+        <p id="study-status" class="fine" role="status"></p>
+        <div id="study-content" hidden>
+          <h3 id="study-title"></h3><p id="study-period" class="fine"></p><p id="study-caution" class="profile-caution" hidden></p>
+          <section class="profile-section"><h3>1. Distribuição e concentração por crime</h3><p id="study-concentration-summary" class="profile-summary"></p><div id="study-distribution" class="study-table"></div><p class="fine">Top ≈10% das células com registros, incluindo empates no corte. A coluna k/N mostra quantas entraram de fato. Células vazias não entram no denominador; isto não mede percentual da área ou risco.</p><div id="study-top-cells"></div></section>
+          <section class="profile-section"><h3>2. Persistência das concentrações</h3><p id="study-persistence-summary"></p><div id="study-recurring"></div><details><summary>Elegibilidade mensal e critérios</summary><div id="study-months" class="study-table"></div><p class="fine">Mês elegível: ≥30 BOs, ≥10 células ocupadas e contagens não todas empatadas. Recorrente: entre as células do topo em ≥3 meses e ≥50% dos meses elegíveis. Critério descritivo, sem teste de significância.</p></details></section>
+          <section class="profile-section"><h3>3. Evolução comparativa entre regiões</h3><p class="fine">Salve até quatro regiões. Todas usam o mesmo período, filtros de crime e tamanho de célula. Recortes podem se sobrepor; seus totais não devem ser somados.</p><div id="study-region-comparison" class="study-table"></div><svg id="study-region-chart" viewBox="0 0 500 260" role="img" aria-label="Média diária mensal das regiões salvas"></svg><div id="study-chart-legend"></div><p id="study-comparison-note" class="fine"></p></section>
+          <p class="fine profile-footnote">BOs localizados da região inteira, independentemente da tela. Frequência não é risco individual nem taxa populacional. Mantenha a escala ao comparar resultados. Dados originais preservados.</p>
+        </div>
+      </div>
+      <div id="profile-view" role="tabpanel" aria-labelledby="tab-profile" aria-busy="false" hidden>
+        <p id="profile-status" class="fine" role="status"></p>
+        <div id="profile-content" hidden>
+          <h3 id="profile-title"></h3><p id="profile-period" class="fine"></p>
+          <p id="profile-summary" class="profile-summary"></p>
+          <p id="profile-caution" class="profile-caution" hidden></p>
+          <section class="profile-section"><h3>Crimes mais recorrentes</h3><div id="profile-natures"></div><p class="fine">BOs que contêm cada natureza. Um BO pode aparecer em mais de uma linha; os percentuais não formam uma composição de 100%.</p></section>
+          <section class="profile-section"><h3 id="profile-reference-title">Comparação territorial</h3><p id="profile-reference-note" class="fine"></p><div id="profile-reference-rows"></div><p id="profile-specialization" class="profile-insight"></p></section>
+          <section class="profile-section"><h3>Evolução</h3><div id="profile-evolution"></div><div id="profile-evolution-chart" class="profile-evolution-chart"></div><p id="profile-evolution-note" class="fine"></p></section>
+          <details class="profile-section calendar-section"><summary>Distribuição no calendário</summary><label for="profile-calendar-group">Agrupar por</label><select id="profile-calendar-group"><option value="weekday">Dia da semana</option><option value="day">Dia do mês</option><option value="month">Mês do ano</option></select><div id="profile-calendar-chart" class="calendar-chart" role="img" aria-label="Média de BOs por dia elegível no calendário"></div><p id="profile-calendar-note" class="fine"></p><p class="fine">Frequências descritivas no período selecionado; não comprovam sazonalidade. Horário ainda não integrado.</p></details>
+          <p class="fine profile-footnote">Perfil descritivo dos BOs com localização, sujeito à cobertura e à subnotificação. Não mede risco individual. Limites atuais são usados nos dois períodos.</p>
+        </div>
+      </div>
+      <div id="ranking-view" role="tabpanel" aria-labelledby="tab-ranking" aria-busy="false">
+        <div class="field-pair"><label>Território<select id="ranking-level"><option value="cities">Cidades</option><option value="neighborhoods">Bairros · cadastro SSP</option></select></label><label id="ranking-year-field">Ano<select id="ranking-year"><option>2025</option><option>2024</option><option value="2024-2025">2024–2025</option></select></label></div>
+        <label id="ranking-city-field" hidden>Município<select id="ranking-city"><option value="">Todo o estado</option></select></label>
+        <div class="field-pair"><label>Critério<select id="ranking-metric"><option value="score">Índice geral</option><option value="homicideVictims">Homicídios / 100 mil</option><option value="robberyOther">Roubos / 100 mil</option><option value="theftOther">Furtos / 100 mil</option></select></label><label id="ranking-population-field">População<select id="ranking-population"><option value="0">Todas</option><option value="small">Menos de 20 mil</option><option value="medium">20–100 mil</option><option value="large">100–500 mil</option><option value="metro">500 mil ou mais</option><option value="20000">20 mil ou mais</option><option value="100000">100 mil ou mais</option></select></label></div>
+        <div class="field-pair"><input id="ranking-search" placeholder="Buscar cidade" aria-label="Filtrar ranking"><select id="ranking-order" aria-label="Ordenar ranking"><option value="safer">Maior índice primeiro</option><option value="riskier">Menor índice primeiro</option></select></div>
+        <p id="ranking-note" class="fine" role="status"></p><details class="ranking-method-details"><summary>Critério e cobertura</summary><p id="ranking-method" class="fine"></p></details>
+        <div class="table-scroll"><table class="general-ranking"><thead><tr><th>#</th><th id="ranking-place">Cidade</th><th id="ranking-unit">Índice</th><th class="lethal-text">Letais</th><th class="property-text">Patrim.</th></tr></thead><tbody id="ranking-body"></tbody></table></div>
+        <div class="ranking-pagination"><button id="ranking-previous" aria-label="Página anterior">←</button><span id="ranking-page" class="fine"></span><button id="ranking-next" aria-label="Próxima página">→</button></div>
+        <button id="ranking-export" class="wide-button">Exportar ranking · CSV</button>
+        <details class="ranking-credits"><summary>Bandeiras e fontes</summary><p class="fine">Bandeira do município, inclusive nas linhas de bairros. Ausências usam o código IBGE.</p><p class="fine"><a href="https://github.com/StrategicProjects/flags-brasil" target="_blank" rel="noopener">flags-brasil / Wikimedia Commons</a> · <a href="data/flags/source.json" target="_blank" rel="noopener">autoria e licença de cada imagem</a>. Imagens sem alterações. Estatísticas: SSP-SP; população municipal: IBGE.</p><div id="ranking-flag-credits" class="fine"></div></details>
+      </div>
+      <div id="comparison-view" role="tabpanel" aria-labelledby="tab-comparison" hidden><form id="comparison-city-form" autocomplete="off"><label for="comparison-city-input">Adicionar cidade</label><div class="comparison-add-row"><input id="comparison-city-input" list="comparison-city-options" placeholder="Nome da cidade"><button id="comparison-city-add" type="submit">Adicionar</button></div><datalist id="comparison-city-options"></datalist><p id="comparison-feedback" class="fine" role="status"></p></form><label for="comparison-year">Dados de</label><select id="comparison-year"><option>2025</option><option>2024</option></select><div id="comparison-content"></div><button id="comparison-export" class="wide-button" disabled>Exportar dados · CSV</button></div>
+      <div id="correlation-view" role="tabpanel" aria-labelledby="tab-correlation" hidden><label for="correlation-x">Eixo X</label><select id="correlation-x"><option value="density2022">Densidade · 2022</option><option value="population">População estimada</option><option value="homicideVictims">Homicídios / 100 mil</option></select><label for="correlation-y">Eixo Y</label><select id="correlation-y"><option value="homicideVictims">Homicídios / 100 mil</option><option value="robberyOther">Roubos sem veículos / 100 mil</option><option value="theftOther">Furtos sem veículos / 100 mil</option><option value="score">Índice geral</option></select><label for="correlation-method">Método</label><select id="correlation-method"><option value="spearman">Spearman</option><option value="pearson">Pearson</option></select><p id="correlation-value"></p><svg id="correlation-chart" viewBox="0 0 500 280" role="img" aria-label="Dispersão entre indicadores municipais"></svg><p class="fine">Associação territorial não demonstra causalidade. Densidade: 2022; demais séries: ano selecionado. Educação, renda e policiamento ainda não integrados.</p></div>
+    </div>
+  </section>
+
+  <section class="timeline surface" aria-label="Período das ocorrências">
+    <div class="timeline-heading"><div><span class="timeline-caption">Período dos registros</span><strong id="period-summary">2025</strong><span id="loading-state" class="fine"></span></div><button id="timeline-toggle" type="button" aria-expanded="true" aria-controls="timeline-controls">Ajustar datas</button></div>
+    <div class="timeline-bottom"><div id="period-presets" aria-label="Selecionar ano"></div></div>
+    <div id="timeline-controls"><div class="period-labels"><label for="date-start-input">De<input id="date-start-input" type="month"></label><label for="date-end-input">Até<input id="date-end-input" type="month"></label></div><div hidden><output id="period-start-label"></output><output id="period-end-label"></output></div><div class="dual-range"><div class="range-track"></div><input id="period-start" type="range" min="0" value="0" aria-label="Mês inicial"><input id="period-end" type="range" min="0" value="0" aria-label="Mês final"></div></div>
+    <div class="map-mode-switch" role="group" aria-label="Como exibir os registros"><button type="button" data-map-mode="points" aria-pressed="true">Pontos</button><button type="button" data-map-mode="heat" aria-pressed="false">Mapa de calor</button><button type="button" data-map-mode="grid" aria-pressed="false">Por áreas</button></div>
+    <p id="map-mode-explanation" class="fine">Vermelho: letais. Laranja: patrimoniais.</p>
+    <details id="map-options" class="map-options" hidden><summary>Ajustar visualização</summary><section id="concentration-controls" aria-label="Ajustes da concentração" hidden><div class="concentration-toolbar"><select id="concentration-view" aria-label="Visualização da concentração"><option value="heat" selected>Mapa de calor</option><option value="grid">Contagem por áreas</option></select><label for="grid-size">Raio</label><select id="grid-size"><option value="auto">Automático</option><option value="250">250 m</option><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option><option value="4000">4 km</option><option value="8000">8 km</option><option value="16000">16 km</option></select><span id="grid-status" class="fine" role="status"></span></div></section></details>
+    <div id="grid-key" class="grid-key" aria-label="Escala de concentração" hidden></div>
+    <details id="point-legend-details" class="map-options"><summary>Todas as cores</summary><div class="crime-legend" aria-label="Cores das ocorrências"><span><i class="lethal"></i>Letais</span><span><i class="property"></i>Patrimoniais</span><span><i class="other"></i>Outras</span></div></details>
+    <div class="timeline-meta"><span id="point-count">Carregando registros…</span><span class="fine">2026 até outubro</span></div>
+  </section>
+  <div id="map-hint" class="map-hint">Clique em uma cidade para explorar</div>
+  <div id="map-legend" class="map-legend surface" hidden></div>
+  <div id="message" class="message surface" role="status" hidden></div>
+  <noscript>Ative o JavaScript para usar o mapa.</noscript>
+</body>
+</html>

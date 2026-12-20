@@ -1,0 +1,424 @@
+{
+    "producer":  "IBGE",
+    "product":  "Arquivo geoespacial de bairros do Censo 2022",
+    "reference":  2022,
+    "sourceUrl":  "https://geoftp.ibge.gov.br/organizacao_do_territorio/malhas_territoriais/malhas_de_setores_censitarios__divisoes_intramunicipais/censo_2022/bairros/shp/UF/SP_bairros_CD2022.zip",
+    "sourceFile":  "raw/SP_bairros_CD2022.zip",
+    "sourceSha256":  "65862259117FA5B3DBDF123D7F626B3BC6260471360C90D214DD5078AEA5B0CE",
+    "retrievedAt":  "2026-12-18T03:00:28.7139870Z",
+    "sourceCrs":  "SIRGAS 2000 geográfico, EPSG:4674",
+    "display":  "Coordenadas angulares da fonte, sem simplificação, usadas na visualização geográfica. Não representam limites legais atuais ou históricos de todos os anos.",
+    "featureCount":  2170,
+    "municipalityCount":  58,
+    "totalMunicipalities":  645,
+    "coverage":  "Somente bairros cadastrados pelo IBGE no Censo 2022. Ausência nesta base não implica ausência de bairros no município.",
+    "spatialFilter":  "Ponto-em-polígono com múltiplas partes e buracos, aplicado às coordenadas dos BOs; independente do texto BAIRRO do BO.",
+    "cities":  [
+                   {
+                       "sha256":  "C61F20AD586B5F94964BDE230854656586618903F733A7F596715B3589C2EDF8",
+                       "name":  "Anhembi",
+                       "id":  "3502309",
+                       "count":  13,
+                       "file":  "cities/20261218T030249464/3502309.js"
+                   },
+                   {
+                       "sha256":  "B2C16032C33C95A67796F7836E089E35A8EC418D02F64981C80F3460BDCC7946",
+                       "name":  "Artur Nogueira",
+                       "id":  "3503802",
+                       "count":  13,
+                       "file":  "cities/20261218T030249464/3503802.js"
+                   },
+                   {
+                       "sha256":  "7C22330646DF54F83F381B680FECFADE83B57A005FFB167DBF55249D42AE20AA",
+                       "name":  "Atibaia",
+                       "id":  "3504107",
+                       "count":  42,
+                       "file":  "cities/20261218T030249464/3504107.js"
+                   },
+                   {
+                       "sha256":  "1FB0A26229EDC851B0D171B77E8ECB25D1CFDD40E24ED006E6097AC58570942B",
+                       "name":  "Barueri",
+                       "id":  "3505708",
+                       "count":  16,
+                       "file":  "cities/20261218T030249464/3505708.js"
+                   },
+                   {
+                       "sha256":  "AE328122BCD39A3E3D9BB2DBA93E512591C890A9F5157309FF96EBAD9C4D1DE0",
+                       "name":  "Bauru",
+                       "id":  "3506003",
+                       "count":  12,
+                       "file":  "cities/20261218T030249464/3506003.js"
+                   },
+                   {
+                       "sha256":  "02486C057A49BC5991497EC5A7A646EDB89635E0261F7C92BCCD4187B9A925C9",
+                       "name":  "Bebedouro",
+                       "id":  "3506102",
+                       "count":  63,
+                       "file":  "cities/20261218T030249464/3506102.js"
+                   },
+                   {
+                       "sha256":  "3FCDA92D0285493AF90FE28EFB13156CABBCF71E621C4158CF3C84130C972341",
+                       "name":  "Bertioga",
+                       "id":  "3506359",
+                       "count":  18,
+                       "file":  "cities/20261218T030249464/3506359.js"
+                   },
+                   {
+                       "sha256":  "E2E0147692EA680BDAFA6FF9F8CCF2CEE60B51ED81F3751764B0CCD0BBB4B0F1",
+                       "name":  "Boituva",
+                       "id":  "3507001",
+                       "count":  57,
+                       "file":  "cities/20261218T030249464/3507001.js"
+                   },
+                   {
+                       "sha256":  "E49C89AB9DBB0E3456E7B2A88ABFB261BDA6094B3F07EF5D6B1D4FB1745F8934",
+                       "name":  "Bom Jesus dos Perdões",
+                       "id":  "3507100",
+                       "count":  15,
+                       "file":  "cities/20261218T030249464/3507100.js"
+                   },
+                   {
+                       "sha256":  "20918E579229301435FF065C45508DB17C9C59518A7891E277E77965964EB008",
+                       "name":  "Botucatu",
+                       "id":  "3507506",
+                       "count":  98,
+                       "file":  "cities/20261218T030249464/3507506.js"
+                   },
+                   {
+                       "sha256":  "F0889E38B72C24D3632CE6F3745F6C84EBFF1F9EADFD2B5485A8FA0A69EF2385",
+                       "name":  "Bragança Paulista",
+                       "id":  "3507605",
+                       "count":  60,
+                       "file":  "cities/20261218T030249464/3507605.js"
+                   },
+                   {
+                       "sha256":  "0B5DE5C6A49C0A3D590F6974DE8BC0C3A3148E91F8368AD9E5EF5369FCA1B458",
+                       "name":  "Caieiras",
+                       "id":  "3509007",
+                       "count":  12,
+                       "file":  "cities/20261218T030249464/3509007.js"
+                   },
+                   {
+                       "sha256":  "FBD79DC4FADDC9153A0F18CE641CCE0F76389F7E3C2D74C769913084398C0DCE",
+                       "name":  "Catanduva",
+                       "id":  "3511102",
+                       "count":  108,
+                       "file":  "cities/20261218T030249464/3511102.js"
+                   },
+                   {
+                       "sha256":  "FB73DD0C78C42053BCD9ED21FA49DEF53FF045CE962FC5B2C7E2A115F9EDFE94",
+                       "name":  "Cubatão",
+                       "id":  "3513504",
+                       "count":  41,
+                       "file":  "cities/20261218T030249464/3513504.js"
+                   },
+                   {
+                       "sha256":  "8240724F2DF16E4E784B102A6852A0D34AC68FD934E8FD788EA4028E6CF37F80",
+                       "name":  "Diadema",
+                       "id":  "3513801",
+                       "count":  11,
+                       "file":  "cities/20261218T030249464/3513801.js"
+                   },
+                   {
+                       "sha256":  "25DB922EECDA2C85416F1EB906AA0933E358F91A6B2D3E5BA41A32B5F5BAC322",
+                       "name":  "Embu das Artes",
+                       "id":  "3515004",
+                       "count":  114,
+                       "file":  "cities/20261218T030249464/3515004.js"
+                   },
+                   {
+                       "sha256":  "5991185E9E758B8EFDFBC9DEF8A36978636E28684D0519AB45DA8F9914A33AD2",
+                       "name":  "Guaratinguetá",
+                       "id":  "3518404",
+                       "count":  39,
+                       "file":  "cities/20261218T030249464/3518404.js"
+                   },
+                   {
+                       "sha256":  "2AB4AEA6C29A6C93512190A0761564E5D94966FD78E573AED364CE1DFD3F4440",
+                       "name":  "Guarujá",
+                       "id":  "3518701",
+                       "count":  39,
+                       "file":  "cities/20261218T030249464/3518701.js"
+                   },
+                   {
+                       "sha256":  "6EE0E744B02FF6F5F0B8EC43A6E27B229621FB50073CDC4D88907C3F8BF467E9",
+                       "name":  "Guarulhos",
+                       "id":  "3518800",
+                       "count":  47,
+                       "file":  "cities/20261218T030249464/3518800.js"
+                   },
+                   {
+                       "sha256":  "509FCE5B6D9FD3E4CA9612594673B73BC30676B3964DAC0A916CE4E72C550FD4",
+                       "name":  "Hortolândia",
+                       "id":  "3519071",
+                       "count":  29,
+                       "file":  "cities/20261218T030249464/3519071.js"
+                   },
+                   {
+                       "sha256":  "D7C0CA58A87B50A5E14393AAFBD44BDD193FA47B8F0C34633F55AC1BA6FCD7B6",
+                       "name":  "Ilhabela",
+                       "id":  "3520400",
+                       "count":  47,
+                       "file":  "cities/20261218T030249464/3520400.js"
+                   },
+                   {
+                       "sha256":  "933B13C35BB4D334549F758E954C719037619877A258B30DEF3F392ACBAD39D5",
+                       "name":  "Itanhaém",
+                       "id":  "3522109",
+                       "count":  45,
+                       "file":  "cities/20261218T030249464/3522109.js"
+                   },
+                   {
+                       "sha256":  "C2C428EF775E1EA9BC25251363DF3B659CB19D973F7572D786809611F044EC5C",
+                       "name":  "Itapira",
+                       "id":  "3522604",
+                       "count":  28,
+                       "file":  "cities/20261218T030249464/3522604.js"
+                   },
+                   {
+                       "sha256":  "B9E7D5FC276B3CC32D607D2FDAAF25E1A4FFA08724C6B140A20783A6A9076446",
+                       "name":  "Itaquaquecetuba",
+                       "id":  "3523107",
+                       "count":  24,
+                       "file":  "cities/20261218T030249464/3523107.js"
+                   },
+                   {
+                       "sha256":  "E49D581E8E98F24D358A2FEDCAC26A6F6B21DFC9BDB1E7B54BFD28235CA129B0",
+                       "name":  "Itararé",
+                       "id":  "3523206",
+                       "count":  45,
+                       "file":  "cities/20261218T030249464/3523206.js"
+                   },
+                   {
+                       "sha256":  "ACC6109629134B60EBE4268F8A818FCEB88460BD1528ED7D44F6E6F48C6871E4",
+                       "name":  "Itatinga",
+                       "id":  "3523503",
+                       "count":  16,
+                       "file":  "cities/20261218T030249464/3523503.js"
+                   },
+                   {
+                       "sha256":  "F4E7F2A5794A59CD8098FC21DE0A0FADFAA685BB5CCD7D2940F1C77A11E222A7",
+                       "name":  "Jaboticabal",
+                       "id":  "3524303",
+                       "count":  10,
+                       "file":  "cities/20261218T030249464/3524303.js"
+                   },
+                   {
+                       "sha256":  "8378BCEAF1AC53F7E0C06069C8806004A6ED75F80C4329F48CB61D94D54FDFEC",
+                       "name":  "Jundiaí",
+                       "id":  "3525904",
+                       "count":  73,
+                       "file":  "cities/20261218T030249464/3525904.js"
+                   },
+                   {
+                       "sha256":  "2C2D3327E2C9C312527FFD189843245B054663DC2D46A26FB62CF09EAC7E54CE",
+                       "name":  "Mauá",
+                       "id":  "3529401",
+                       "count":  14,
+                       "file":  "cities/20261218T030249464/3529401.js"
+                   },
+                   {
+                       "sha256":  "699873DC54EB0E109CCFD352B3E33EAC00EA9A49149003CAF2E9227505A74A03",
+                       "name":  "Mirassol",
+                       "id":  "3530300",
+                       "count":  13,
+                       "file":  "cities/20261218T030249464/3530300.js"
+                   },
+                   {
+                       "sha256":  "5D03F20C75EC594F045B55343743F25E8D204B7DE8CD7EEF6CC058DED054D3C3",
+                       "name":  "Mococa",
+                       "id":  "3530508",
+                       "count":  32,
+                       "file":  "cities/20261218T030249464/3530508.js"
+                   },
+                   {
+                       "sha256":  "9401BEAA98828F7782DB4D51441128F281F1A8450C0B8BFF380962DA653107EA",
+                       "name":  "Mongaguá",
+                       "id":  "3531100",
+                       "count":  12,
+                       "file":  "cities/20261218T030249464/3531100.js"
+                   },
+                   {
+                       "sha256":  "EBE5CD3E4760897B452190416EF3D837B1CFC52F4AE18A538250121504D4F95A",
+                       "name":  "Nova Odessa",
+                       "id":  "3533403",
+                       "count":  17,
+                       "file":  "cities/20261218T030249464/3533403.js"
+                   },
+                   {
+                       "sha256":  "CE123E890313F5F2D7912F25E0A98B5AE77ABE762E1B6D8824D09A17A9F5731B",
+                       "name":  "Osasco",
+                       "id":  "3534401",
+                       "count":  60,
+                       "file":  "cities/20261218T030249464/3534401.js"
+                   },
+                   {
+                       "sha256":  "ACCEDBA7267D90656C03369CF775BFE3BFF0FD97569324FB9BA681A0722BE868",
+                       "name":  "Ouro Verde",
+                       "id":  "3534807",
+                       "count":  5,
+                       "file":  "cities/20261218T030249464/3534807.js"
+                   },
+                   {
+                       "sha256":  "11C9A39123ABAB5E4F1062C9ED1DEE4589E010C057D857234AE7242A1E01AF08",
+                       "name":  "Paulínia",
+                       "id":  "3536505",
+                       "count":  38,
+                       "file":  "cities/20261218T030249464/3536505.js"
+                   },
+                   {
+                       "sha256":  "59AEF9404A3BA46907787A951320330379F39384708E93635F5D4AF6D078AA69",
+                       "name":  "Piracicaba",
+                       "id":  "3538709",
+                       "count":  71,
+                       "file":  "cities/20261218T030249464/3538709.js"
+                   },
+                   {
+                       "sha256":  "B75FCBF76A611A566C0D4E4F21F75219F9E63ACEE02CA8319F90623D42719686",
+                       "name":  "Praia Grande",
+                       "id":  "3541000",
+                       "count":  32,
+                       "file":  "cities/20261218T030249464/3541000.js"
+                   },
+                   {
+                       "sha256":  "63FAFB9C4685614FDDB4670B09FB5208935A467E6167B9F34900F30CFE323AF2",
+                       "name":  "Ribeirão Pires",
+                       "id":  "3543303",
+                       "count":  26,
+                       "file":  "cities/20261218T030249464/3543303.js"
+                   },
+                   {
+                       "sha256":  "EAD596ED45EB79A46CD1DA21515DC871928C9153C38D2A390F15F2FBF14F206C",
+                       "name":  "Ribeirão Preto",
+                       "id":  "3543402",
+                       "count":  55,
+                       "file":  "cities/20261218T030249464/3543402.js"
+                   },
+                   {
+                       "sha256":  "B2BD729E5BD72721EB9F2D9CE376B6EB2C161A5F867D18C5392E45424D7D508F",
+                       "name":  "Rio Claro",
+                       "id":  "3543907",
+                       "count":  27,
+                       "file":  "cities/20261218T030249464/3543907.js"
+                   },
+                   {
+                       "sha256":  "6134EFF90349F18BCA548C1EA1BBD46C6138E341BE289E8A296AF08885DAB0DB",
+                       "name":  "Santa Cruz das Palmeiras",
+                       "id":  "3546306",
+                       "count":  35,
+                       "file":  "cities/20261218T030249464/3546306.js"
+                   },
+                   {
+                       "sha256":  "22A5ACC47D23EECC77B38E93D672C7136998FB349077A43972167C56FCAEECF2",
+                       "name":  "Santa Gertrudes",
+                       "id":  "3546702",
+                       "count":  12,
+                       "file":  "cities/20261218T030249464/3546702.js"
+                   },
+                   {
+                       "sha256":  "BCD53BEFF74950BFD9EE91B49383EF3CFC0A10022BB04D3FEEFA8555A70EB56C",
+                       "name":  "Santo André",
+                       "id":  "3547809",
+                       "count":  113,
+                       "file":  "cities/20261218T030249464/3547809.js"
+                   },
+                   {
+                       "sha256":  "2464547EF3B397A8DA3F86FED052A4C2CAB185DE3EC19C5D5E2A6355F9B0C34C",
+                       "name":  "Santos",
+                       "id":  "3548500",
+                       "count":  70,
+                       "file":  "cities/20261218T030249464/3548500.js"
+                   },
+                   {
+                       "sha256":  "4176C7E79A9A27D6414D31A8D5D27EE29F568B8C56AEA77F25162B241FF4E4FF",
+                       "name":  "São Bernardo do Campo",
+                       "id":  "3548708",
+                       "count":  34,
+                       "file":  "cities/20261218T030249464/3548708.js"
+                   },
+                   {
+                       "sha256":  "DE03445330126D95CE1BADE37BDDD386B2529CB4E49DF3375313CD7235A0288E",
+                       "name":  "São Caetano do Sul",
+                       "id":  "3548807",
+                       "count":  15,
+                       "file":  "cities/20261218T030249464/3548807.js"
+                   },
+                   {
+                       "sha256":  "1087D5D3EEB5B75129E97FD0F1609B744A2E8591646D4512E3E8A69AADF55789",
+                       "name":  "São José do Rio Preto",
+                       "id":  "3549805",
+                       "count":  10,
+                       "file":  "cities/20261218T030249464/3549805.js"
+                   },
+                   {
+                       "sha256":  "5C8BF1A0C19A8CA6CCE1A08E8569579833B254FBFF1D3267DED141D0885896E3",
+                       "name":  "São José dos Campos",
+                       "id":  "3549904",
+                       "count":  35,
+                       "file":  "cities/20261218T030249464/3549904.js"
+                   },
+                   {
+                       "sha256":  "052566DC08261E31CB1F06BCFCA93DDDDEE02ACBA9F31FF826D7B2D4EED8E492",
+                       "name":  "São Manuel",
+                       "id":  "3550100",
+                       "count":  9,
+                       "file":  "cities/20261218T030249464/3550100.js"
+                   },
+                   {
+                       "sha256":  "121174CFD0CF61D03E5294D45A858EC15972AE408FD891CA9CADEA9AF87CD0F2",
+                       "name":  "São Sebastião",
+                       "id":  "3550704",
+                       "count":  37,
+                       "file":  "cities/20261218T030249464/3550704.js"
+                   },
+                   {
+                       "sha256":  "E8CFD1A4EDD46422A485581B044BC9B2D521D5BF2ADC1C5D88180CA93A74F9F4",
+                       "name":  "São Vicente",
+                       "id":  "3551009",
+                       "count":  29,
+                       "file":  "cities/20261218T030249464/3551009.js"
+                   },
+                   {
+                       "sha256":  "242E735365D08200B5622FCEC108CC5DDAD26173E61995547DEB715AA4FE0A51",
+                       "name":  "Sumaré",
+                       "id":  "3552403",
+                       "count":  6,
+                       "file":  "cities/20261218T030249464/3552403.js"
+                   },
+                   {
+                       "sha256":  "87DC19FDB6086080D5CF31B6317E66D382AA072277D2D95DC715C4D997916172",
+                       "name":  "Tambaú",
+                       "id":  "3553302",
+                       "count":  23,
+                       "file":  "cities/20261218T030249464/3553302.js"
+                   },
+                   {
+                       "sha256":  "D690DF1CF7E32B934EC584DBCF3546C5E6F8DA21C1961FB7408F9AFA7F9851C8",
+                       "name":  "Tatuí",
+                       "id":  "3554003",
+                       "count":  98,
+                       "file":  "cities/20261218T030249464/3554003.js"
+                   },
+                   {
+                       "sha256":  "A3C2549A0E98AA94542E309343CD35BEEBD66F8F96C4AD9BAED514D2C1C363A0",
+                       "name":  "Taubaté",
+                       "id":  "3554102",
+                       "count":  23,
+                       "file":  "cities/20261218T030249464/3554102.js"
+                   },
+                   {
+                       "sha256":  "B5F97AEF6653B74A512C2F788E36DEC94EE2430359770193C717D4E1FB63E859",
+                       "name":  "Ubatuba",
+                       "id":  "3555406",
+                       "count":  65,
+                       "file":  "cities/20261218T030249464/3555406.js"
+                   },
+                   {
+                       "sha256":  "9A5C2D9CFD6597B54F4D1B7A290EC2180A865E39892C6ACCFBBD1E0A3136A0C3",
+                       "name":  "Vinhedo",
+                       "id":  "3556701",
+                       "count":  19,
+                       "file":  "cities/20261218T030249464/3556701.js"
+                   }
+               ]
+}

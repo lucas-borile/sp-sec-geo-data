@@ -1,0 +1,20 @@
+{
+    "status":  "passed",
+    "points":  4086487,
+    "checks":  [
+                   "Both workbook schemas and Excel/ISO occurrence dates are supported",
+                   "Repeated BO natures are combined, not plotted twice",
+                   "Distinct BOs at identical coordinates are preserved",
+                   "Missing and implausible coordinates are excluded",
+                   "Occurrence dates outside the period are excluded without registration-date fallback",
+                   "Conflicting locations exclude the whole BO",
+                   "Spatial district assignment uses polygon coordinates",
+                   "2024 leap day and shifted 2025/2026 columns are imported",
+                   "2026 coverage ends at observed statistical month, before coordinate filters",
+                   "Unpublished future months are absent rather than fabricated zeros",
+                   "New source archive bits remain traceable in the binary",
+                   "All production months have valid dates, coordinates, catalog references and hashes",
+                   "Source rows and unique BO exclusions reconcile"
+               ],
+    "executedAt":  "2026-12-20T04:51:53.8799952Z"
+}

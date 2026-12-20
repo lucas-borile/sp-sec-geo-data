@@ -1,0 +1,34 @@
+{
+    "status":  "no_credential_or_direct_identifier_pattern_found",
+    "executedAt":  "2026-12-20T15:48:12.5129694Z",
+    "candidateFiles":  846,
+    "textFilesScanned":  285,
+    "pointWrappers":  58,
+    "svgEmbeddedImages":  2,
+    "gitMetadataPresent":  false,
+    "gitHistoryReviewed":  false,
+    "trackedIgnoredFiles":  0,
+    "findings":  [
+
+                 ],
+    "bairroPatternCounts":  {
+                                "email":  0,
+                                "cpf":  0,
+                                "phone":  0
+                            },
+    "bairrosWithResidentialLabels":  23,
+    "checks":  [
+                   "Publication inventory respects .gitignore; tracked ignored files are checked when Git exists.",
+                   "Token/private-key patterns and local user paths scanned without printing matched values.",
+                   "Encoded point wrappers distinguished from credentials; production binary audit is a separate command.",
+                   "Free-text bairro catalog checked for CPF-shaped numbers, email and formatted phone numbers."
+               ],
+    "containsIndividualEventData":  true,
+    "publicationBlockedByTechnicalScan":  false,
+    "limitations":  [
+                        "Exact coordinates, occurrence day and crime nature remain public in the visualization package.",
+                        "Bairro is unstructured source text and may describe a residence; pattern scanning is not anonymization.",
+                        "No determination of legal confidentiality or permission to republish individual records.",
+                        "Git history is outside this scan. No matched credential or personal text is written into the report."
+                    ]
+}
