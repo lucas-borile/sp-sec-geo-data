@@ -7,6 +7,16 @@ window.SPBrowserTests = async function (app) {
     const input = (id, value, type = 'input') => { $(id).value = value; $(id).dispatchEvent(new Event(type)); };
     await settle();
     await waitFor(()=>!!window.SPFriendlyUI,'interface simplificada');
+    assert('Anos e cobertura da interface correspondem aos metadados publicados',SPDatasetConfig.latestYear===Math.max(...SP_SECURITY.years)&&[...$('year-select').options].every(option=>SP_SECURITY.years.includes(Number(option.value)))&&$('incident-coverage-end').textContent.includes(String(new Date(B.metadata.endDate).getUTCFullYear())));
+    const futureFrame=document.createElement('iframe');futureFrame.hidden=true;document.body.append(futureFrame);
+    try {
+      const futureWindow=futureFrame.contentWindow;
+      futureWindow.SP_SECURITY={years:[2029,2030]};
+      futureWindow.SP_INCIDENTS={metadata:{chunks:[...Array.from({length:12},(_,i)=>({month:`2030-${String(i+1).padStart(2,'0')}`})),{month:'2031-01'}]}};
+      futureWindow.document.body.innerHTML='<select id="year-select"></select><select id="comparison-year"></select><select id="ranking-year"></select><select id="view-select"><option value="trend"></option></select><p id="incident-coverage-note"></p><p id="municipal-coverage-note"></p><span id="incident-coverage-end"></span>';
+      await new Promise((resolve,reject)=>{const script=futureWindow.document.createElement('script');script.onload=resolve;script.onerror=()=>reject(new Error('Configuração da base futura não carregou'));script.src=new URL('dataset-config.js',location.href).href;futureWindow.document.body.append(script);});
+      assert('Nova base atualiza anos e cobertura parcial sem alterar o código da interface',futureWindow.SPDatasetConfig.latestYear===2030&&futureWindow.SPDatasetConfig.trendBaseYear===2029&&futureWindow.SPDatasetConfig.defaultPeriodYear==='2030'&&futureWindow.SPDatasetConfig.latestPartial&&futureWindow.document.getElementById('incident-coverage-end').textContent.includes('2031')&&futureWindow.document.getElementById('year-select').value==='2030');
+    } finally {futureFrame.remove();}
     assert('Mapa ocupa a janela inteira',map.getSize().x === innerWidth && map.getSize().y === innerHeight && document.querySelectorAll('.leaflet-container').length === 1);
     assert('Controles nativos de zoom, camadas e escala',!!document.querySelector('.leaflet-control-zoom') && !!document.querySelector('.leaflet-control-layers') && !!document.querySelector('.leaflet-control-scale'));
     assert('Paleta padronizada restrita à cartografia',getComputedStyle(map.getPane('tilePane')).filter.includes('map-colors') && getComputedStyle(map.getPane('points')).filter === 'none');

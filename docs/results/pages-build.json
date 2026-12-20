@@ -1,0 +1,17 @@
+{
+    "status":  "passed",
+    "executedAt":  "2026-12-20T16:14:01.7087580Z",
+    "files":  794,
+    "bytes":  193030345,
+    "localReferences":  41,
+    "dynamicReferences":  732,
+    "projectPath":  "/sp-sec-geo-data/",
+    "backendRequired":  false,
+    "checks":  [
+                   "Public runtime assets only; no scripts, tests, raw archives or Git metadata.",
+                   "HTML and CSS local paths resolve with exact case below the project path.",
+                   "All indexed incident chunks, municipal neighborhood files and flag images exist with exact case.",
+                   "Copied files preserve source checksums.",
+                   "Published site is below the GitHub Pages 1 GB limit."
+               ]
+}

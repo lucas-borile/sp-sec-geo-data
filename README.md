@@ -90,4 +90,6 @@ O código original usa a [licença MIT](LICENSE). Componentes, imagens e bases m
 
 Repositório planejado: `lucas-borile/sp-sec-geo-data`. Preparação, criação e primeiro envio: [publicação](docs/publicacao.md).
 
+O pacote estático para GitHub Pages é gerado por `scripts/build-pages.ps1`; o workflow `Pages` publica após a validação de um push em `main`. Anos disponíveis e textos de cobertura vêm dos metadados em `dataset-config.js`. [Auditoria de publicação e compatibilidade](docs/auditoria-publicacao-pages.md).
+
 População por bairro, renda, educação, trabalho, policiamento e aluguel ainda não foram integrados. Horário requer uma nova versão do pacote de BOs. Próximas etapas: [evolução](docs/evolucao.md).

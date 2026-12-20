@@ -41,6 +41,9 @@ try {
     $tab = $tabs | Where-Object { $_.type -eq 'page' } | Select-Object -First 1
     $socket.ConnectAsync([uri]$tab.webSocketDebuggerUrl, [Threading.CancellationToken]::None).GetAwaiter().GetResult() | Out-Null
     Invoke-Cdp 'Page.enable' | Out-Null
+    # Exercise local application assets without automated requests to the public tile service.
+    Invoke-Cdp 'Network.enable' | Out-Null
+    Invoke-Cdp 'Network.setBlockedURLs' @{urls=@('https://tile.openstreetmap.org/*')} | Out-Null
     if ($LiveSmoke) {
         Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{source="window.__smokeErrors=[];window.addEventListener('error',e=>{if(e.message)window.__smokeErrors.push(e.message)});window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push(String(e.reason)));"} | Out-Null
     }
@@ -81,7 +84,11 @@ new Promise((resolve, reject) => {
   const query=SPQuery.decode(location.hash);
   if(query.region.city!=='3548500'||query.crime.category!==1)throw new Error('Live query did not persist.');
   if(window.__smokeErrors.length)throw new Error(window.__smokeErrors.join('; '));
-  return JSON.stringify({status:'passed',checks:['Production page excludes browser test code','Startup query restores city, period, crime and ranking','Santos property BOs reconcile at 6420','Share button connected and URL persists','No uncaught JavaScript errors']});
+  const failedResources=performance.getEntriesByType('resource').filter(resource=>new URL(resource.name).origin===location.origin&&resource.responseStatus>=400);
+  if(failedResources.length)throw new Error('Resource requests failed: '+failedResources.map(resource=>new URL(resource.name).pathname).join(', '));
+  const localScripts=[...document.scripts].filter(script=>script.src&&new URL(script.src).origin===location.origin);
+  if(!localScripts.every(script=>new URL(script.src).pathname.startsWith(new URL('.',location.href).pathname)))throw new Error('Application resource escaped the project subpath.');
+  return JSON.stringify({status:'passed',basePath:new URL('.',location.href).pathname,externalTiles:'disabled-for-automated-tests',checks:['Production page excludes browser test code','Startup query restores city, period, crime and ranking','Santos property BOs reconcile at 6420','Share button connected and URL persists','No uncaught JavaScript errors','No HTTP errors for local application resources','Application scripts stay within the project subpath']});
 })()
 '@
     }

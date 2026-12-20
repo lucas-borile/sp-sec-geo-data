@@ -17,8 +17,9 @@
   const cityIndex = new Map(B.cities.map((c, i) => [c.id, i]));
   const neighborhoodIndex = new Map(SP_NEIGHBORHOODS.cities.map(c => [c.id, c]));
   const yearRange = year => { const indexes = months.map((m, i) => m.startsWith(year + '-') ? i : -1).filter(i => i >= 0); return [indexes[0], indexes.at(-1)]; };
-  const initial = yearRange('2025');
-  const state = SPState.create('map', {city: null, area: null, areaType: null, cityIndex: -1, nature: -1, category:-1, bairro: -1, start: initial[0], end: initial[1], year: 2025, metric: 'score', view: 'level', minimum: 20000, weight: .5}).value;
+  const config = SPDatasetConfig;
+  const initial = yearRange(config.defaultPeriodYear);
+  const state = SPState.create('map', {city: null, area: null, areaType: null, cityIndex: -1, nature: -1, category:-1, bairro: -1, start: initial[0], end: initial[1], year: config.latestYear, metric: 'score', view: 'level', minimum: 20000, weight: SPIndicatorCatalog.index.defaultLethalWeight}).value;
   let rows = [], byId = new Map(), previous = new Map(), areaCollection = [], areaPolygons = null, areaVersion = 0;
   const uiState = SPState.create('ui', {drawer:null,tab:'ranking'}).value;
   let matches = [], searchPosition = -1;
@@ -80,13 +81,13 @@
   fitBounds(municipalGeometry.getBounds(), 8);
 
   function drawLegend() {
-    $('map-legend').hidden = !map.hasLayer(thematic)||map.hasLayer(concentration); const box = $('map-legend'); box.replaceChildren(node('strong', metricName() + ' · ' + (state.view === 'trend' ? '2025 / 2024' : state.year)));
+    $('map-legend').hidden = !map.hasLayer(thematic)||map.hasLayer(concentration); const box = $('map-legend'); box.replaceChildren(node('strong', metricName() + ' · ' + (state.view === 'trend' ? `${config.latestYear} / ${config.trendBaseYear}` : state.year)));
     const entries = state.view === 'trend' ? [['#5a617e', 'Queda > 20%'], ['#8996af', 'Queda > 5%'], ['#a4a2a5', '±5%'], ['#c65b73', 'Alta > 5%'], ['#ee234d', 'Alta > 20%'], ['#9f6caf', 'Base zero']] : palette.map((c, i) => [c, state.metric === 'score' ? `Nota ${80 - i * 20}–${100 - i * 20}` : `Percentis ${i * 20}–${(i + 1) * 20}`]);
     entries.forEach(([c, text]) => { const s = node('span', text), swatch = node('i'); swatch.style.background = c; s.prepend(swatch); box.append(s); });
   }
   function recalculate() {
     rows = A.rows(D, S, state.year, state.weight); byId = new Map(rows.map(r => [r.id, r]));
-    previous = new Map(A.rows(D, S, 2024, state.weight).map(r => [r.id, r]));
+    previous = new Map(A.rows(D, S, state.year - 1, state.weight).map(r => [r.id, r]));
     municipalGeometry.setStyle(boundaryStyle); drawLegend(); renderPlace(); renderRanking(); renderComparison(); renderCorrelation();
     $('weight-label').textContent = `Letal ${Math.round(state.weight * 100)}% · Patrimonial ${Math.round((1 - state.weight) * 100)}%`;
     updateAnalysisReference();
@@ -463,19 +464,19 @@
   S.indicators.forEach(d => { const o = node('option', d.name + ' / 100 mil'); o.value = d.key; $('metric-select').append(o); });
   ['metric-select', 'year-select', 'view-select', 'minimum-population', 'lethal-weight'].forEach(id => $(id).oninput = () => {
     state.metric = $('metric-select').value; state.year = Number($('year-select').value); state.view = $('view-select').value; state.minimum = Number($('minimum-population').value); state.weight = Number($('lethal-weight').value) / 100;
-    if (state.view === 'trend') { if (!definitions.has(state.metric)) state.metric = 'homicideVictims'; state.year = 2025; }
+    if (state.view === 'trend') { if (!definitions.has(state.metric)) state.metric = 'homicideVictims'; state.year = config.latestYear; }
     $('metric-select').value = state.metric; $('year-select').value = String(state.year); $('year-select').disabled = state.view === 'trend'; if (id === 'metric-select' || id === 'view-select') thematic.addTo(map); recalculate();
   });
-  $('reset-filters').onclick = () => { state.nature = -1; state.category=-1;$('category-select').value='-1';renderNatureChoices();state.bairro = -1; $('bo-neighborhood').value = ''; selectArea(''); state.metric = 'score'; state.year = 2025; state.view = 'level'; state.minimum = 20000; state.weight = .5; $('metric-select').value = 'score'; $('year-select').value = '2025'; $('year-select').disabled = false; $('view-select').value = 'level'; $('minimum-population').value = '20000'; $('lethal-weight').value = '50'; map.removeLayer(thematic); filterBadge(); recalculate(); setPeriod(...initial); };
+  $('reset-filters').onclick = () => { state.nature = -1; state.category=-1;$('category-select').value='-1';renderNatureChoices();state.bairro = -1; $('bo-neighborhood').value = ''; selectArea(''); state.metric = 'score'; state.year = config.latestYear; state.view = 'level'; state.minimum = 20000; state.weight = SPIndicatorCatalog.index.defaultLethalWeight; $('metric-select').value = 'score'; $('year-select').value = String(config.latestYear); $('year-select').disabled = false; $('view-select').value = 'level'; $('minimum-population').value = '20000'; $('lethal-weight').value = String(state.weight*100); map.removeLayer(thematic); filterBadge(); recalculate(); setPeriod(...initial); };
   ['period-start', 'period-end'].forEach(id => { $(id).max = months.length - 1; $(id).oninput = () => { let start = Number($('period-start').value), end = Number($('period-end').value); if (start > end) { if (id === 'period-start') end = start; else start = end; } setPeriod(start, end); }; $(id).onpointerdown = () => { $(id).style.zIndex = 2; $(id === 'period-start' ? 'period-end' : 'period-start').style.zIndex = 1; }; });
-  [...new Set(months.map(m => m.slice(0, 4))), 'all'].forEach(year => { const b = node('button', year === 'all' ? 'Todos' : year + (year === '2026' ? '*' : '')); b.dataset.period = year; b.onclick = () => setPeriod(...(year === 'all' ? [0, months.length - 1] : yearRange(year))); $('period-presets').append(b); });
+  [...new Set(months.map(m => m.slice(0, 4))), 'all'].forEach(year => { const b = node('button', year === 'all' ? 'Todos' : year + (year === config.latestIncidentYear && config.latestPartial ? '*' : '')); b.dataset.period = year; b.onclick = () => setPeriod(...(year === 'all' ? [0, months.length - 1] : yearRange(year))); $('period-presets').append(b); });
   $('timeline-toggle').onclick = () => { const open = !$('timeline-controls').hidden; $('timeline-controls').hidden = open; $('timeline-toggle').setAttribute('aria-expanded', String(!open)); $('timeline-toggle').setAttribute('aria-label', open ? 'Expandir período' : 'Recolher período'); $('timeline-toggle').textContent = open ? '⌃' : '⌄'; document.querySelector('.timeline').classList.toggle('is-collapsed', open); document.body.classList.toggle('timeline-collapsed', open); status(); };
   ['correlation-x', 'correlation-y', 'correlation-method'].forEach(id => $(id).onchange = renderCorrelation);
   $('comparison-export').onclick = () => { const {selected, fields} = comparisonData(); exportCsv(`sp-comparacao-${state.year}.csv`, [['Indicador', ...selected.map(r => r.name)], ...fields.map(([label, get]) => [label, ...selected.map(get)]), ['Ano SSP / população estimada', ...selected.map(() => state.year)], ['Peso letal', ...selected.map(() => state.weight)], ['Peso patrimonial', ...selected.map(() => 1 - state.weight)], ['Fonte', ...selected.map(() => 'SSP-SP; IBGE; densidade e área Censo 2022')]]); };
   if(innerWidth <= 680) { $('timeline-toggle').click(); fitBounds(municipalGeometry.getBounds(),8); }
   recalculate(); setPeriod(...initial);
   const health=SPDataHealth.source(B.metadata),healthNote=node('p');
-  healthNote.textContent=`Qualidade da importação total (2022–2026): ${fmt(health.rawRows)} linhas; ${fmt(health.missingLocationRows)} (${fmt(health.missingLocationShare*100,1)}%) excluídas por coordenada ausente, inválida ou zero; ${fmt(health.outsideBoundsRows)} fora da caixa geográfica. ${fmt(health.conflictingBOs)} BOs excluídos por conflito. Esses números cobrem todos os arquivos, não o recorte selecionado; linhas e BOs únicos são unidades distintas. Cobertura por cidade e natureza ainda não calculada.`;
+  healthNote.textContent=`Qualidade da importação total (${config.incidentYears[0]}–${config.latestIncidentYear}): ${fmt(health.rawRows)} linhas; ${fmt(health.missingLocationRows)} (${fmt(health.missingLocationShare*100,1)}%) excluídas por coordenada ausente, inválida ou zero; ${fmt(health.outsideBoundsRows)} fora da caixa geográfica. ${fmt(health.conflictingBOs)} BOs excluídos por conflito. Esses números cobrem todos os arquivos, não o recorte selecionado; linhas e BOs únicos são unidades distintas. Cobertura por cidade e natureza ainda não calculada.`;
   document.querySelector('.source-notes').append(healthNote);
 
   const waitFor = (condition, label = 'atualização') => new Promise((resolve, reject) => { let n = 0; const poll = () => { if (condition()) resolve(); else if (++n > 1200) reject(new Error('Tempo excedido: ' + label)); else setTimeout(poll, 25); }; poll(); });

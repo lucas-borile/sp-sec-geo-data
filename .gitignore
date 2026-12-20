@@ -14,6 +14,7 @@ data/incidents/raw/
 data/incidents/*.part
 .server/
 .release/
+.pages-site/
 data/incidents/archive/
 data/neighborhoods/raw/
 

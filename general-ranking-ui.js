@@ -6,7 +6,7 @@
   const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const unknown=new Set(['','0','-','.','nao informado','nao informada','ignorado','ignorada','indeterminado','desconhecido','sem informacao','sem bairro','nao consta','s/n','sn','null','undefined','nao identificado','nao identificada']);
   const cities=new Map(D.municipalities.map(c=>[String(c.id),c]));
-  const settings=SPState.create('ranking',{level:'cities',year:'2025',city:'',metric:'score',population:'0',search:'',order:'safer'}).value;
+  const settings=SPState.create('ranking',{level:'cities',year:String(SPDatasetConfig.latestYear),city:'',metric:'score',population:'0',search:'',order:'safer'}).value;
   let page=0,listed=[],report=null,cacheKey=null,pending=false,version=0,promise=Promise.resolve(),error=null,lastRendered=null,annualCache=null;
   const pageSize=40;
   for(const c of [...cities.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))){const opt=node('option',c.name);opt.value=c.id;$('ranking-city').append(opt);}
@@ -109,7 +109,7 @@
     $('ranking-page').textContent=`${page+1} / ${pages}`;$('ranking-previous').disabled=page===0;$('ranking-next').disabled=page>=pages-1;$('ranking-export').disabled=!listed.length;
     if(local){
       const f=E.studyFilter(),city=selection(),excluded=(report?.rows||[]).filter(r=>(city<0||r.city===city)&&(r.bairro===0||unknown.has(fold(B.bairros[r.bairro])))).reduce((sum,r)=>sum+r.count,0);
-      $('ranking-note').textContent=`${fmt(listed.length)} de ${fmt(rows.length)} bairros · ${fmt(excluded)} registros sem bairro válido excluídos.${f.months.some(month=>month.startsWith('2026-'))?' 2026 parcial.':''}`;
+      $('ranking-note').textContent=`${fmt(listed.length)} de ${fmt(rows.length)} bairros · ${fmt(excluded)} registros sem bairro válido excluídos.${SPDatasetConfig.latestPartial&&f.months.some(month=>month.startsWith(SPDatasetConfig.latestIncidentYear+'-'))?` ${SPDatasetConfig.latestIncidentYear} parcial.`:''}`;
       $('ranking-method').textContent='Nomes informados nos BOs, agrupados por município; podem conter variantes e não representam limites oficiais. Apenas bairros com registros localizados no período e filtros do mapa. Volume não mede segurança; não há taxa populacional disponível.';
     }else{
       const weight=E.state().weight;$('ranking-note').textContent=`${listed.length} de ${rows.length} cidades · ${settings.year}. Clique numa cidade para ver os bairros.`;

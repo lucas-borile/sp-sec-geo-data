@@ -3,6 +3,8 @@
     "viewport":  "390,844",
     "browser":  "Microsoft Edge headless",
     "checks":  [
+                   "Anos e cobertura da interface correspondem aos metadados publicados",
+                   "Nova base atualiza anos e cobertura parcial sem alterar o código da interface",
                    "Mapa ocupa a janela inteira",
                    "Controles nativos de zoom, camadas e escala",
                    "Paleta padronizada restrita à cartografia",
@@ -42,6 +44,8 @@
                    "Teclado navega apenas pelas ferramentas principais visíveis",
                    "Escape fecha opções adicionais antes do painel",
                    "Cidade pode ser adicionada à comparação pelo nome",
+                   "Comparação prioriza taxas e conserva contagens nos detalhes",
+                   "Todos os indicadores podem ser revelados sem mudar os valores",
                    "Comparação informa cidades repetidas sem duplicar colunas",
                    "Filtro por tipo também funciona sem abrir o resumo",
                    "Busca encontra município",
@@ -106,5 +110,5 @@
                    "Restaurar consulta recupera bairro, período, categorias, camadas e comparações salvas",
                    "Após reduzir a janela, meses inativos voltam ao orçamento de cache"
                ],
-    "executedAt":  "2026-12-20T05:31:54.5736670Z"
+    "executedAt":  "2026-12-20T16:12:10.1293886Z"
 }

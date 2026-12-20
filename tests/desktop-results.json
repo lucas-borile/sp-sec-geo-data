@@ -3,6 +3,8 @@
     "viewport":  "1440,1100",
     "browser":  "Microsoft Edge headless",
     "checks":  [
+                   "Anos e cobertura da interface correspondem aos metadados publicados",
+                   "Nova base atualiza anos e cobertura parcial sem alterar o código da interface",
                    "Mapa ocupa a janela inteira",
                    "Controles nativos de zoom, camadas e escala",
                    "Paleta padronizada restrita à cartografia",
@@ -108,5 +110,5 @@
                    "Restaurar consulta recupera bairro, período, categorias, camadas e comparações salvas",
                    "Após reduzir a janela, meses inativos voltam ao orçamento de cache"
                ],
-    "executedAt":  "2026-12-20T05:39:28.9501667Z"
+    "executedAt":  "2026-12-20T16:11:43.9671076Z"
 }

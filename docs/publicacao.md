@@ -36,8 +36,33 @@ Se o envio falhar depois da criação, use a pasta exportada indicada no termina
 
 - Confira a execução de **Validate** na aba **Actions**. O workflow verifica os arquivos, os dados e a interface em desktop e celular.
 - Continue o desenvolvimento na cópia que contém `.git`, ou clone o repositório em uma nova pasta.
-- A publicação do site no GitHub Pages é uma etapa separada. Este procedimento publica o repositório e não ativa o site.
+- Em **Settings → Pages → Build and deployment**, selecione **GitHub Actions**. O workflow [Pages](../.github/workflows/pages.yml) publica depois de uma execução bem-sucedida de **Validate** causada por um push em `main`. Também pode ser acionado manualmente pela aba **Actions**, após os testes.
+- O workflow empacota somente os arquivos estáticos necessários: não publica scripts PowerShell, testes, metadados Git ou downloads brutos como arquivos do site. O código-fonte continua no repositório.
+- Endereço esperado para o repositório público: `https://lucas-borile.github.io/sp-sec-geo-data/`. O endereço só estará ativo depois da criação do repositório, da configuração de Pages e de um deploy bem-sucedido.
+
+## Verificar o pacote do Pages
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-pages.ps1
+```
+
+O destino padrão é `.pages-site/site`. Use `-OutputPath .pages-site/outra-versao` se já existir. O script confere hashes, caminhos locais com maiúsculas/minúsculas exatas, todas as referências dinâmicas dos índices e o limite de tamanho do site. A pasta é ignorada pelo Git.
+
+Para reproduzir o caminho de um site de projeto, sirva o pacote:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/serve.ps1 -Port 8788 -RootPath "$PWD/.pages-site/site" -MountPath sp-sec-geo-data
+```
+
+Em outro terminal, rode a aplicação sem modo de teste:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke.ps1 -BaseUri http://127.0.0.1:8788/sp-sec-geo-data/
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/smoke.ps1 -Mobile -BaseUri http://127.0.0.1:8788/sp-sec-geo-data/
+```
 
 ## Estado desta preparação
 
-A conta conectada foi identificada como `lucas-borile`. A conexão disponível nesta sessão não oferece uma operação para criar repositórios, e Git/GitHub CLI não estavam instalados. Portanto, os arquivos e comandos estão preparados localmente; a criação remota e o primeiro envio ainda precisam ser executados.
+A conta conectada foi identificada como `lucas-borile`. GitHub Desktop foi instalado, e seu Git integrado foi usado para preparar o repositório local em `.release/sp-sec-geo-data-20261220T154812734Z`. A conexão disponível nesta sessão não oferece criação de repositórios, e a janela do Desktop não ficou acessível à automação. A criação remota, o primeiro envio e a configuração de Pages ainda não foram executados. Esta limitação não é uma pendência de autorização do usuário.
+
+Resultados e limites da revisão: [auditoria de publicação e Pages](auditoria-publicacao-pages.md).

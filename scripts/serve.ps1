@@ -1,13 +1,18 @@
-param([ValidateRange(1024,65535)][int]$Port=8787)
+param([ValidateRange(1024,65535)][int]$Port=8787,[string]$RootPath,[string]$MountPath='')
 $ErrorActionPreference='Stop'
-$root=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+$projectRoot=[IO.Path]::GetFullPath((Split-Path -Parent $PSScriptRoot))
+$root=if($RootPath){[IO.Path]::GetFullPath($RootPath)}else{$projectRoot}
+if($root -ne $projectRoot -and -not $root.StartsWith($projectRoot+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw 'Server root must stay inside the project.'}
+$mount='/'+$MountPath.Trim('/')
+if($mount -eq '/'){$mount=''}
 $prefix=$root+[IO.Path]::DirectorySeparatorChar
 $listener=New-Object Net.Sockets.TcpListener([Net.IPAddress]::Loopback,$Port)
 $types=@{'.html'='text/html; charset=utf-8';'.js'='application/javascript; charset=utf-8';'.css'='text/css; charset=utf-8';'.json'='application/json; charset=utf-8';'.geojson'='application/geo+json; charset=utf-8';'.png'='image/png';'.ico'='image/x-icon';'.svg'='image/svg+xml';'.txt'='text/plain; charset=utf-8'}
 $listener.Start()
-New-Item -ItemType Directory -Force (Join-Path $root '.server') | Out-Null
-[IO.File]::WriteAllText((Join-Path $root '.server/pid.txt'),[string]$PID)
-Write-Output "SP GeoData: http://127.0.0.1:$Port/index.html"
+New-Item -ItemType Directory -Force (Join-Path $projectRoot '.server') | Out-Null
+[IO.File]::WriteAllText((Join-Path $projectRoot ".server/pid-$Port.txt"),[string]$PID)
+if($Port -eq 8787){[IO.File]::WriteAllText((Join-Path $projectRoot '.server/pid.txt'),[string]$PID)}
+Write-Output "SP GeoData: http://127.0.0.1:$Port$mount/index.html"
 try {
     while($true){
         $client=$listener.AcceptTcpClient()
@@ -25,7 +30,8 @@ try {
             $cacheControl='no-cache';$status='200 OK';$mime='text/plain; charset=utf-8';$body=$null;$file=$null
             if($first.Count -lt 2 -or $first[0] -notin @('GET','HEAD')){$status='405 Method Not Allowed';$body=[Text.Encoding]::UTF8.GetBytes('GET or HEAD only')}
             else {
-                $relative=[uri]::UnescapeDataString(($first[1] -split '\?')[0]).TrimStart('/')
+                $requestPath=[uri]::UnescapeDataString(($first[1] -split '\?')[0])
+                $relative=if($mount -and -not $requestPath.StartsWith($mount+'/',[StringComparison]::Ordinal)){'.outside-mount'}elseif($mount){$requestPath.Substring($mount.Length).TrimStart('/')}else{$requestPath.TrimStart('/')}
                 if(-not $relative){$relative='index.html'}
                 $target=[IO.Path]::GetFullPath((Join-Path $root $relative))
                 $extension=[IO.Path]::GetExtension($target).ToLowerInvariant()

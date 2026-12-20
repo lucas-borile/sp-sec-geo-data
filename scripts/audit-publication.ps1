@@ -17,7 +17,7 @@ $extensions=@('.js','.json','.md','.ps1','.cs','.html','.css','.cmd','.txt','.lo
 Push-Location $root
 try {
     if(-not(Get-Command rg -ErrorAction SilentlyContinue)){throw 'ripgrep (rg) is required.'}
-    $files=@(rg --files --hidden --no-require-git -g '!.git/**')
+    $files=@(rg --files --hidden --no-require-git -g '!.git/**' | ForEach-Object {$_.Replace('\','/')})
     if($LASTEXITCODE -gt 1){throw 'Could not enumerate publication files.'}
     $trackedIgnored=@()
     $gitExists=Test-Path -LiteralPath '.git'
