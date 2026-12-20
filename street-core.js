@@ -24,9 +24,14 @@ window.SPStreetCore=(()=>{
     return {name:chosen.name,wayId:chosen.id,wayIds:[...used],length:length(path),radius,coordinates:path.map(p=>spatial.unproject(...p)),geo:{path,radius,bbox:[Math.min(...corners.map(p=>p[1])),Math.min(...corners.map(p=>p[0])),Math.max(...corners.map(p=>p[1])),Math.max(...corners.map(p=>p[0]))]}};
   }
   function peak(hourly,total){
-    if(!hourly||hourly.known<20||hourly.known/Math.max(1,total)<.6||hourly.months.length<3)return null;
+    if(!hourly||!hourly.known)return null;
     const windows=hourly.counts.map((count,start)=>({start,end:(start+2)%24,count:count+hourly.counts[(start+1)%24]})).sort((a,b)=>b.count-a.count||a.start-b.start),best=windows[0];
-    return best.count<5?null:{...best,known:hourly.known,share:best.count/hourly.known,ties:windows.filter(item=>item.count===best.count).length};
+    const ties=windows.filter(item=>item.count===best.count).length;
+    return !best.count||ties===24?null:{...best,known:hourly.known,share:best.count/hourly.known,ties};
+  }
+  function hourlyProfile(hourly,total){
+    const known=hourly?.known||0,coverage=total?known/total:0;
+    return {total,known,unknown:total-known,coverage,counts:hourly?.counts||Array(24).fill(0),window:peak(hourly,total),smallSample:known>0&&known<20,lowCoverage:known>0&&coverage<.6};
   }
   function insights(current,before,months,previousMonths,labels){
     const natures=SPRegionProfile.natureRanking(current.natures,labels,current.total,null,null),top=natures[0]||null;
@@ -35,5 +40,5 @@ window.SPStreetCore=(()=>{
     const days=list=>list.reduce((sum,month)=>sum+SPCrimeCategories.periodDays(month,month),0);
     return {natures,top,window,weekday:current.total>=20?weekdays[0]||null:null,change:before&&previousMonths.length?SPRegionProfile.dailyChange(current.total,days(months),before.total,days(previousMonths)):null};
   }
-  return {select,nearest,clip,length,peak,insights};
+  return {select,nearest,clip,length,peak,hourlyProfile,insights};
 })();

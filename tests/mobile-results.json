@@ -133,7 +133,9 @@
                    "Rua usa o eixo mais próximo, une trechos homônimos e limita a extensão",
                    "Clique longe de um eixo real não recebe nome de rua inventado",
                    "Faixa de duas horas vem da distribuição observada, sem índice de risco",
-                   "Poucos registros, baixa cobertura ou poucos meses não geram destaque horário",
+                   "Um único mês e amostra pequena continuam disponíveis para descrição horária",
+                   "Ausência real de horários é distinta de uma amostra pequena",
+                   "Distribuição uniforme não inventa uma faixa predominante",
                    "Faixa horária atravessa meia-noite sem deslocar o fuso",
                    "Corredor filtra por distância da linha e exclui pontos fora e além das pontas",
                    "Hora desconhecida fica separada da meia-noite real no worker",
@@ -141,10 +143,12 @@
                    "Erro XML do provedor não vira rua vazia e permite recuperação com outro transporte",
                    "Consulta cancelada não inicia requisição nem reutiliza resultado antigo",
                    "Clique em trecho produz perfil com BOs reais e cobre horários sem transformar frequência em risco",
+                   "Perfil horário começa com todos os crimes e exibe a cobertura do próprio recorte",
+                   "Trocar o crime recalcula contagens e denominador sem misturar cobertura geral",
                    "Mover o cursor por uma cidade não fecha a análise de rua",
                    "Alterar período fecha o card de rua antigo",
                    "Nova análise do trecho respeita a janela selecionada",
                    "Desativar análise da rua remove seu card e seleção"
                ],
-    "executedAt":  "2026-12-20T21:57:57.4366947Z"
+    "executedAt":  "2026-12-20T22:08:59.3776338Z"
 }

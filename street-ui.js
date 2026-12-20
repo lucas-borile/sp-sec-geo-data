@@ -12,6 +12,25 @@
   const control=new (L.Control.extend({options:{position:'topright'},onAdd(){const box=L.DomUtil.create('div','leaflet-bar street-map-control');button=L.DomUtil.create('button','',box);button.type='button';button.textContent='Rua';button.title='Analisar trecho de rua';button.setAttribute('aria-label','Analisar trecho de rua');button.setAttribute('aria-pressed','false');button.onclick=()=>setActive(!enabled);L.DomEvent.disableClickPropagation(box);L.DomEvent.disableScrollPropagation(box);return box;}}))();let button;control.addTo(map);
   function drawStreet(street){highlight.clearLayers();const lat=street.coordinates[Math.floor(street.coordinates.length/2)][0],metersPerPixel=156543.03392*Math.cos(lat*Math.PI/180)/2**map.getZoom();L.polyline(street.coordinates,{pane:'streetHighlight',interactive:false,color:'#e9c27b',opacity:.17,weight:Math.max(3,street.radius*2/metersPerPixel),lineCap:'round',lineJoin:'round'}).addTo(highlight);L.polyline(street.coordinates,{pane:'streetHighlight',interactive:false,color:'#f0cd8d',opacity:.9,weight:3}).addTo(highlight);}
   function loading(text){const box=node('div');box.className='street-profile';box.setAttribute('aria-live','polite');box.append(node('h3',selected?.name||'Trecho de rua'),node('p',text));return box;}
+  function hourlySection(current,insight){
+    const section=node('section'),label=node('label','Horários por crime'),select=node('select'),content=node('div');section.className='street-hourly';label.append(select);section.append(node('h4','Horários registrados'),label,content);
+    const all=node('option','Todos os crimes');all.value='all';select.append(all);
+    for(const nature of insight.natures){const option=node('option',nature.name);option.value=String(nature.index);select.append(option);}
+    function update(){
+      const nature=select.value==='all'?null:insight.natures.find(item=>item.index===Number(select.value)),name=nature?.name||'Todos os crimes';
+      const profile=core.hourlyProfile(nature?current.hourly?.byNature[nature.index]:current.hourly,nature?nature.count:current.total);content.replaceChildren();
+      content.append(node('p',`${name}: ${fmt(profile.known)} de ${fmt(profile.total)} BOs com horário (${fmt(profile.coverage*100,1)}%). ${fmt(profile.unknown)} sem horário utilizável.`));
+      if(!profile.known){content.append(node('p','Não há horários válidos neste recorte.'));return;}
+      const chart=node('div');chart.className='street-hour-chart';chart.setAttribute('role','img');chart.setAttribute('aria-label',profile.counts.map((count,h)=>`${hour(h)}: ${count} BOs`).join('; '));const max=Math.max(...profile.counts);
+      profile.counts.forEach((count,h)=>{const column=node('div'),bar=node('i'),caption=node('span',[0,6,12,18,23].includes(h)?String(h).padStart(2,'0'):'');column.title=`${hour(h)}–${hour((h+1)%24)}: ${fmt(count)} BOs`;column.dataset.hour=h;bar.style.height=(count/max*64)+'px';column.append(bar,caption);chart.append(column);});content.append(chart);
+      if(profile.window){const w=profile.window;content.append(node('p',`${w.ties>1?'Uma das faixas com mais registros':'Faixa com mais registros'}: ${hour(w.start)}–${hour(w.end)}. ${fmt(w.count)} de ${fmt(w.known)} BOs com horário (${fmt(w.share*100,1)}%).`));}
+      else content.append(node('p','Todas as faixas de duas horas têm a mesma contagem.'));
+      if(profile.smallSample)content.append(node('p',`Amostra pequena: ${fmt(profile.known)} BOs com horário. A distribuição pode mudar bastante com novos registros.`));
+      if(profile.lowCoverage)content.append(node('p',`Cobertura de horários abaixo de 60% neste recorte. Os ${fmt(profile.unknown)} BOs sem horário podem alterar a distribuição.`));
+      content.append(node('small','Distribuição dos horários disponíveis; ausências não são preenchidas com meia-noite.'));
+    }
+    select.onchange=()=>{update();popup?.update();};update();return section;
+  }
   function render(street,current,before,months,previousMonths,reason){
     const box=node('div');box.className='street-profile';box.setAttribute('aria-live','polite');const insight=core.insights(current,before,months,previousMonths,B.natures);
     box.append(node('h3',street.name),node('p',`≈ ${fmt(street.length)} m de via · faixa de ${street.radius} m para cada lado`));
@@ -19,9 +38,7 @@
     const total=node('strong',`${fmt(current.total)} BOs localizados`);total.className='street-total';box.append(total);
     const badge=node('p',!current.total?'Nenhum BO localizado neste recorte.':insight.top?`${insight.top.name}: ${fmt(insight.top.count)} registros`:'Histórico do trecho');badge.className='street-insight';box.append(badge);
     const composition=node('div');composition.className='street-composition';for(const category of C.order){if(!current.categories[category])continue;const row=node('div'),dot=node('i'),name=node('span',C.labels[category]),value=node('strong',`${fmt(current.categories[category])} · ${fmt(current.categories[category]/current.total*100,1)}%`);dot.style.background=`rgb(${C.colors[category].join(',')})`;row.append(dot,name,value);composition.append(row);}box.append(composition);
-    if(insight.window){const window=insight.window;box.append(node('h4','Faixa horária em destaque'),node('p',`${insight.top.name}: ${window.ties>1?'uma das faixas com maior':'maior'} concentração entre ${hour(window.start)} e ${hour(window.end)}. ${fmt(window.count)} de ${fmt(window.known)} registros com horário (${fmt(window.share*100,1)}%).`));}
-    else box.append(node('p','Amostra ou cobertura de horários insuficiente para destacar uma faixa de duas horas.'));
-    box.append(node('p',`Horário utilizável: ${fmt(current.hourly?.known||0)} de ${fmt(current.total)} BOs (${fmt(current.total?(current.hourly?.known||0)/current.total*100:0,1)}%). Horas ausentes ou incertas não recebem zero.`));
+    box.append(hourlySection(current,insight));
     if(insight.weekday)box.append(node('p',`${labels[insight.weekday.bucket]}: maior média observada, ${fmt(insight.weekday.rate,2)} BOs por dia elegível.`));
     if(before){const change=insight.change;box.append(node('h4','Mesmo período do ano anterior'),node('p',`${fmt(current.total)} agora · ${fmt(before.total)} antes.${change?.percent!==null&&change?.percent!==undefined?` Frequência diária ${change.percent>0?'+':''}${fmt(change.percent,1)}%.`:before.total===0?' A base anterior é zero; não calculamos crescimento percentual.':''}`));}
     else if(reason)box.append(node('p',reason));

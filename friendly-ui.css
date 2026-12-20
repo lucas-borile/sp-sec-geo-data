@@ -154,6 +154,12 @@
 .street-profile .street-caution { color:#b7ad9e; font-size:11px; border-top:1px solid #ffffff13; padding-top:10px; }
 .street-profile small { display:block; color:var(--muted); font-size:10px; line-height:1.5; }
 .street-profile>a { display:inline-block; margin-top:8px; font-size:11px; }
+.street-hourly label { display:block; font-size:11px; }
+.street-hourly select { display:block; width:100%; min-height:34px; margin-top:5px; font-size:11px; }
+.street-hour-chart { display:grid; grid-template-columns:repeat(24,minmax(0,1fr)); gap:2px; margin:12px 0; }
+.street-hour-chart>div { display:grid; grid-template-rows:64px 14px; align-items:end; min-width:0; }
+.street-hour-chart i { display:block; width:100%; background:#ddad67; border-radius:2px 2px 0 0; }
+.street-hour-chart span { font-size:8px; color:var(--muted); line-height:14px; }
 @keyframes flag-preview-in { from { opacity:0; transform:translateY(3px); } to { opacity:1; transform:translateY(0); } }
 @media(prefers-reduced-motion:reduce) { .flag-preview { animation:none; } }
 .general-ranking th:first-child { width:32px; }

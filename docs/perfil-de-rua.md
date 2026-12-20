@@ -18,14 +18,13 @@ São aceitos horários de planilha ou textos válidos de hora/minuto/segundo. In
 
 Dos 4.086.487 BOs, 2.922.369 têm horário utilizável e 1.164.118 não têm. Esses últimos continuam nas contagens gerais, mas não nas distribuições horárias. Um horário válido de meia-noite é distinto de horário ausente no formato binário.
 
-Para destacar uma faixa de duas horas do crime mais frequente, exigimos:
+O cartão mostra a distribuição em 24 horas sempre que existe pelo menos um BO com horário. O seletor começa em **Todos os crimes** e permite consultar cada natureza separadamente. A cobertura e o denominador acompanham a seleção, sem misturar a cobertura geral com a de um crime específico.
 
-- Pelo menos 20 registros desse crime com horário utilizável.
-- Cobertura de horário de pelo menos 60% dos registros desse crime.
-- Horários utilizáveis em pelo menos três meses distintos.
-- Pelo menos cinco registros na faixa destacada.
+São comparadas 24 janelas de duas horas, em intervalos de uma hora, inclusive as que atravessam a meia-noite. O percentual usa como denominador os BOs com horário da seleção atual. Empates são identificados; se todas as janelas tiverem a mesma contagem, nenhuma é apresentada como predominante.
 
-São comparadas 24 janelas de duas horas, em intervalos de uma hora, inclusive as que atravessam a meia-noite. O percentual usa como denominador os registros desse crime com horário. Empates são identificados. Esses critérios evitam destaques com cobertura muito baixa, mas não constituem teste estatístico de significância nem validação de uma previsão. A interface descreve concentração observada, sem estimar risco individual.
+Menos de 20 BOs com horário gera aviso de amostra pequena; cobertura abaixo de 60% gera aviso sobre os registros sem horário. São referências de apresentação, não testes de significância. Os avisos não ocultam a distribuição nem sua faixa mais frequente. Não há exigência de três meses ou de cinco BOs na faixa: uma janela mensal também pode ser descrita.
+
+A descrição não estima risco individual nem demonstra um padrão estável. Com nenhum horário válido, o cartão informa essa ausência explicitamente, sem inventar horários para os demais BOs.
 
 ## Calendário e comparação
 
@@ -43,7 +42,7 @@ O cliente espaça solicitações em pelo menos 1,1 segundo, mantém até 24 resp
 
 ## Verificação
 
-`tests/streets-browser.js` cobre geometria, distância ao corredor, horários desconhecidos e meia-noite, amostra mínima, empates, cache, filtros e fechamento do cartão. Roda na suíte de desktop e celular sem depender do Overpass externo.
+`tests/streets-browser.js` cobre geometria, distância ao corredor, horários desconhecidos e meia-noite, amostras pequenas, empates, seleção de crime e denominadores, cache, filtros e fechamento do cartão. Roda na suíte de desktop e celular sem depender do Overpass externo.
 
 Uma consulta real da Avenida Brigadeiro Faria Lima confirmou geometria, acesso pelo navegador e reconciliação das contagens: [resultado](results/street-live-check.json). É um teste de um trecho e período específicos, não um perfil de toda a avenida.
 
