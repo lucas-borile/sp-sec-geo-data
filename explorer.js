@@ -57,7 +57,9 @@
     return {color: selected ? '#f07589' : '#716c7a', weight: selected ? 2.3 : .7, opacity: selected ? .9 : .45, fillColor: heat ? color(byId.get(id)) : '#fff', fillOpacity: heat ? .28 : .015};
   }
   function cityTip(id) {
-    const r = byId.get(id), box = node('div'); box.append(node('strong', r.name));
+    const r = byId.get(id), box = node('div'), asset = window.SP_FLAGS?.municipalities[id];
+    if(asset?.file){const image=node('img');image.className='city-hover-flag';image.src='data/flags/'+asset.file;image.alt='Bandeira de '+r.name;image.width=120;image.height=80;image.onerror=()=>image.remove();box.append(image);}
+    box.append(node('strong', r.name));
     [`População ${state.year}: ${fmt(r.population)}`, `Homicídios: ${fmt(r.counts.homicideVictims)} vítimas`, `Índice: ${fmt(r.score, 1)} / 100 · ${r.classification}`].forEach(s => box.append(node('div', s)));
     const counts=lastResult?.cityCategories?.[cityIndex.get(id)];
     if(counts&&activeMonths().every(m=>loaded.has(m))&&lastResult.signature===regionSignature()){

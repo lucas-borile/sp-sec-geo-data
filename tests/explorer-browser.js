@@ -24,6 +24,9 @@ window.SPBrowserTests = async function (app) {
     const helperCities=[...SPExplorer.municipalityLayers.values()].slice(0,3),hoverCity=layer=>layer.fire('mouseover',{latlng:layer.getBounds().getCenter()});
     hoverCity(helperCities[0]);const originalCityHelper=helperCities[0].getTooltip();hoverCity(helperCities[0]);
     assert('Hover repetido reutiliza o mesmo card municipal',helperCities[0].getTooltip()===originalCityHelper&&activeHelpers().length===1);
+    const flagCity=SPExplorer.municipalityLayers.get('3550308');hoverCity(flagCity);const cityFlag=flagCity.getTooltip().getElement().querySelector('.city-hover-flag');await waitFor(()=>cityFlag?.complete&&cityFlag.naturalWidth>0,'bandeira no mapa');
+    assert('Hover na cidade mostra a bandeira local junto aos indicadores',cityFlag.alt==='Bandeira de São Paulo'&&cityFlag.src.endsWith(SP_FLAGS.municipalities['3550308'].file));
+    const periodBounds=document.querySelector('.timeline').getBoundingClientRect();assert('Cartão de período fica centralizado horizontalmente',Math.abs((periodBounds.left+periodBounds.right)/2-innerWidth/2)<2&&periodBounds.left>=8&&periodBounds.right<=innerWidth-8);
     for(let i=0;i<60;i++)hoverCity(helperCities[i%helperCities.length]);
     const helperState={active:activeHelpers().length,open:helperCities.map(layer=>layer.isTooltipOpen()),elements:document.querySelectorAll('.leaflet-tooltip.city-tip').length};const helpersExclusive=helperState.active===1&&helperState.open[2]&&!helperState.open[0]&&!helperState.open[1]&&helperState.elements===1;
     assert('Troca rápida entre cidades mantém apenas um helper, mesmo sem mouseout'+(helpersExclusive?'':' '+JSON.stringify(helperState)),helpersExclusive);

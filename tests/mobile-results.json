@@ -9,6 +9,8 @@
                    "Controles nativos de zoom, camadas e escala",
                    "Mensagem de orientação removida do mapa",
                    "Hover repetido reutiliza o mesmo card municipal",
+                   "Hover na cidade mostra a bandeira local junto aos indicadores",
+                   "Cartão de período fica centralizado horizontalmente",
                    "Troca rápida entre cidades mantém apenas um helper, mesmo sem mouseout",
                    "Abrir detalhes fecha os cards de hover",
                    "Novo popup fecha o anterior mesmo com autoClose desativado",
@@ -136,10 +138,13 @@
                    "Corredor filtra por distância da linha e exclui pontos fora e além das pontas",
                    "Hora desconhecida fica separada da meia-noite real no worker",
                    "Repetir a seleção reutiliza cartografia em cache sem consultar BOs fora do navegador",
+                   "Erro XML do provedor não vira rua vazia e permite recuperação com outro transporte",
+                   "Consulta cancelada não inicia requisição nem reutiliza resultado antigo",
                    "Clique em trecho produz perfil com BOs reais e cobre horários sem transformar frequência em risco",
+                   "Mover o cursor por uma cidade não fecha a análise de rua",
                    "Alterar período fecha o card de rua antigo",
                    "Nova análise do trecho respeita a janela selecionada",
                    "Desativar análise da rua remove seu card e seleção"
                ],
-    "executedAt":  "2026-12-20T21:47:23.1747416Z"
+    "executedAt":  "2026-12-20T21:57:57.4366947Z"
 }

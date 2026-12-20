@@ -37,7 +37,9 @@ A comparação usa os mesmos meses do ano anterior, somente quando todos estão 
 
 Os eixos vêm do [OpenStreetMap](https://www.openstreetmap.org/copyright), consultados pelo protocolo [Overpass QL](https://wiki.openstreetmap.org/wiki/Overpass_QL). A configuração em `data/streets/config.js` usa VK Maps Overpass e Private.coffee, serviços que admitem aplicações de terceiros; consulte a [lista de instâncias](https://wiki.openstreetmap.org/wiki/Overpass_API) e as [condições do Private.coffee](https://overpass.private.coffee/).
 
-Cada clique faz uma consulta limitada a 350 m, com limites de tempo, tamanho e número de vias. O cliente espaça solicitações em pelo menos 1,1 segundo, mantém até 24 respostas em memória e cancela consultas substituídas. Não consulta áreas antecipadamente. Só envia a coordenada clicada: os BOs não saem do navegador. Indisponibilidade dos provedores gera uma mensagem, sem inventar ruas ou resultados.
+Cada clique faz uma consulta limitada a 350 m, com limites de tempo, tamanho e número de vias. O cliente tenta GET nos provedores configurados e, se necessário, POST no principal. A tentativa individual tem limite de 22 segundos, e a sequência inteira, 45 segundos. Respostas XML de erro, inclusive com HTTP 200, não são aceitas como geometrias vazias. Há aviso ao tentar novamente e um botão de repetição após falha.
+
+O cliente espaça solicitações em pelo menos 1,1 segundo, mantém até 24 respostas em memória e cancela consultas substituídas. Não consulta áreas antecipadamente. Só envia a coordenada clicada: os BOs não saem do navegador. Indisponibilidade dos provedores gera uma mensagem, sem inventar ruas ou resultados. Enquanto **Rua** está ativo, os tooltips de cidades e bairros não interrompem o cartão de análise.
 
 ## Verificação
 

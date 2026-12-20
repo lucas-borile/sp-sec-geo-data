@@ -13,6 +13,7 @@ window.SPMapScene = function (options) {
   }
   // Leaflet coordinates popups, but hover tooltips can otherwise remain on several layers.
   map.on('tooltipopen popupopen',event=>{
+    if(event.tooltip&&window.SPStreetUI?.active()){event.tooltip.remove();return;}
     closeHelpers(event.tooltip||event.popup);
     window.dispatchEvent(new Event('sp:map-helper-open'));
   });

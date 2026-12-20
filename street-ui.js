@@ -33,7 +33,7 @@
     clear();const version=revision;lastPoint=L.latLng(latlng);filterKey=signature();controller=new AbortController();E.closeHelpers();
     const own=L.popup({className:'street-popup',maxWidth:340,maxHeight:Math.max(200,Math.min(380,innerHeight-320)),autoPanPaddingTopLeft:[innerWidth>680?380:16,85],autoPanPaddingBottomRight:[24,245]}).setLatLng(lastPoint).setContent(loading('Identificando o eixo da rua…')).openOn(map);popup=own;
     try{
-      if(knownStreet)selected=knownStreet;else{const roads=await source.resolve(lastPoint.lat,lastPoint.lng,controller.signal);if(version!==revision)return false;selected={...core.select(roads.elements,lastPoint.lat,lastPoint.lng,{length:K.segmentLength,radius:K.corridorRadius}),provider:roads.provider};}
+      if(knownStreet)selected=knownStreet;else{const roads=await source.resolve(lastPoint.lat,lastPoint.lng,controller.signal,progress=>{if(version===revision&&popup===own&&progress.attempt>0)own.setContent(loading('A consulta de ruas demorou ou falhou. Tentando novamente…'));});if(version!==revision)return false;selected={...core.select(roads.elements,lastPoint.lat,lastPoint.lng,{length:K.segmentLength,radius:K.corridorRadius}),provider:roads.provider};}
       if(version!==revision||popup!==own||!map.hasLayer(own))return false;drawStreet(selected);own.setContent(loading('Analisando o histórico do trecho…'));
       const f={...filter(),street:selected.geo},plan=SPRegionProfile.previousYear(f.months,E.availableMonths),required=[...new Set([...f.months,...plan.months])],release=E.retainMonths(required);
       try{
@@ -42,7 +42,7 @@
         const previous=plan.months.length?await E.askProfile({filter:{...f,months:plan.months},reference:null,includeHourly:true}):null;if(previous?.region.missing.length)throw new Error('Há meses indisponíveis no histórico anterior.');
         if(version!==revision||popup!==own||!map.hasLayer(own))return false;report={street:selected,current:current.region,before:previous?.region||null,months:f.months,previousMonths:plan.months};own.setContent(render(selected,report.current,report.before,f.months,plan.months,plan.reason));return true;
       }finally{release();}
-    }catch(error){if(version===revision&&popup===own&&error.name!=='AbortError'){highlight.clearLayers();own.setContent(loading(error.message));}return false;}
+    }catch(error){if(version===revision&&popup===own&&error.name!=='AbortError'){highlight.clearLayers();const box=loading(error.message),retry=node('button','Tentar novamente'),point=lastPoint;retry.type='button';retry.onclick=()=>inspect(point);box.append(retry);own.setContent(box);}return false;}
   }
   map.on('popupclose',event=>{if(event.popup===popup)clear();});
   map.on('zoomend',()=>{if(selected)drawStreet(selected);});

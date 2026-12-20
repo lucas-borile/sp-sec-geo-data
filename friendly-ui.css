@@ -193,7 +193,9 @@
 .study-controls label { font-size:12px; }
 .study-table td,.study-table th { font-size:12px; }
 .study-table td small { font-size:11px; }
-.timeline { left:396px; right:76px; bottom:24px; max-width:790px; padding:16px 18px 12px; }
+.timeline { left:50%; right:auto; transform:translateX(-50%); width:min(790px,calc(100vw - 48px)); bottom:24px; max-width:790px; padding:16px 18px 12px; }
+.city-tip .city-hover-flag { display:block; width:120px; height:80px; object-fit:contain; margin:0 auto 8px; border-radius:4px; background:#1c2028; }
+@media(min-width:681px) { .place-card { max-height:calc(100dvh - var(--timeline-height) - 238px); } }
 .timeline-heading { align-items:center; margin-bottom:10px; }
 .timeline-heading>div { gap:2px; }
 .timeline-heading>div { flex-direction:column; align-items:flex-start; }
@@ -226,7 +228,6 @@
 @media(max-width:1150px) and (min-width:681px) {
   .search-dock,.place-card { width:320px; }
   .analysis-drawer { width:530px; }
-  .timeline { left:354px; right:72px; }
 }
 @media(max-width:680px) {
   .search-dock { left:10px; top:10px; width:calc(100% - 68px); padding:11px; }
@@ -265,7 +266,7 @@
   .ranking-place-button small { font-size:10px; }
   .ranking-kind button { font-size:12px; min-height:35px; padding:6px; }
   .comparison-add-row button { padding:8px; font-size:12px; }
-  .timeline { left:10px; right:10px; bottom:27px; max-width:none; padding:12px 13px 9px; }
+  .timeline { left:50%; right:auto; width:calc(100% - 20px); bottom:27px; max-width:none; padding:12px 13px 9px; }
   .timeline-heading #period-summary { font-size:17px; }
   .timeline-heading #timeline-toggle { font-size:11px; min-height:34px; padding:6px 8px; }
   .timeline-heading { margin-bottom:8px; }
