@@ -3,7 +3,7 @@ window.SPBrowserTests = async function (app) {
   'use strict';
   const {$, map, state, crime, A, B, months, yearRange, spatial, node, normalize, fmt, loaded, labels, canvas, heatCanvas, pointsLayer, concentration, thematic, municipalGeometry, cityIndex, compared, natureList, areaCode, areaName, chooseSearch, selectCity, selectArea, backToState, setPeriod, setDrawer, setTab, refreshProfile, regionSignature, pointFilter, pickAt, waitFor, settle} = app;
 
-    const checks = [], assert = (name, ok) => { if (!ok) throw new Error(name); checks.push(name); };
+    const checks = [], assert = (name, ok) => { if (!ok) throw new Error(name); checks.push(name); window.__browserTestProgress={count:checks.length,last:name}; };
     const input = (id, value, type = 'input') => { $(id).value = value; $(id).dispatchEvent(new Event(type)); };
     await settle();
     await waitFor(()=>!!window.SPFriendlyUI,'interface simplificada');

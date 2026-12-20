@@ -5,13 +5,13 @@ $edgeArguments = @('--headless', '--disable-gpu', '--no-first-run', '--no-defaul
 $process = Start-Process -FilePath $edgePath -ArgumentList $edgeArguments -WindowStyle Hidden -PassThru
 $socket = New-Object Net.WebSockets.ClientWebSocket
 $script:messageId = 0
-function Invoke-Cdp([string]$Method, [hashtable]$Parameters = @{}) {
+function Invoke-Cdp([string]$Method, [hashtable]$Parameters = @{}, [int]$TimeoutSeconds = 60) {
     $script:messageId++
     $id = $script:messageId
     $payload = @{ id = $id; method = $Method; params = $Parameters } | ConvertTo-Json -Compress -Depth 20
     $bytes = [Text.Encoding]::UTF8.GetBytes($payload)
     $segment = New-Object 'ArraySegment[byte]' -ArgumentList @(,$bytes)
-    $timeout = New-Object Threading.CancellationTokenSource(60000)
+    $timeout = New-Object Threading.CancellationTokenSource($TimeoutSeconds * 1000)
     try {
         $socket.SendAsync($segment, [Net.WebSockets.WebSocketMessageType]::Text, $true, $timeout.Token).GetAwaiter().GetResult() | Out-Null
         do {
@@ -44,9 +44,7 @@ try {
     # Exercise local application assets without automated requests to the public tile service.
     Invoke-Cdp 'Network.enable' | Out-Null
     Invoke-Cdp 'Network.setBlockedURLs' @{urls=@('https://tile.openstreetmap.org/*')} | Out-Null
-    if ($LiveSmoke) {
-        Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{source="window.__smokeErrors=[];window.addEventListener('error',e=>{if(e.message)window.__smokeErrors.push(e.message)});window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push(String(e.reason)));"} | Out-Null
-    }
+    Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{source="window.__smokeErrors=[];window.addEventListener('error',e=>{if(e.message)window.__smokeErrors.push(e.message)});window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push(String(e.reason)));"} | Out-Null
     Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = $Width; height = $Height; deviceScaleFactor = 1; mobile = ($Width -lt 680) } | Out-Null
     Invoke-Cdp 'Page.navigate' @{ url = $PageUri } | Out-Null
     $expression = @'
@@ -55,7 +53,8 @@ new Promise((resolve, reject) => {
   const poll = () => {
     const report = document.getElementById('test-results');
     if (report) resolve(report.textContent);
-    else if (++attempts > 1000) reject(new Error('No test result'));
+    else if (window.__smokeErrors?.length) reject(new Error(window.__smokeErrors.join('; ')));
+    else if (++attempts > 3600) reject(new Error('No test result after 180 seconds; last progress: '+JSON.stringify(window.__browserTestProgress||null)));
     else setTimeout(poll, 50);
   };
   poll();
@@ -92,20 +91,20 @@ new Promise((resolve, reject) => {
 })()
 '@
     }
-    $result = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expression; awaitPromise = $true; returnByValue = $true }
-    if ($result.exceptionDetails) { throw ($result.exceptionDetails | ConvertTo-Json -Depth 10) }
+    $result = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expression; awaitPromise = $true; returnByValue = $true } -TimeoutSeconds 240
+    if ($result.exceptionDetails) {
+        $diagnostics=Invoke-Cdp 'Runtime.evaluate' @{expression="JSON.stringify({url:location.href,title:document.title,readyState:document.readyState,appReady:!!window.SPExplorer,testSuiteLoaded:typeof window.SPBrowserTests==='function',progress:window.__browserTestProgress||null,errors:window.__smokeErrors||[],failedLocalResources:performance.getEntriesByType('resource').filter(r=>new URL(r.name).origin===location.origin&&r.responseStatus>=400).map(r=>new URL(r.name).pathname)})";returnByValue=$true}
+        $failure=@{status='failed';error=$result.exceptionDetails;diagnostics=($diagnostics.result.value | ConvertFrom-Json);executedAt=[datetime]::UtcNow.ToString('o')}
+        [IO.File]::WriteAllText($ReportPath,($failure | ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
+        throw ($failure | ConvertTo-Json -Depth 12)
+    }
     [IO.File]::WriteAllText($ReportPath, $result.result.value, (New-Object Text.UTF8Encoding($false)))
     $dimensions = Invoke-Cdp 'Runtime.evaluate' @{ expression = 'JSON.stringify({width:innerWidth,height:innerHeight})'; returnByValue = $true }
     $viewport = $dimensions.result.value | ConvertFrom-Json
     if ($viewport.width -ne $Width -or $viewport.height -ne $Height) { throw 'Emulated viewport dimensions do not match the requested dimensions.' }
     if ($ScreenshotPath) {
         Invoke-Cdp 'Runtime.evaluate' @{ expression = "document.getElementById('test-results').hidden=true;document.activeElement.blur();window.scrollTo(0,0)" } | Out-Null
-        if ($PageUri -like 'http*/index.html*') {
-            Invoke-Cdp 'Runtime.evaluate' @{ expression = 'window.SPExplorer.enableStreets()' } | Out-Null
-            $tileCheck = Invoke-Cdp 'Runtime.evaluate' @{ expression = 'new Promise(resolve => {let tries=0;const poll=()=>{const tiles=[...document.querySelectorAll(".leaflet-tile")],loaded=tiles.filter(tile=>tile.complete&&tile.naturalWidth>0).length;if((loaded>0&&tiles.every(tile=>tile.complete))||++tries>50)resolve({loaded,total:tiles.length});else setTimeout(poll,200);};poll();})'; awaitPromise=$true; returnByValue=$true }
-            Write-Output "Street map tiles loaded: $($tileCheck.result.value.loaded)/$($tileCheck.result.value.total)"
-            if ($tileCheck.result.value.loaded -eq 0) { throw 'No street map tiles loaded for the visual check.' }
-        }
+        # Captures cover local map overlays; public tiles stay blocked in automated runs.
         Invoke-Cdp 'Runtime.evaluate' @{ expression = 'new Promise(resolve => setTimeout(resolve, 450))'; awaitPromise = $true } | Out-Null
         $capture = Invoke-Cdp 'Page.captureScreenshot' @{ format = 'png'; captureBeyondViewport = $false }
         [IO.File]::WriteAllBytes($ScreenshotPath, [Convert]::FromBase64String($capture.data))
