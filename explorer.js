@@ -25,6 +25,7 @@
   let matches = [], searchPosition = -1;
   let profileUI;
   const spatial=SPSpatialGrid();let lastGrid=null,lastHeat=null,heatInspection=null,restoreGridPoints=false,restoreGridThematic=false;
+  let gridPopup=null,gridPopupSignature=null;
   const compared = new Set(), neighborhoodPromises = new Map();
   const comparisonState=SPState.create('comparison',{cities:[]}).value;
   let messageTimer;
@@ -119,12 +120,14 @@
   }
   function updateGridMode(){
     const active=map.hasLayer(concentration);document.body.classList.toggle('concentration-mode',active);$('concentration-controls').hidden=!active;$('toggle-concentration').setAttribute('aria-pressed',String(active));gridMapButton.setAttribute('aria-pressed',String(active));
+    if(!active)closeGridPopup();
     document.querySelector('.crime-legend').hidden=active&&!map.hasLayer(pointsLayer);
     updateConcentrationControls();
     if(active){restoreGridPoints=map.hasLayer(pointsLayer);restoreGridThematic=map.hasLayer(thematic);if(restoreGridPoints)map.removeLayer(pointsLayer);if(restoreGridThematic)map.removeLayer(thematic);setDrawer(null);}
     else{concentration.clearLayers();lastGrid=null;lastHeat=null;heatCanvas.hidden=true;clearHeatInspection();if(restoreGridPoints&&!map.hasLayer(pointsLayer))pointsLayer.addTo(map);if(restoreGridThematic&&!map.hasLayer(thematic))thematic.addTo(map);restoreGridPoints=false;restoreGridThematic=false;}
     document.querySelector('.crime-legend').hidden=active&&!map.hasLayer(pointsLayer);
   }
+  function closeGridPopup(){if(gridPopup){map.closePopup(gridPopup);gridPopup=null;gridPopupSignature=null;}}
   function cellContent(cell,size,title,note){
     const box=node('div');box.className='cell-content';box.append(node('h3',title||'Célula '+gridSizeLabel(size)),node('strong',fmt(cell.count)+' BOs localizados'));
     box.append(node('p',`${monthText(months[state.start])} — ${monthText(months[state.end])} · ${fmt(cell.count/crime.periodDays(months[state.start],months[state.end]),2)} BOs/dia`));
@@ -133,6 +136,7 @@
   }
   function drawConcentration(result){
     if(!map.hasLayer(concentration))return;
+    if(gridPopup&&gridPopupSignature!==result.signature)closeGridPopup();
     concentration.clearLayers();lastGrid=null;heatCanvas.hidden=true;
     if(!activeMonths().every(m=>loaded.has(m))){$('grid-status').textContent='Carregando o período…';return;}
     if(heatMode()){
@@ -147,7 +151,9 @@
     lastGrid={...grid,signature:result.signature};
     if(grid.blocked){$('grid-status').textContent='Aproxime o mapa ou escolha uma célula maior.';return;}
     const bins=grid.cells.map(cell=>{const polygon=L.polygon(spatial.polygon(cell.x,cell.y,grid.size),{pane:'concentration',renderer:gridRenderer,bubblingMouseEvents:false,color:'#d6ac74',weight:.5,opacity:.35,fillColor:spatial.palette[spatial.bin(cell.count)],fillOpacity:.45});polygon.gridCell=cell;
-      const tip=node('div');tip.append(node('strong',`${fmt(cell.count)} BOs · célula ${gridSizeLabel(grid.size)}`),node('div','Clique para ver a composição.'));polygon.bindTooltip(tip,{sticky:true,className:'city-tip'});polygon.bindPopup(()=>cellContent(cell,grid.size),{maxWidth:300,autoPanPadding:[25,30]});return polygon;});
+      const tip=node('div');tip.append(node('strong',`${fmt(cell.count)} BOs · célula ${gridSizeLabel(grid.size)}`),node('div','Clique para ver a composição.'));polygon.bindTooltip(tip,{sticky:true,className:'city-tip'});
+      // The popup belongs to the map, so repainting cells during auto-pan keeps it open.
+      polygon.on('click',event=>{closeGridPopup();gridPopupSignature=result.signature;gridPopup=L.popup({maxWidth:300,autoPanPadding:[25,30]}).setLatLng(event.latlng).setContent(cellContent(cell,grid.size)).openOn(map);});return polygon;});
     bins.forEach(p=>p.addTo(concentration));
     $('grid-status').textContent=`${gridSizeLabel(grid.size)} · ${fmt(grid.cells.length)} células visíveis · ${fmt(grid.total)} BOs nessas células`;
     $('grid-key').setAttribute('title','BOs por célula. Compare mantendo o mesmo tamanho de célula.');
@@ -378,8 +384,8 @@
     boIds = ids; $('bo-options').replaceChildren(); ids.filter(id => id > 0).sort((a, b) => B.bairros[a].localeCompare(B.bairros[b], 'pt-BR')).forEach(id => { const o = node('option'); o.value = B.bairros[id]; $('bo-options').append(o); });
   }
   map.on('movestart', () => { moving = true; ++renderVersion; dirty = true; canvas.hidden = true;heatCanvas.hidden=true; });
-  map.on('zoomstart',()=>{++pickVersion;clearHeatInspection();});
-  map.on('popupclose',event=>{if(heatInspection&&event.popup===heatInspection.getPopup())clearHeatInspection();});
+  map.on('zoomstart',()=>{++pickVersion;clearHeatInspection();closeGridPopup();});
+  map.on('popupclose',event=>{if(event.popup===gridPopup){gridPopup=null;gridPopupSignature=null;}if(heatInspection&&event.popup===heatInspection.getPopup())clearHeatInspection();});
   map.on('moveend resize', () => { moving = false; requestRender(); updateLabels(); });
   map.on('click', pickAt);
   map.on('overlayadd overlayremove', event => {if(event.layer===concentration)updateGridMode();document.querySelector('.crime-legend').hidden=map.hasLayer(concentration)&&!map.hasLayer(pointsLayer);canvas.hidden = !map.hasLayer(pointsLayer); municipalGeometry.setStyle(boundaryStyle); drawLegend(); requestRender(); });
