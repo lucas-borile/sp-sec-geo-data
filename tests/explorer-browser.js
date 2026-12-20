@@ -70,6 +70,29 @@ window.SPBrowserTests = async function (app) {
     assert('Cache descarta meses antigos e preserva o período ativo',memoryLoader.loaded.has('a')&&memoryLoader.loaded.has('c')&&!memoryLoader.loaded.has('b')&&evicted.includes('b')&&memoryLoader.stats().residentBytes<=64);
     const releaseMonths=memoryLoader.retain(['a','b','c']);await memoryLoader.loadMonth('b');const heldMemory=memoryLoader.stats();releaseMonths();
     assert('Cálculos podem reter meses acima do orçamento sem perder BOs; liberação volta ao limite',heldMemory.overBudget&&memoryLoader.stats().residentBytes<=64&&memoryLoader.loaded.has('a'));
+    if(/^https?:$/.test(location.protocol)){
+      const month='2026-05',encoded=btoa(String.fromCharCode(...Array(24).fill(0))),packageText=`window.SP_INCIDENT_CHUNKS=window.SP_INCIDENT_CHUNKS||{};window.SP_INCIDENT_CHUNKS['${month}']='${encoded}';`;
+      const response=(status=200,text=packageText)=>({ok:status===200,status,text:async()=>text}),catalog=[{month,count:1,file:'fixture.js'}];let acknowledgements=0;
+      const client={request:async()=>{acknowledgements++;}},makeLoader=fetch=>SPIncidentLoader({catalog,client,fetch,retryDelayMs:0});
+      let attempts=0;const recovering=makeLoader(async()=>response(++attempts===1?503:200));await Promise.all([recovering.loadMonth(month),recovering.loadMonth(month)]);
+      assert('Falha HTTP transitória é repetida e chamadas simultâneas enviam um único pacote ao worker',attempts===2&&acknowledgements===1&&recovering.loaded.has(month)&&!recovering.failures.size&&!recovering.pending());
+      attempts=0;const missing=makeLoader(async()=>{attempts++;return response(404);});const missingError=await missing.loadMonth(month).catch(error=>error.message);
+      assert('HTTP 404 permanece erro explícito sem repetição ou mês marcado como carregado',attempts===1&&missingError.includes('HTTP 404')&&!missing.loaded.size&&missing.failures.has(month)&&!missing.pending());
+      attempts=0;const malformed=makeLoader(async()=>{attempts++;return response(200,'window.__loaderExecuted=true;'+packageText);});await malformed.loadMonth(month).catch(()=>{});
+      assert('Pacote HTTP malformado é rejeitado sem executar JavaScript nem repetir',attempts===1&&!malformed.loaded.size&&window.__loaderExecuted===undefined);
+      const wrongMonth=makeLoader(async()=>response(200,packageText.replace(month,'2026-04')));await wrongMonth.loadMonth(month).catch(()=>{});
+      assert('Mês do pacote HTTP precisa corresponder ao catálogo',!wrongMonth.loaded.size&&wrongMonth.failures.has(month));
+      attempts=0;const truncated=makeLoader(async()=>{attempts++;return response(200,packageText.replace(encoded,btoa('x')));});await truncated.loadMonth(month).catch(()=>{});
+      assert('Tamanho binário incorreto não é aceito nem repetido como falha de rede',attempts===1&&!truncated.loaded.size);
+      attempts=0;const unavailable=makeLoader(async()=>{attempts++;return response(503);});await unavailable.loadMonth(month).catch(()=>{});
+      assert('Repetições têm limite e falha persistente não vira contagem zero',attempts===3&&!unavailable.loaded.size&&unavailable.failures.has(month)&&!unavailable.pending());
+      attempts=0;const interrupted=makeLoader(async()=>++attempts===1?{ok:true,text:async()=>{throw new TypeError('connection reset');}}:response());await interrupted.loadMonth(month);
+      assert('Transferência interrompida é recuperada antes de confirmar o mês',attempts===2&&interrupted.loaded.has(month));
+      let timeoutAttempts=0,aborted=false;const timeoutLoader=SPIncidentLoader({catalog,client,retryDelayMs:0,httpTimeoutMs:10,fetch:async(url,request)=>{if(++timeoutAttempts>1)return response();return new Promise((resolve,reject)=>request.signal.addEventListener('abort',()=>{aborted=true;reject(new DOMException('timeout','AbortError'));},{once:true}));}});await timeoutLoader.loadMonth(month);
+      assert('Tempo limite aborta a requisição e permite recuperação controlada',aborted&&timeoutAttempts===2&&timeoutLoader.loaded.has(month));
+      let binaryUrl;const binaryLoader=SPIncidentLoader({catalog:[{...catalog[0],binary:'fixture.bin'}],client,fetch:async url=>{binaryUrl=url;return {ok:true,arrayBuffer:async()=>new ArrayBuffer(24)};}});await binaryLoader.loadMonth(month);
+      assert('Distribuição HTTP binária mantém o contrato de tamanho e confirmação',binaryUrl.endsWith('fixture.bin')&&binaryLoader.loaded.has(month));
+    }
     const heatCore=SPHeatmap(),makeHeat=points=>{const frame=heatCore.create(64,64,12);points.forEach(p=>frame.add(...p));return frame.render();},heatPixel=(frame,x,y)=>new Uint8ClampedArray(frame.pixels)[(Math.floor(y/2)*frame.width+Math.floor(x/2))*4+3];
     const singleHeat=makeHeat([[32,32]]),doubleHeat=makeHeat([[32,32],[32,32]]),shiftedHeat=makeHeat([[22,32]]),edgeHeat=makeHeat([[-3,32]]);
     assert('Heatmap é contínuo, aditivo e não normaliza intensidade pela tela',heatPixel(singleHeat,32,32)>heatPixel(singleHeat,38,32)&&heatPixel(singleHeat,38,32)>0&&heatPixel(doubleHeat,32,32)>heatPixel(singleHeat,32,32)&&heatPixel(shiftedHeat,22,32)===heatPixel(singleHeat,32,32));

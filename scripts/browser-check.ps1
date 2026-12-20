@@ -5,6 +5,8 @@ $edgeArguments = @('--headless', '--disable-gpu', '--no-first-run', '--no-defaul
 $process = Start-Process -FilePath $edgePath -ArgumentList $edgeArguments -WindowStyle Hidden -PassThru
 $socket = New-Object Net.WebSockets.ClientWebSocket
 $script:messageId = 0
+$script:networkFailures=New-Object 'Collections.Generic.List[object]'
+$script:networkRequests=@{}
 function Invoke-Cdp([string]$Method, [hashtable]$Parameters = @{}, [int]$TimeoutSeconds = 60) {
     $script:messageId++
     $id = $script:messageId
@@ -24,6 +26,9 @@ function Invoke-Cdp([string]$Method, [hashtable]$Parameters = @{}, [int]$Timeout
             } while (-not $received.EndOfMessage)
             $response = [Text.Encoding]::UTF8.GetString($stream.ToArray()) | ConvertFrom-Json
             $stream.Dispose()
+            if($response.method -eq 'Network.requestWillBeSent'){$script:networkRequests[$response.params.requestId]=([uri]$response.params.request.url).AbsolutePath}
+            if($response.method -eq 'Network.loadingFailed' -and $script:networkFailures.Count -lt 100){$script:networkFailures.Add(@{path=$script:networkRequests[$response.params.requestId];error=$response.params.errorText;canceled=$response.params.canceled})}
+            if($response.method -eq 'Network.responseReceived' -and $response.params.response.status -ge 400 -and $script:networkFailures.Count -lt 100){$script:networkFailures.Add(@{path=([uri]$response.params.response.url).AbsolutePath;status=$response.params.response.status})}
         } while ($response.id -ne $id)
         if ($response.error) { throw ($response.error | ConvertTo-Json -Compress) }
         return $response.result
@@ -100,11 +105,14 @@ new Promise((resolve, reject) => {
     $result = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expression; awaitPromise = $true; returnByValue = $true } -TimeoutSeconds 240
     if ($result.exceptionDetails) {
         $diagnostics=Invoke-Cdp 'Runtime.evaluate' @{expression="JSON.stringify({url:location.href,title:document.title,readyState:document.readyState,appReady:!!window.SPExplorer,testSuiteLoaded:typeof window.SPBrowserTests==='function',progress:window.__browserTestProgress||null,errors:window.__smokeErrors||[],failedLocalResources:performance.getEntriesByType('resource').filter(r=>new URL(r.name).origin===location.origin&&r.responseStatus>=400).map(r=>new URL(r.name).pathname)})";returnByValue=$true}
-        $failure=@{status='failed';error=$result.exceptionDetails;diagnostics=($diagnostics.result.value | ConvertFrom-Json);executedAt=[datetime]::UtcNow.ToString('o')}
+        $failure=@{status='failed';error=$result.exceptionDetails;diagnostics=($diagnostics.result.value | ConvertFrom-Json);networkFailures=$script:networkFailures.ToArray();executedAt=[datetime]::UtcNow.ToString('o')}
         [IO.File]::WriteAllText($ReportPath,($failure | ConvertTo-Json -Depth 12),[Text.UTF8Encoding]::new($false))
         throw ($failure | ConvertTo-Json -Depth 12)
     }
-    [IO.File]::WriteAllText($ReportPath, $result.result.value, (New-Object Text.UTF8Encoding($false)))
+    $reportContent=$result.result.value
+    $parsedReport=$reportContent | ConvertFrom-Json
+    if($parsedReport.status -eq 'failed'){$parsedReport | Add-Member -NotePropertyName networkFailures -NotePropertyValue ($script:networkFailures.ToArray()) -Force;$reportContent=$parsedReport | ConvertTo-Json -Depth 14}
+    [IO.File]::WriteAllText($ReportPath, $reportContent, (New-Object Text.UTF8Encoding($false)))
     $dimensions = Invoke-Cdp 'Runtime.evaluate' @{ expression = 'JSON.stringify({width:innerWidth,height:innerHeight})'; returnByValue = $true }
     $viewport = $dimensions.result.value | ConvertFrom-Json
     if ($viewport.width -ne $Width -or $viewport.height -ne $Height) { throw 'Emulated viewport dimensions do not match the requested dimensions.' }

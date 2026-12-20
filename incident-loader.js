@@ -44,12 +44,36 @@ window.SPIncidentLoader = function (options) {
 
   function setActive(months) { active = new Set(months); trim(); }
 
+  function decode(encoded) {
+    const binary = atob(encoded), bytes = new Uint8Array(binary.length);
+    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+    return bytes.buffer;
+  }
+
+  async function readHttp(chunk) {
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), options.httpTimeoutMs ?? 30000);
+    try {
+      let response;
+      try { response = await (options.fetch || window.fetch.bind(window))('data/incidents/' + (chunk.binary || chunk.file), {signal: controller.signal}); }
+      catch (cause) { const error = new Error('Falha de conexão ao carregar ' + chunk.month); error.retryable = true; throw error; }
+      if (!response.ok) {
+        const error = new Error(`Arquivo de ocorrências indisponível: ${chunk.month} (HTTP ${response.status})`);
+        error.retryable = response.status === 408 || response.status === 429 || response.status >= 500;
+        throw error;
+      }
+      let body;
+      try { body = chunk.binary ? await response.arrayBuffer() : await response.text(); }
+      catch (cause) { const error = new Error('Transferência interrompida ao carregar ' + chunk.month); error.retryable = true; throw error; }
+      if (chunk.binary) return body;
+      // Read the existing numeric snapshot without executing a large dynamic script.
+      const match = /^window\.SP_INCIDENT_CHUNKS=window\.SP_INCIDENT_CHUNKS\|\|\{\};window\.SP_INCIDENT_CHUNKS\['(\d{4}-\d{2})'\]='([A-Za-z0-9+/=]*)';\s*$/.exec(body);
+      if (!match || match[1] !== chunk.month) throw new Error('Formato de pacote inválido: ' + chunk.month);
+      return decode(match[2]);
+    } finally { clearTimeout(timer); }
+  }
+
   async function read(chunk) {
-    if (chunk.binary && /^https?:$/.test(location.protocol)) {
-      const response = await fetch('data/incidents/' + chunk.binary);
-      if (!response.ok) throw new Error(`Arquivo de ocorrências indisponível: ${chunk.month}`);
-      return response.arrayBuffer();
-    }
+    if (/^https?:$/.test(location.protocol)) return readHttp(chunk);
     await new Promise((resolve, reject) => {
       const script = document.createElement('script');
       const timer = setTimeout(() => finish(new Error('Tempo excedido ao carregar ' + chunk.month)), 30000);
@@ -66,11 +90,18 @@ window.SPIncidentLoader = function (options) {
     });
     const encoded = window.SP_INCIDENT_CHUNKS?.[chunk.month];
     if (typeof encoded !== 'string') throw new Error('Pacote de ocorrências ausente: ' + chunk.month);
-    const binary = atob(encoded);
     delete window.SP_INCIDENT_CHUNKS[chunk.month];
-    const bytes = new Uint8Array(binary.length);
-    for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
-    return bytes.buffer;
+    return decode(encoded);
+  }
+
+  async function readWithRetry(chunk) {
+    for (let attempt = 0; ; attempt++) {
+      try { return await (options.readChunk || read)(chunk); }
+      catch (error) {
+        if (!error.retryable || attempt >= 2) throw error;
+        await new Promise(resolve => setTimeout(resolve, (options.retryDelayMs ?? 250) * (attempt + 1)));
+      }
+    }
   }
 
   function loadMonth(month) {
@@ -80,7 +111,7 @@ window.SPIncidentLoader = function (options) {
     if (!chunk) return Promise.reject(new Error('Mês indisponível: ' + month));
     const promise = (async () => {
       try {
-        const buffer = await (options.readChunk || read)(chunk);
+        const buffer = await readWithRetry(chunk);
         if (buffer.byteLength !== chunk.count * 24) throw new Error('Tamanho de pacote inválido: ' + month);
         await client.request('chunk', {month, buffer}, [buffer]);
         loaded.add(month);

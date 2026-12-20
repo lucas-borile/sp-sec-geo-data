@@ -33,6 +33,15 @@
                    "Solicitação sem resposta expira e libera seu registro",
                    "Cache descarta meses antigos e preserva o período ativo",
                    "Cálculos podem reter meses acima do orçamento sem perder BOs; liberação volta ao limite",
+                   "Falha HTTP transitória é repetida e chamadas simultâneas enviam um único pacote ao worker",
+                   "HTTP 404 permanece erro explícito sem repetição ou mês marcado como carregado",
+                   "Pacote HTTP malformado é rejeitado sem executar JavaScript nem repetir",
+                   "Mês do pacote HTTP precisa corresponder ao catálogo",
+                   "Tamanho binário incorreto não é aceito nem repetido como falha de rede",
+                   "Repetições têm limite e falha persistente não vira contagem zero",
+                   "Transferência interrompida é recuperada antes de confirmar o mês",
+                   "Tempo limite aborta a requisição e permite recuperação controlada",
+                   "Distribuição HTTP binária mantém o contrato de tamanho e confirmação",
                    "Heatmap é contínuo, aditivo e não normaliza intensidade pela tela",
                    "Heatmap inclui influência de pontos fora da tela sem criar manchas distantes",
                    "Concentração inclui empates e explicita fração efetiva de células",
@@ -150,5 +159,5 @@
                    "Nova análise do trecho respeita a janela selecionada",
                    "Desativar análise da rua remove seu card e seleção"
                ],
-    "executedAt":  "2026-12-20T22:08:30.1298168Z"
+    "executedAt":  "2026-12-20T22:22:49.8156040Z"
 }

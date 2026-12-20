@@ -12,6 +12,10 @@ Aplicação estática em uma página, com Leaflet e módulos JavaScript clássic
 6. Arrastar, alterar zoom ou mudar a escala da concentração reutiliza a seleção. O desenho considera a janela; as estatísticas consideram a região inteira. Trocar filtros, substituir ou remover dados invalida a seleção correspondente.
 7. Painéis de perfil, ranking e estudo apresentam resultados. `SPCsv` aplica o mesmo contrato de exportação.
 
+Em HTTP, os pacotes JS/Base64 são lidos com `fetch`, conferidos contra o invólucro esperado e decodificados sem executar JavaScript. O mês precisa corresponder ao catálogo; o tamanho binário é validado antes do envio ao worker. A abertura por `file://` mantém o carregamento por script para compatibilidade.
+
+Falha de conexão, transferência interrompida, tempo limite, HTTP 408, 429 ou 5xx recebem até duas novas tentativas, espaçadas em 250 e 500 ms. Cada transferência HTTP tem limite de 30 segundos. HTTP 404, formato inválido, mês divergente, tamanho incorreto e falhas do worker não são repetidos automaticamente. Solicitações simultâneas do mesmo mês compartilham a tentativa e uma única confirmação do worker.
+
 ## Memória e cache
 
 O cache de meses tem orçamento alvo de 96 MiB: registro binário de 24 bytes e duas coordenadas projetadas de 4 bytes. Meses inativos são descartados pelo uso menos recente. Meses ativos e retidos por um cálculo não são removidos.
@@ -33,5 +37,7 @@ O pacote de ocorrências mantém registros de 24 bytes. Na versão 2, o `uint16`
 `tests/explorer-browser.js` só é carregado por queries explícitas de teste. Recebe adaptadores de leitura para estado dinâmico e fica fora do código principal da interface.
 
 Há casos para cache/invalidação, retenção de memória, falhas e tempo limite, calendário, pessoas-ano, CSV, consultas compartilhadas, limites espaciais, empates e reconciliação dos registros de produção. Fontes brutas não precisam ser baixadas para testar o snapshot.
+
+Os relatórios de falha do navegador incluem erros de rede e status HTTP recebidos, com caminhos de recursos sem parâmetros de consulta. Isso distingue um arquivo ausente de uma conexão interrompida no Actions.
 
 A suíte integrada é extensa. Próximos componentes puros devem ganhar testes menores para facilitar diagnóstico, preservando os cenários completos de desktop e celular.
