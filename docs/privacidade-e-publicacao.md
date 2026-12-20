@@ -1,6 +1,6 @@
 # Revisão de privacidade antes da publicação
 
-Revisão dos arquivos locais em 20/12/2026. Esta revisão técnica procura exposições no código e nos dados; não certifica anonimização nem determina sigilo ou autorização de republicação.
+Revisão dos arquivos publicáveis e do histórico Git em 20/12/2026. Esta revisão técnica procura exposições no código e nos dados; não certifica anonimização nem determina sigilo ou autorização de republicação.
 
 ## Resultado
 
@@ -9,7 +9,7 @@ Revisão dos arquivos locais em 20/12/2026. Esta revisão técnica procura expos
 - As cinco planilhas originais da SSP contêm `NUM_BO`, `LOGRADOURO`, `NUMERO_LOGRADOURO`, datas, horário e coordenadas. Os cabeçalhos foram inspecionados; não há colunas dedicadas a nome de vítima, CPF, RG ou contato nesses arquivos. Ausência de coluna não garante ausência de informação pessoal em outros campos. Todas as planilhas permanecem locais, ignoradas pelo Git.
 - Perfis temporários do navegador, caches, bancos locais, logs, exportações de sessão e arquivos de credenciais são excluídos pelo `.gitignore`. Três logs de teste continham caminhos locais do usuário; não entram na publicação.
 - As 58 partes ativas dos pontos foram decodificadas e os 4.086.487 registros passaram na validação de formato, coordenadas, datas, índices de catálogo e hashes. Cada registro tem 24 bytes; não existe campo para nome de pessoa, endereço textual completo ou número do BO. Pacotes antigos sem versão também foram excluídos da publicação, preservados no disco.
-- Não foi encontrada pasta ou arquivo `.git` nesta pasta nem nas pastas ancestrais. Portanto não existe histórico Git local para inspecionar nesta revisão. Um repositório remoto preexistente não foi acessado.
+- O checkout Git publicável foi revisado com `-IncludeHistory`: patches, textos removidos, mensagens e identidades de todos os commits alcançáveis pelas referências locais. Resultado: [auditoria do histórico](results/publication-history-audit.json). A revisão não encontrou padrões de credenciais, caminhos de perfil local ou nome da conta local nesses conteúdos. Autores e committers usam a identificação pública do repositório e e-mail `noreply` do GitHub.
 
 ## Ressalva: dados individuais de ocorrências
 
@@ -27,9 +27,10 @@ Os créditos das bandeiras contêm nomes públicos de autores. Eles foram preser
 
 ```powershell
 powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-publication.ps1
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts/audit-publication.ps1 -IncludeHistory -ReportPath docs/results/publication-history-audit.json
 powershell -NoProfile -ExecutionPolicy Bypass -File tests/incidents-data.ps1
 ```
 
-O primeiro comando requer `rg` e verifica os arquivos não ignorados. Quando houver Git, inclui arquivos já rastreados e identifica os ignorados que continuem no índice. Não inspeciona commits antigos. A detecção foi verificada com uma credencial sintética temporária, removida ao final; nenhum valor de credencial é gravado no relatório. O segundo comando valida os registros binários de produção.
+As auditorias requerem `rg` e verificam os arquivos não ignorados. Quando houver Git, incluem arquivos já rastreados e identificam os ignorados que continuem no índice. `-IncludeHistory` deve ser executado no checkout com `.git`; revisa os patches históricos e identidades dos commits. Pacotes numéricos de pontos e imagens binárias não são tratados como texto livre. A detecção foi verificada com uma credencial sintética temporária, removida ao final; nenhum valor de credencial é gravado no relatório. O teste de dados valida os registros binários de produção.
 
-`.gitignore` não retira arquivos de commits anteriores nem impede um `git add -f`. Se os dados já tiverem sido enviados a outro repositório, seu histórico precisará de uma revisão separada. A revisão atual não publicou nem enviou arquivos ao GitHub.
+`.gitignore` não retira arquivos de commits anteriores nem impede um `git add -f`. O histórico verificado é o alcançável pelas referências locais do checkout; objetos locais sem referência, anexos, issues, outros repositórios e perfis pessoais do GitHub ficam fora dessa revisão. A revisão não altera o histórico nem remove dados públicos da SSP.

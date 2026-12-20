@@ -1,0 +1,39 @@
+{
+    "status":  "no_credential_or_direct_identifier_pattern_found",
+    "executedAt":  "2026-12-20T23:15:45.9778540Z",
+    "candidateFiles":  923,
+    "textFilesScanned":  362,
+    "pointWrappers":  116,
+    "svgEmbeddedImages":  2,
+    "gitMetadataPresent":  true,
+    "gitHistoryReviewed":  true,
+    "historyCommitsReviewed":  13,
+    "historyDiffsReviewed":  903,
+    "gitIdentitiesRequiringReview":  0,
+    "trackedIgnoredFiles":  0,
+    "findings":  [
+
+                 ],
+    "bairroPatternCounts":  {
+                                "email":  0,
+                                "cpf":  0,
+                                "phone":  0
+                            },
+    "bairrosWithResidentialLabels":  23,
+    "checks":  [
+                   "Publication inventory respects .gitignore; tracked ignored files are checked when Git exists.",
+                   "Token/private-key patterns and local user paths scanned without printing matched values.",
+                   "Encoded point wrappers distinguished from credentials; production binary audit is a separate command.",
+                   "Free-text bairro catalog checked for CPF-shaped numbers, email and formatted phone numbers.",
+                   "Reachable Git history patches, deleted text, commit messages and author/committer identities reviewed; matched values omitted."
+               ],
+    "containsIndividualEventData":  true,
+    "publicationBlockedByTechnicalScan":  false,
+    "limitations":  [
+                        "Exact coordinates, occurrence day, usable local clock and crime nature remain public in the visualization package.",
+                        "Bairro is unstructured source text and may describe a residence; pattern scanning is not anonymization.",
+                        "No determination of legal confidentiality or permission to republish individual records.",
+                        "History review covers commits reachable by local refs; excludes numeric point bundles, binary media, unreachable objects and remote issues or attachments.",
+                        "No matched credential or personal text is written into the report."
+                    ]
+}

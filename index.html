@@ -174,15 +174,18 @@
 
   <section class="timeline surface" aria-label="Período das ocorrências">
     <div class="timeline-heading"><div><span class="timeline-caption">Período dos registros</span><strong id="period-summary">2025</strong><span id="loading-state" class="fine"></span></div><button id="timeline-toggle" type="button" aria-expanded="true" aria-controls="timeline-controls">Ajustar datas</button></div>
-    <div class="timeline-bottom"><div id="period-presets" aria-label="Selecionar ano"></div></div>
+    <div class="timeline-primary"><div class="timeline-bottom"><div id="period-presets" aria-label="Selecionar ano"></div></div>
+    <div class="map-mode-switch" role="group" aria-label="Como exibir os registros"><button type="button" data-map-mode="points" aria-pressed="true">Pontos</button><button type="button" data-map-mode="heat" aria-pressed="false">Mapa de calor</button><button type="button" data-map-mode="grid" aria-pressed="false">Por áreas</button></div></div>
     <div id="timeline-controls"><div class="period-labels"><label for="date-start-input">De<input id="date-start-input" type="month"></label><label for="date-end-input">Até<input id="date-end-input" type="month"></label></div><div hidden><output id="period-start-label"></output><output id="period-end-label"></output></div><div class="dual-range"><div class="range-track"></div><input id="period-start" type="range" min="0" value="0" aria-label="Mês inicial"><input id="period-end" type="range" min="0" value="0" aria-label="Mês final"></div></div>
-    <div class="map-mode-switch" role="group" aria-label="Como exibir os registros"><button type="button" data-map-mode="points" aria-pressed="true">Pontos</button><button type="button" data-map-mode="heat" aria-pressed="false">Mapa de calor</button><button type="button" data-map-mode="grid" aria-pressed="false">Por áreas</button></div>
+    <details id="timeline-details" class="timeline-details"><summary>Legenda e ajustes</summary>
     <p id="map-mode-explanation" class="fine">Vermelho: letais. Laranja: patrimoniais.</p>
     <details id="map-options" class="map-options" hidden><summary>Ajustar visualização</summary><section id="concentration-controls" aria-label="Ajustes da concentração" hidden><div class="concentration-toolbar"><select id="concentration-view" aria-label="Visualização da concentração"><option value="heat" selected>Mapa de calor</option><option value="grid">Contagem por áreas</option></select><label for="grid-size">Raio</label><select id="grid-size"><option value="auto">Automático</option><option value="250">250 m</option><option value="500">500 m</option><option value="1000">1 km</option><option value="2000">2 km</option><option value="4000">4 km</option><option value="8000">8 km</option><option value="16000">16 km</option></select><span id="grid-status" class="fine" role="status"></span></div></section></details>
+    <div id="point-legend-details" class="map-options"><div class="crime-legend" aria-label="Cores das ocorrências"><span><i class="lethal"></i>Letais</span><span><i class="property"></i>Patrimoniais</span><span><i class="other"></i>Outras</span></div></div>
+    </details>
     <div id="grid-key" class="grid-key" aria-label="Escala de concentração" hidden></div>
-    <details id="point-legend-details" class="map-options"><summary>Todas as cores</summary><div class="crime-legend" aria-label="Cores das ocorrências"><span><i class="lethal"></i>Letais</span><span><i class="property"></i>Patrimoniais</span><span><i class="other"></i>Outras</span></div></details>
     <div class="timeline-meta"><span id="point-count">Carregando registros…</span><span id="incident-coverage-end" class="fine"></span></div>
   </section>
+  <footer class="site-footer"><a href="https://github.com/lucas-borile/sp-sec-geo-data" target="_blank" rel="noopener noreferrer" aria-label="Código-fonte do SP Sec Geo Data no GitHub">GitHub ↗</a></footer>
   <div id="map-legend" class="map-legend surface" hidden></div>
   <div id="message" class="message surface" role="status" hidden></div>
   <noscript>Ative o JavaScript para usar o mapa.</noscript>

@@ -11,6 +11,8 @@
                    "Hover repetido reutiliza o mesmo card municipal",
                    "Hover na cidade mostra a bandeira local junto aos indicadores",
                    "Cartão de período fica centralizado horizontalmente",
+                   "Painel de período compacto mantém ajustes recolhidos",
+                   "Rodapé aponta ao repositório sem cobrir o painel de período",
                    "Troca rápida entre cidades mantém apenas um helper, mesmo sem mouseout",
                    "Abrir detalhes fecha os cards de hover",
                    "Novo popup fecha o anterior mesmo com autoClose desativado",
@@ -159,5 +161,5 @@
                    "Nova análise do trecho respeita a janela selecionada",
                    "Desativar análise da rua remove seu card e seleção"
                ],
-    "executedAt":  "2026-12-20T22:23:16.0491799Z"
+    "executedAt":  "2026-12-20T23:13:10.8163147Z"
 }

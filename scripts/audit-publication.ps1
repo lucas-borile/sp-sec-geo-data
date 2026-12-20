@@ -1,4 +1,4 @@
-param([string]$ReportPath='docs/results/publication-audit.json')
+param([string]$ReportPath='docs/results/publication-audit.json',[switch]$IncludeHistory)
 $ErrorActionPreference='Stop'
 $root=Split-Path -Parent $PSScriptRoot
 $findings=New-Object 'Collections.Generic.List[object]'
@@ -13,6 +13,8 @@ $rules=[ordered]@{
     assigned_secret='(?i)(?:password|passwd|client_secret|api_key|access_token|refresh_token)[\x22\x27]?\s*[:=]\s*[\x22\x27][^\x22\x27\r\n]{6,}'
     local_user_path='(?i)(?:[A-Z]:[\\/]+Users[\\/]+|/Users/|/home/)[A-Za-z0-9_.-]+'
 }
+$localAccount=[Environment]::UserName
+if($localAccount.Length -ge 4 -and $localAccount -notmatch '^(?i:runneradmin|runner|system|user|root|administrator)$'){$rules['local_account_name']='(?i)(?<![A-Za-z0-9_])'+[regex]::Escape($localAccount)+'(?![A-Za-z0-9_])'}
 $extensions=@('.js','.json','.md','.ps1','.cs','.html','.css','.cmd','.txt','.log','.yaml','.yml','.toml','.ini','.config','.svg')
 Push-Location $root
 try {
@@ -21,6 +23,7 @@ try {
     if($LASTEXITCODE -gt 1){throw 'Could not enumerate publication files.'}
     $trackedIgnored=@()
     $gitExists=Test-Path -LiteralPath '.git'
+    if($IncludeHistory -and -not $gitExists){throw 'History review must run inside the Git repository.'}
     if($gitExists){
         if(-not(Get-Command git -ErrorAction SilentlyContinue)){throw 'Git metadata exists but git is unavailable; tracked files must be audited.'}
         $tracked=@(git ls-files --cached)
@@ -54,16 +57,45 @@ try {
     foreach($rule in $catalogRules.Keys){$count=0;foreach($name in $catalog.bairros){if([regex]::IsMatch($name,$catalogRules[$rule])){$count++}};$catalogFindings[$rule]=$count;if($count){$findings.Add(@{file='data/incidents/index.js';rule='bairro_'+$rule;count=$count})}}
     $residentialLabels=@($catalog.bairros | Where-Object {$_ -match '(?i)\b(resid[e\u00ea]ncia|casa da v[i\u00ed]tima)\b'}).Count
     $checks.Add('Free-text bairro catalog checked for CPF-shaped numbers, email and formatted phone numbers.')
+    $historyCommits=0;$historyDiffs=0;$identityReviewCount=0
+    if($IncludeHistory){
+        $historyCommits=[int](git rev-list --all --count)
+        if($LASTEXITCODE -ne 0){throw 'Could not enumerate history.'}
+        $patchLines=@(git -c core.quotePath=false log --all --full-history --no-ext-diff --no-textconv --no-renames --format= -p -- . ':(exclude)data/incidents/points/**')
+        if($LASTEXITCODE -ne 0){throw 'Could not read history patches.'}
+        $patch=[string]::Join("`n",$patchLines)
+        foreach($block in [regex]::Split($patch,'(?m)^diff --git ')){
+            if(-not $block){continue};$historyDiffs++
+            $header=($block -split "`n",2)[0];$path=if($header -match ' b/(.+)$'){$Matches[1].Trim('"')}else{'git-history'}
+            $clean=[regex]::Replace($block,'data:image/[^;,\s]+;base64,[A-Za-z0-9+/=\r\n]+','[embedded raster]')
+            foreach($rule in $rules.Keys){if([regex]::IsMatch($clean,$rules[$rule])){$findings.Add(@{file=$path;rule='history_'+$rule})}}
+        }
+        $messages=[string]::Join("`n",@(git log --all --format='%B'))
+        if($LASTEXITCODE -ne 0){throw 'Could not review commit messages.'}
+        foreach($rule in $rules.Keys){if([regex]::IsMatch($messages,$rules[$rule])){$findings.Add(@{file='git-commit-messages';rule='history_'+$rule})}}
+        $identities=@(git log --all --format='%aN|%aE|%cN|%cE')
+        if($LASTEXITCODE -ne 0){throw 'Could not review commit identities.'}
+        $origin=git remote get-url origin
+        $owner=if($origin -match '[:/]([^/:]+)/[^/]+(?:\.git)?$'){$Matches[1]}else{''}
+        foreach($identity in $identities){
+            $fields=$identity -split '\|';if($fields.Count -ne 4){throw 'Unexpected Git identity format.'}
+            $privateEmail=@($fields[1],$fields[3] | Where-Object {$_ -notmatch '@users\.noreply\.github\.com$|^noreply@github\.com$|^noreply@noreply\.github\.com$'})
+            $unexpectedName=@($fields[0],$fields[2] | Where-Object {$_ -ne $owner -and $_ -notin @('GitHub','github-actions[bot]')})
+            if($privateEmail.Count -or $unexpectedName.Count){$identityReviewCount++}
+        }
+        if($identityReviewCount){$findings.Add(@{file='git-commit-identities';rule='identity_requires_review';count=$identityReviewCount})}
+        $checks.Add('Reachable Git history patches, deleted text, commit messages and author/committer identities reviewed; matched values omitted.')
+    }
     $report=[ordered]@{
         status=if($findings.Count){'review_required'}else{'no_credential_or_direct_identifier_pattern_found'}
         executedAt=[datetime]::UtcNow.ToString('o')
         candidateFiles=$files.Count;textFilesScanned=$scanned;pointWrappers=$pointWrappers;svgEmbeddedImages=$embeddedImages
-        gitMetadataPresent=$gitExists;gitHistoryReviewed=$false;trackedIgnoredFiles=$trackedIgnored.Count
+        gitMetadataPresent=$gitExists;gitHistoryReviewed=$IncludeHistory.IsPresent;historyCommitsReviewed=$historyCommits;historyDiffsReviewed=$historyDiffs;gitIdentitiesRequiringReview=$identityReviewCount;trackedIgnoredFiles=$trackedIgnored.Count
         findings=$findings.ToArray();bairroPatternCounts=$catalogFindings;bairrosWithResidentialLabels=$residentialLabels
         checks=$checks.ToArray()
         containsIndividualEventData=$true
         publicationBlockedByTechnicalScan=($findings.Count -gt 0)
-        limitations=@('Exact coordinates, occurrence day and crime nature remain public in the visualization package.','Bairro is unstructured source text and may describe a residence; pattern scanning is not anonymization.','No determination of legal confidentiality or permission to republish individual records.','Git history is outside this scan. No matched credential or personal text is written into the report.')
+        limitations=@('Exact coordinates, occurrence day, usable local clock and crime nature remain public in the visualization package.','Bairro is unstructured source text and may describe a residence; pattern scanning is not anonymization.','No determination of legal confidentiality or permission to republish individual records.',$(if($IncludeHistory){'History review covers commits reachable by local refs; excludes numeric point bundles, binary media, unreachable objects and remote issues or attachments.'}else{'Git history is outside this scan.'}),'No matched credential or personal text is written into the report.')
     }
     $target=Join-Path $root $ReportPath
     [IO.Directory]::CreateDirectory([IO.Path]::GetDirectoryName($target)) | Out-Null

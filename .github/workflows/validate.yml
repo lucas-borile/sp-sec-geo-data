@@ -29,6 +29,7 @@ jobs:
           ./scripts/audit-publication.ps1
       - name: Validate source transformations and production data
         run: |
+          ./tests/publication-audit.ps1
           ./tests/security-data.ps1
           ./tests/incidents-data.ps1
           ./tests/neighborhoods-data.ps1

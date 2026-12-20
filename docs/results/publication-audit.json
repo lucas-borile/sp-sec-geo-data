@@ -1,12 +1,15 @@
 {
     "status":  "no_credential_or_direct_identifier_pattern_found",
-    "executedAt":  "2026-12-20T22:26:39.0047603Z",
-    "candidateFiles":  920,
-    "textFilesScanned":  359,
+    "executedAt":  "2026-12-20T23:16:08.5349469Z",
+    "candidateFiles":  923,
+    "textFilesScanned":  362,
     "pointWrappers":  116,
     "svgEmbeddedImages":  2,
     "gitMetadataPresent":  true,
     "gitHistoryReviewed":  false,
+    "historyCommitsReviewed":  0,
+    "historyDiffsReviewed":  0,
+    "gitIdentitiesRequiringReview":  0,
     "trackedIgnoredFiles":  0,
     "findings":  [
 
@@ -26,9 +29,10 @@
     "containsIndividualEventData":  true,
     "publicationBlockedByTechnicalScan":  false,
     "limitations":  [
-                        "Exact coordinates, occurrence day and crime nature remain public in the visualization package.",
+                        "Exact coordinates, occurrence day, usable local clock and crime nature remain public in the visualization package.",
                         "Bairro is unstructured source text and may describe a residence; pattern scanning is not anonymization.",
                         "No determination of legal confidentiality or permission to republish individual records.",
-                        "Git history is outside this scan. No matched credential or personal text is written into the report."
+                        "Git history is outside this scan.",
+                        "No matched credential or personal text is written into the report."
                     ]
 }
