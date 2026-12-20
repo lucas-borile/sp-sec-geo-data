@@ -25,6 +25,29 @@ try {
         $paths.Add($normalized) | Out-Null
         $bytes+=(Get-Item -LiteralPath $target).Length
     }
+    $versionedReferences=0
+    foreach($relative in $files | Where-Object {[IO.Path]::GetExtension($_) -eq '.html'}){
+        $htmlPath=Join-Path $destination $relative
+        $html=[IO.File]::ReadAllText($htmlPath)
+        $originalLength=(Get-Item -LiteralPath $htmlPath).Length
+        foreach($match in [regex]::Matches($html,'\b(?:src|href)="([^"<>]+\.(?:js|css)(?:\?[^"<>]*)?)"')){
+            $url=$match.Groups[1].Value
+            if($url -match '^(?:https?:|data:|blob:|//)'){continue}
+            $assetPath=($url -split '[?#]')[0]
+            $asset=[IO.Path]::GetFullPath((Join-Path ([IO.Path]::GetDirectoryName($htmlPath)) $assetPath))
+            if(-not $asset.StartsWith($destination+[IO.Path]::DirectorySeparatorChar,[StringComparison]::OrdinalIgnoreCase)){throw "Asset escapes Pages root: $relative"}
+            $canonical=$asset.Substring($destination.Length+1).Replace('\','/')
+            if(-not $paths.Contains($canonical)){throw "Missing asset or path case mismatch: $relative -> $canonical"}
+            $version=(Get-FileHash -LiteralPath $asset -Algorithm SHA256).Hash.ToLowerInvariant()
+            $separator=if($url.Contains('?')){'&'}else{'?'}
+            $versionedUrl=$url+$separator+'v='+$version
+            $html=$html.Replace($match.Value,$match.Value.Replace($url,$versionedUrl))
+            $versionedReferences++
+        }
+        [IO.File]::WriteAllText($htmlPath,$html,[Text.UTF8Encoding]::new($false))
+        $bytes+=(Get-Item -LiteralPath $htmlPath).Length-$originalLength
+    }
+    if(-not $versionedReferences){throw 'No versioned runtime assets were emitted.'}
     if($bytes -ge 1000000000){throw 'Pages site exceeds 1 GB.'}
     function Read-PublicIndex([string]$RelativePath){
         $text=[IO.File]::ReadAllText((Join-Path $projectRoot $RelativePath))
@@ -40,7 +63,7 @@ try {
     # Windows is case insensitive; GitHub Pages is not. Match exact staged paths.
     $references=0
     foreach($relative in $files | Where-Object {[IO.Path]::GetExtension($_) -in @('.html','.css')}){
-        $content=[IO.File]::ReadAllText((Join-Path $projectRoot $relative))
+        $content=[IO.File]::ReadAllText((Join-Path $destination $relative))
         $patterns=if([IO.Path]::GetExtension($relative) -eq '.html'){@('\b(?:src|href)="([^"<>]+)"')}else{@('url\([\x22\x27]?([^\)\x22\x27]+)[\x22\x27]?\)')}
         foreach($pattern in $patterns){foreach($match in [regex]::Matches($content,$pattern)){
             $url=$match.Groups[1].Value
@@ -56,7 +79,7 @@ try {
         }}
     }
     [IO.File]::WriteAllText((Join-Path $destination '.nojekyll'),'',[Text.UTF8Encoding]::new($false))
-    $report=[ordered]@{status='passed';executedAt=[datetime]::UtcNow.ToString('o');files=$files.Count+1;bytes=$bytes;localReferences=$references;dynamicReferences=$dynamicPaths.Count;projectPath='/sp-sec-geo-data/';backendRequired=$false;checks=@('Public runtime assets only; no scripts, tests, raw archives or Git metadata.','HTML and CSS local paths resolve with exact case below the project path.','All indexed incident chunks, municipal neighborhood files and flag images exist with exact case.','Copied files preserve source checksums.','Published site is below the GitHub Pages 1 GB limit.')}
+    $report=[ordered]@{status='passed';executedAt=[datetime]::UtcNow.ToString('o');files=$files.Count+1;bytes=$bytes;localReferences=$references;dynamicReferences=$dynamicPaths.Count;versionedAssetReferences=$versionedReferences;projectPath='/sp-sec-geo-data/';backendRequired=$false;checks=@('Public runtime assets only; no scripts, tests, raw archives or Git metadata.','HTML and CSS local paths resolve with exact case below the project path.','All indexed incident chunks, municipal neighborhood files and flag images exist with exact case.','Runtime code and data preserve source checksums; HTML references scripts and styles by content version.','Published site is below the GitHub Pages 1 GB limit.')}
     [IO.File]::WriteAllText((Join-Path $projectRoot 'docs/results/pages-build.json'),($report | ConvertTo-Json -Depth 4),[Text.UTF8Encoding]::new($false))
     [pscustomobject]@{Directory=$destination;Files=$report.files;MiB=[math]::Round($bytes/1MB,2);References=$references}
 } finally {Pop-Location}

@@ -48,6 +48,8 @@ powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-pages.ps1
 
 O destino padrão é `.pages-site/site`. Use `-OutputPath .pages-site/outra-versao` se já existir. O script confere hashes, caminhos locais com maiúsculas/minúsculas exatas, todas as referências dinâmicas dos índices e o limite de tamanho do site. A pasta é ignorada pelo Git.
 
+Os scripts e estilos referenciados no HTML publicado recebem `?v=` com o hash de seu conteúdo. Isso separa as versões no cache do navegador e evita combinar módulos de atualizações diferentes. Na primeira publicação com esse recurso, use `Ctrl+Shift+R` para renovar um HTML antigo que já esteja em cache.
+
 Para reproduzir o caminho de um site de projeto, sirva o pacote:
 
 ```powershell

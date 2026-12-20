@@ -26,8 +26,8 @@ try {
     $output='.pages-site/ci-'+[guid]::NewGuid().ToString('N')+'/sp-sec-geo-data'
     $site=& (Join-Path $PSScriptRoot 'build-pages.ps1') -OutputPath $output
     $pagesUri=Start-TestServer $PagesPort $site.Directory 'sp-sec-geo-data'
-    & (Join-Path $PSScriptRoot 'smoke.ps1') -BaseUri $pagesUri
-    & (Join-Path $PSScriptRoot 'smoke.ps1') -Mobile -BaseUri $pagesUri
+    & (Join-Path $PSScriptRoot 'smoke.ps1') -RequireVersionedAssets -BaseUri $pagesUri
+    & (Join-Path $PSScriptRoot 'smoke.ps1') -RequireVersionedAssets -Mobile -BaseUri $pagesUri
 } finally {
     foreach($server in $servers){if(-not $server.HasExited){$server.Kill();$server.WaitForExit(5000) | Out-Null};$server.Dispose()}
     Pop-Location
