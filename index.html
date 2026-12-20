@@ -37,6 +37,10 @@
   <script defer src="general-ranking-ui.js"></script>
   <script defer src="query-state.js"></script>
   <script defer src="friendly-ui.js"></script>
+  <script defer src="data/streets/config.js"></script>
+  <script defer src="street-core.js"></script>
+  <script defer src="street-data.js"></script>
+  <script defer src="street-ui.js"></script>
   <link rel="stylesheet" href="friendly-ui.css">
 </head>
 <body>
@@ -64,7 +68,7 @@
   <main id="map" aria-label="Mapa de São Paulo" tabindex="0"></main>
 
   <div class="search-dock surface">
-    <div class="brand"><span aria-hidden="true">◈</span><strong>SP Sec Geo Data</strong><span class="brand-caption">Mapa de segurança</span><button id="share-query" type="button" title="Copiar link da consulta" aria-label="Copiar link da consulta">⧉</button></div>
+    <div class="brand"><span aria-hidden="true">◈</span><strong>SP Sec Geo Data</strong><span class="brand-caption">Compartilhar busca atual</span><button id="share-query" type="button" title="Copiar link da consulta" aria-label="Copiar link da consulta">⧉</button></div>
     <form id="search-form" role="search" autocomplete="off">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
       <input id="place-search" placeholder="Buscar uma cidade" aria-label="Buscar uma cidade" role="combobox" aria-autocomplete="list" aria-controls="search-results" aria-expanded="false">
@@ -148,7 +152,7 @@
           <section class="profile-section"><h3>Crimes mais recorrentes</h3><div id="profile-natures"></div><p class="fine">BOs que contêm cada natureza. Um BO pode aparecer em mais de uma linha; os percentuais não formam uma composição de 100%.</p></section>
           <section class="profile-section"><h3 id="profile-reference-title">Comparação territorial</h3><p id="profile-reference-note" class="fine"></p><div id="profile-reference-rows"></div><p id="profile-specialization" class="profile-insight"></p></section>
           <section class="profile-section"><h3>Evolução</h3><div id="profile-evolution"></div><div id="profile-evolution-chart" class="profile-evolution-chart"></div><p id="profile-evolution-note" class="fine"></p></section>
-          <details class="profile-section calendar-section"><summary>Distribuição no calendário</summary><label for="profile-calendar-group">Agrupar por</label><select id="profile-calendar-group"><option value="weekday">Dia da semana</option><option value="day">Dia do mês</option><option value="month">Mês do ano</option></select><div id="profile-calendar-chart" class="calendar-chart" role="img" aria-label="Média de BOs por dia elegível no calendário"></div><p id="profile-calendar-note" class="fine"></p><p class="fine">Frequências descritivas no período selecionado; não comprovam sazonalidade. Horário ainda não integrado.</p></details>
+          <details class="profile-section calendar-section"><summary>Distribuição no calendário</summary><label for="profile-calendar-group">Agrupar por</label><select id="profile-calendar-group"><option value="weekday">Dia da semana</option><option value="day">Dia do mês</option><option value="month">Mês do ano</option></select><div id="profile-calendar-chart" class="calendar-chart" role="img" aria-label="Média de BOs por dia elegível no calendário"></div><p id="profile-calendar-note" class="fine"></p><p class="fine">Frequências descritivas no período selecionado; não comprovam sazonalidade. Horários disponíveis na análise de trechos de rua.</p></details>
           <p class="fine profile-footnote">Perfil descritivo dos BOs com localização, sujeito à cobertura e à subnotificação. Não mede risco individual. Limites atuais são usados nos dois períodos.</p>
         </div>
       </div>

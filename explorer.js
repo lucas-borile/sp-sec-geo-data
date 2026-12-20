@@ -70,7 +70,7 @@
   const municipalGeometry = L.geoJSON(D.geo, {pane: 'municipalities', bubblingMouseEvents: false, style: boundaryStyle, onEachFeature(feature, layer) {
     const id = String(feature.properties.codarea); municipalityLayers.set(id, layer);
     layer.bindTooltip(()=>cityTip(id), {sticky: true, className: 'city-tip'});
-    layer.on('click', e => { if (state.city === id) pickAt(e); else selectCity(id).catch(fail); });
+    layer.on('click', e => { if (window.SPStreetUI?.active()) { SPStreetUI.inspect(e.latlng); return; } if (state.city === id) pickAt(e); else selectCity(id).catch(fail); });
   }}).addTo(boundaries);
   function fitBounds(bounds, maxZoom = 13) {
     const mobile = innerWidth <= 680;
@@ -154,7 +154,7 @@
     const bins=grid.cells.map(cell=>{const polygon=L.polygon(spatial.polygon(cell.x,cell.y,grid.size),{pane:'concentration',renderer:gridRenderer,bubblingMouseEvents:false,color:'#d6ac74',weight:.5,opacity:.35,fillColor:spatial.palette[spatial.bin(cell.count)],fillOpacity:.45});polygon.gridCell=cell;
       const tip=node('div');tip.append(node('strong',`${fmt(cell.count)} BOs · célula ${gridSizeLabel(grid.size)}`),node('div','Clique para ver a composição.'));polygon.bindTooltip(tip,{sticky:true,className:'city-tip'});
       // The popup belongs to the map, so repainting cells during auto-pan keeps it open.
-      polygon.on('click',event=>{closeGridPopup();gridPopupSignature=result.signature;gridPopup=L.popup({maxWidth:300,autoPanPadding:[25,30]}).setLatLng(event.latlng).setContent(cellContent(cell,grid.size)).openOn(map);});return polygon;});
+      polygon.on('click',event=>{if(window.SPStreetUI?.active()){SPStreetUI.inspect(event.latlng);return;}closeGridPopup();gridPopupSignature=result.signature;gridPopup=L.popup({maxWidth:300,autoPanPadding:[25,30]}).setLatLng(event.latlng).setContent(cellContent(cell,grid.size)).openOn(map);});return polygon;});
     bins.forEach(p=>p.addTo(concentration));
     $('grid-status').textContent=`${gridSizeLabel(grid.size)} · ${fmt(grid.cells.length)} células visíveis · ${fmt(grid.total)} BOs nessas células`;
     $('grid-key').setAttribute('title','BOs por célula. Compare mantendo o mesmo tamanho de célula.');
@@ -200,7 +200,7 @@
       areaCollection = features;
       areaPolygons = L.geoJSON({type: 'FeatureCollection', features}, {pane: 'areas', bubblingMouseEvents: false, style: areaStyle, onEachFeature(f, layer) {
         layer.bindTooltip(node('span', areaName(f)), {sticky: true});
-        layer.on('click', e => { if (!state.area || areaCode(state.area) !== areaCode(f)) selectArea(areaCode(f), false); pickAt(e); });
+        layer.on('click', e => { if(window.SPStreetUI?.active()){SPStreetUI.inspect(e.latlng);return;}if (!state.area || areaCode(state.area) !== areaCode(f)) selectArea(areaCode(f), false); pickAt(e); });
       }}).addTo(areas);
       renderPlace(); updateLabels();
     } catch (error) { if (version === areaVersion) { $('area-coverage').textContent = 'Malha indisponível. O filtro de bairro do BO continua disponível.'; message(error.message); } }
@@ -366,6 +366,7 @@
     status(); requestRender(); periodPromise = ensurePeriod(); periodPromise.catch(fail);
   }
   function pickAt(event) {
+    if(window.SPStreetUI?.active()){SPStreetUI.inspect(event.latlng||map.containerPointToLatLng(event.containerPoint));return;}
     if(heatMode()){const options=heatOptions();if(options.blocked||!activeMonths().every(m=>loaded.has(m)))return;const point=event.latlng||(event.containerPoint&&map.containerPointToLatLng(event.containerPoint));if(!point)return;worker.postMessage({type:'heat-pick',request:++pickVersion,signature:regionSignature(),filter:pointFilter(),lat:point.lat,lon:point.lng,radius:options.radiusMeters});return;}
     if (!map.hasLayer(pointsLayer)) return; const p = event.containerPoint || (event.latlng && map.latLngToContainerPoint(event.latlng)); if (!p) return;
     worker.postMessage({type: 'pick', request: ++pickVersion, x: p.x, y: p.y, filter: pointFilter(), projection: projection()});
@@ -490,7 +491,7 @@
 
   const waitFor = (condition, label = 'atualização') => new Promise((resolve, reject) => { let n = 0; const poll = () => { if (condition()) resolve(); else if (++n > 1200) reject(new Error('Tempo excedido: ' + label)); else setTimeout(poll, 25); }; poll(); });
   const settle = async () => { await periodPromise; await waitFor(() => lastResult?.request === renderVersion && !moving, 'pontos'); };
-  window.SPExplorer = {map,layerState,setLayers,closeHelpers,testing,notify:message, state: () => ({...state}),ui:()=>({...uiState}), selectCity, selectArea, backToState, setPeriod, settle, result: () => lastResult,profile:()=>profileUI.data(),profileReady:()=>profileUI.ready(),grid:()=>lastGrid,heat:()=>lastHeat,concentration, loaded, municipalityLayers, areas: () => areaPolygons, streets, nativeLayers, pointsLayer, thematic, setDrawer, setTab, compared,fitBounds,cellContent,rankingVisible:()=>uiState.drawer==='analysis-panel'&&uiState.tab==='ranking',askRanking:payload=>workerClient.request('ranking',payload),studyVisible:()=>uiState.drawer==='analysis-panel'&&uiState.tab==='study',currentStudyScope,studyReferenceScope,resolveStudyScope,setCompared,applyStudyScope,askStudy,studyFilter:pointFilter,regionSignature,loadMonth,retainMonths:incidentLoader.retain,cacheStats:incidentLoader.stats,availableMonths:months, enableStreets: () => { if (http) streets.addTo(map); }};
+  window.SPExplorer = {map,layerState,setLayers,closeHelpers,testing,notify:message, state: () => ({...state}),ui:()=>({...uiState}), selectCity, selectArea, backToState, setPeriod, settle, result: () => lastResult,profile:()=>profileUI.data(),profileReady:()=>profileUI.ready(),grid:()=>lastGrid,heat:()=>lastHeat,concentration, loaded, municipalityLayers, areas: () => areaPolygons, streets, nativeLayers, pointsLayer, thematic, setDrawer, setTab, compared,fitBounds,cellContent,rankingVisible:()=>uiState.drawer==='analysis-panel'&&uiState.tab==='ranking',askRanking:payload=>workerClient.request('ranking',payload),askProfile:payload=>workerClient.request('profile',payload),studyVisible:()=>uiState.drawer==='analysis-panel'&&uiState.tab==='study',currentStudyScope,studyReferenceScope,resolveStudyScope,setCompared,applyStudyScope,askStudy,studyFilter:pointFilter,regionSignature,loadMonth,retainMonths:incidentLoader.retain,cacheStats:incidentLoader.stats,availableMonths:months, enableStreets: () => { if (http) streets.addTo(map); }};
 
   if (testing) {
     const script = node('script');

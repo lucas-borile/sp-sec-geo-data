@@ -1,17 +1,18 @@
 {
     "status":  "passed",
-    "executedAt":  "2026-12-20T16:14:01.7087580Z",
-    "files":  794,
-    "bytes":  193030345,
-    "localReferences":  41,
+    "executedAt":  "2026-12-20T21:47:45.5498843Z",
+    "files":  857,
+    "bytes":  326798169,
+    "localReferences":  45,
     "dynamicReferences":  732,
+    "versionedAssetReferences":  36,
     "projectPath":  "/sp-sec-geo-data/",
     "backendRequired":  false,
     "checks":  [
                    "Public runtime assets only; no scripts, tests, raw archives or Git metadata.",
                    "HTML and CSS local paths resolve with exact case below the project path.",
                    "All indexed incident chunks, municipal neighborhood files and flag images exist with exact case.",
-                   "Copied files preserve source checksums.",
+                   "Runtime code and data preserve source checksums; HTML references scripts and styles by content version.",
                    "Published site is below the GitHub Pages 1 GB limit."
                ]
 }

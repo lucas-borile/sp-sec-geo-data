@@ -1,0 +1,36 @@
+/* Synthetic geometry/clock fixtures plus a real-data street-corridor integration. */
+window.SPStreetTests=async function({assert,waitFor,settle,spatial,savedQuery}){
+  const E=SPExplorer,core=SPStreetCore,origin=spatial.project(-23.967,-46.333),coordinate=(x,y)=>{const p=spatial.unproject(origin[0]+x,origin[1]+y);return {lat:p[0],lon:p[1]};};
+  const way=(id,name,points)=>({type:'way',id,tags:{name,highway:'residential'},geometry:points.map(([x,y])=>coordinate(x,y))});
+  const elements=[way(1,'Rua de teste',[[-300,0],[0,0]]),way(2,'Rua de teste',[[0,0],[300,0]]),way(3,'Rua paralela',[[-300,10],[300,10]])],click=coordinate(0,-2),street=core.select(elements,click.lat,click.lon);
+  assert('Rua usa o eixo mais próximo, une trechos homônimos e limita a extensão',street.name==='Rua de teste'&&Math.abs(street.length-500)<.01&&street.wayIds.length===2&&street.radius===40);
+  let distantRejected=false;try{const p=coordinate(0,200);core.select(elements,p.lat,p.lon);}catch{distantRejected=true;}
+  assert('Clique longe de um eixo real não recebe nome de rua inventado',distantRejected);
+  const hourly={known:20,unknown:0,months:['2025-01','2025-02','2025-03'],counts:Array(24).fill(0)};hourly.counts[16]=12;hourly.counts[17]=8;
+  assert('Faixa de duas horas vem da distribuição observada, sem índice de risco',core.peak(hourly,20)?.start===16&&core.peak(hourly,20)?.end===18&&core.peak(hourly,20)?.share===1);
+  assert('Poucos registros, baixa cobertura ou poucos meses não geram destaque horário',core.peak({...hourly,known:19},20)===null&&core.peak(hourly,100)===null&&core.peak({...hourly,months:['2025-01']},20)===null);
+  const overnight={...hourly,counts:Array(24).fill(0)};overnight.counts[23]=12;overnight.counts[0]=8;assert('Faixa horária atravessa meia-noite sem deslocar o fuso',core.peak(overnight,20).start===23&&core.peak(overnight,20).end===1);
+  const fixture=await new Promise((resolve,reject)=>{
+    const url=URL.createObjectURL(new Blob([`self.SPSpatialGrid=${SPSpatialGrid.toString()};(${SPPointWorker.toString()})();`],{type:'text/javascript'})),worker=new Worker(url);URL.revokeObjectURL(url);
+    const timer=setTimeout(()=>{worker.terminate();reject(new Error('Street worker fixture timed out'));},5000);
+    worker.onerror=error=>{clearTimeout(timer);worker.terminate();reject(new Error(error.message));};
+    worker.onmessage=event=>{if(event.data.type==='loaded')worker.postMessage({type:'profile',request:9,filter:{city:-1,bairro:-1,district:-1,category:-1,nature:-1,months:['2025-01'],street:street.geo},reference:null,includeHourly:true});else if(event.data.type==='profile'){clearTimeout(timer);worker.terminate();resolve(event.data.region);}};
+    worker.postMessage({type:'init',natureSets:[[0],[1]],natureGroups:[[0],[1]],natureCount:2,categories:[1,2],cityCount:1});
+    const points=[[0,0,991,0],[100,20,1051,0],[100,60,721,0],[300,0,721,0],[0,0,0,1],[0,15,1,0]],buffer=new ArrayBuffer(points.length*24),view=new DataView(buffer),day=(Date.UTC(2025,0,2)-Date.UTC(2022,0,1))/86400000;
+    points.forEach(([x,y,time,nature],index)=>{const p=coordinate(x,y),offset=index*24;view.setInt32(offset,Math.round(p.lat*1e6),true);view.setInt32(offset+4,Math.round(p.lon*1e6),true);view.setUint16(offset+8,day,true);view.setUint16(offset+12,nature,true);view.setUint16(offset+22,time,true);});
+    worker.postMessage({type:'chunk',month:'2025-01',buffer},[buffer]);
+  });
+  assert('Corredor filtra por distância da linha e exclui pontos fora e além das pontas',fixture.total===4&&fixture.categories[1]===3&&fixture.categories[2]===1);
+  assert('Hora desconhecida fica separada da meia-noite real no worker',fixture.hourly.known===3&&fixture.hourly.unknown===1&&fixture.hourly.counts[0]===1&&fixture.hourly.counts[16]===1&&fixture.hourly.counts[17]===1&&fixture.hourly.counts.reduce((a,b)=>a+b,0)===3);
+  let queries=0;const service=SPStreetData({config:{queryRadius:350,endpoints:[{name:'fixture',url:'https://fixture.invalid/'}]},fetch:async()=>{queries++;return {ok:true,text:async()=>JSON.stringify({elements})};}});
+  await service.resolve(click.lat,click.lon);await service.resolve(click.lat,click.lon);assert('Repetir a seleção reutiliza cartografia em cache sem consultar BOs fora do navegador',queries===1);
+  await waitFor(()=>!!window.SPStreetUI,'ferramenta de rua');const UI=SPStreetUI,sample=E.result().sample,sampleXY=spatial.project(sample.lat,sample.lon),point=spatial.unproject(...sampleXY);
+  const line=[[-250,0],[250,0]].map(([x,y])=>{const p=spatial.unproject(sampleXY[0]+x,sampleXY[1]+y);return {lat:p[0],lon:p[1]};}),local=[{type:'way',id:123,name:'fixture',tags:{name:'Rua de teste · geometria sintética',highway:'residential'},geometry:line}];
+  {E.map.setView(point,17,{animate:false});await settle();UI.setActive(true);const success=await UI.inspectGeometry(L.latLng(point),local),data=UI.data();
+    assert('Clique em trecho produz perfil com BOs reais e cobre horários sem transformar frequência em risco',success&&data.current.total>0&&data.current.hourly.known+data.current.hourly.unknown===data.current.total&&document.querySelector('.street-profile').textContent.includes('não previsão'));
+    const previous=UI.data();E.setPeriod(E.availableMonths.indexOf('2025-03'),E.availableMonths.indexOf('2025-04'));await settle();assert('Alterar período fecha o card de rua antigo',UI.data()===null&&!document.querySelector('.street-profile'));
+    const again=await UI.inspectGeometry(L.latLng(point),local);assert('Nova análise do trecho respeita a janela selecionada',again&&UI.data().months.join(',')==='2025-03,2025-04'&&UI.data().current.total<=previous.current.total);
+    UI.setActive(false);assert('Desativar análise da rua remove seu card e seleção',!UI.active()&&UI.data()===null&&!document.querySelector('.street-profile'));
+  }
+  await SPQuery.restore(savedQuery);await settle();
+};

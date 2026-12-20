@@ -9,7 +9,7 @@ using System.Web.Script.Serialization;
 
 public static class IncidentWorkbook {
     public class PointRecord {
-        public int Lat, Lon, Bairro; public ushort Day, City, District, Archives, Nature; public List<ushort> ExtraNatures; public bool Conflict;
+        public int Lat, Lon, Bairro; public ushort Day, City, District, Archives, Nature, Time; public List<ushort> ExtraNatures; public bool Conflict, TimeConflict;
     }
     public class District {
         public string Name, Code; public double MinX=180,MinY=90,MaxX=-180,MaxY=-90;
@@ -19,6 +19,7 @@ public static class IncidentWorkbook {
         public long Rows, MissingIdentity, InvalidDate, OutsidePeriod, MissingLocation, OutsideBounds, InvalidMunicipality, Duplicates, Conflicts;
         public int Points, UniqueCandidates, MonthCount;
         public long AfterCoverageBOs, InvalidStatisticsRows;
+        public int WithTime, WithoutTime, ConflictingTimeBOs;
         public string CoverageEnd;
         public Dictionary<string,int[]> StatisticsMonths = new Dictionary<string,int[]>();
         public Dictionary<string,long> RowsByArchive = new Dictionary<string,long>();
@@ -44,6 +45,22 @@ public static class IncidentWorkbook {
         }
         if (DateTime.TryParseExact(value,new[]{"dd/MM/yyyy","yyyy-MM-dd","dd/MM/yyyy HH:mm:ss","yyyy-MM-ddTHH:mm:ss"},CultureInfo.InvariantCulture,DateTimeStyles.None,out parsed)) return parsed.Date;
         return null;
+    }
+    public static int ParseMinute(string value,string period) {
+        string label=Normalize(period);
+        if(label.Contains("INCERT")||label.Contains("NAOINFORM")||label.Contains("INDETERMIN"))return -1;
+        if(String.IsNullOrWhiteSpace(value))return -1;
+        double numeric;int minute;
+        if(Double.TryParse(value,NumberStyles.Float,CultureInfo.InvariantCulture,out numeric)) {
+            if(Double.IsNaN(numeric)||Double.IsInfinity(numeric)||numeric<0||numeric>=1)return -1;
+            minute=Math.Min(1439,(int)Math.Floor(numeric*1440+1e-7));
+        } else {
+            TimeSpan time;
+            if(!TimeSpan.TryParseExact(value.Trim(),new[]{@"h\:mm",@"hh\:mm",@"h\:mm\:ss",@"hh\:mm\:ss"},CultureInfo.InvariantCulture,out time)||time.TotalMinutes<0||time.TotalMinutes>=1440)return -1;
+            minute=(int)time.TotalMinutes;
+        }
+        // A bare midnight may be a source placeholder; retain it only with a declared period.
+        return minute==0&&label==""?-1:minute;
     }
     static double[] Pair(object value) { var pair=(object[])value; return new[]{Convert.ToDouble(pair[0]),Convert.ToDouble(pair[1])}; }
     static List<District> ReadDistricts(string path,BuildReport report) {
@@ -146,16 +163,20 @@ public static class IncidentWorkbook {
                     string prefixKey=row[columns["CIDADE"]]+"|"+station+"|"+year,prefix;
                     if(!identityPrefixes.TryGetValue(prefixKey,out prefix)){prefix=Normalize(row[columns["CIDADE"]])+"|"+Normalize(station)+"|"+year+"|";identityPrefixes.Add(prefixKey,prefix);}
                     string identity=prefix+numberKey;
+                    string clock=columns.ContainsKey("HORA_OCORRENCIA_BO")?row[columns["HORA_OCORRENCIA_BO"]]:null;
+                    string period=columns.ContainsKey("DESCR_PERIODO")?row[columns["DESCR_PERIODO"]]:columns.ContainsKey("DESC_PERIODO")?row[columns["DESC_PERIODO"]]:null;
+                    int minute=ParseMinute(clock,period);ushort encodedTime=(ushort)(minute+1);
                     PointRecord existing;
                     if(records.TryGetValue(identity,out existing)) {
                         report.Duplicates++;existing.Archives|=(ushort)(1<<archive);
                         if(existing.Nature!=natureIndex){if(existing.ExtraNatures==null)existing.ExtraNatures=new List<ushort>();if(!existing.ExtraNatures.Contains((ushort)natureIndex))existing.ExtraNatures.Add((ushort)natureIndex);}
                         if(existing.Day!=day||Math.Abs(existing.Lat-lat)>10||Math.Abs(existing.Lon-lon)>10||existing.City!=city)existing.Conflict=true;
+                        if(!existing.TimeConflict&&encodedTime>0){if(existing.Time==0)existing.Time=encodedTime;else if(existing.Time!=encodedTime){existing.Time=0;existing.TimeConflict=true;}}
                         continue;
                     }
                     ushort district=0;
                     if(code=="3550308")for(int d=0;d<districts.Count;d++)if(Contains(districts[d],longitude,latitude)){district=(ushort)(d+1);break;}
-                    records.Add(identity,new PointRecord{Lat=lat,Lon=lon,Day=day,City=city,Nature=(ushort)natureIndex,Bairro=bairroIndex,District=district,Archives=(ushort)(1<<archive)});
+                    records.Add(identity,new PointRecord{Lat=lat,Lon=lon,Day=day,City=city,Nature=(ushort)natureIndex,Bairro=bairroIndex,District=district,Archives=(ushort)(1<<archive),Time=encodedTime});
                 }
             }
             report.RowsByArchive.Add(Path.GetFileName(paths[archive]),archiveRows);
@@ -178,7 +199,8 @@ public static class IncidentWorkbook {
                 var natures=new List<ushort>{record.Nature};if(record.ExtraNatures!=null)natures.AddRange(record.ExtraNatures);natures.Sort();
                 string setKey=String.Join(",",natures);ushort setId;
                 if(!natureSets.TryGetValue(setKey,out setId)){if(report.NatureSets.Count>=65535)throw new InvalidDataException("Nature set catalog overflow");setId=(ushort)report.NatureSets.Count;natureSets.Add(setKey,setId);report.NatureSets.Add(natures.ToArray());}
-                writer.Write(record.Lat);writer.Write(record.Lon);writer.Write(record.Day);writer.Write(record.City);writer.Write(setId);writer.Write(record.District);writer.Write(record.Bairro);writer.Write(record.Archives);writer.Write((ushort)0);
+                writer.Write(record.Lat);writer.Write(record.Lon);writer.Write(record.Day);writer.Write(record.City);writer.Write(setId);writer.Write(record.District);writer.Write(record.Bairro);writer.Write(record.Archives);writer.Write(record.Time);
+                if(record.Time>0)report.WithTime++;else report.WithoutTime++;if(record.TimeConflict)report.ConflictingTimeBOs++;
                 report.Points++;
             }
             foreach(var pair in streams) {
@@ -246,7 +268,7 @@ public static class IncidentWorkbook {
         using(var stream=new MemoryStream(bytes))using(var reader=new BinaryReader(stream))for(int i=0;i<bytes.Length/24;i++) {
             double lat=reader.ReadInt32()/1e6,lon=reader.ReadInt32()/1e6;int day=reader.ReadUInt16(),city=reader.ReadUInt16(),nature=reader.ReadUInt16(),district=reader.ReadUInt16();uint bairro=reader.ReadUInt32();int archive=reader.ReadUInt16(),reserved=reader.ReadUInt16();
             DateTime date=new DateTime(2022,1,1).AddDays(day);
-            if(!ValidCoordinate(lat,lon)||(date.Year-2022)*12+date.Month-1!=month||city>=cityCount||nature>=natureSetCount||bairro>=bairroCount||district>districtCount||archive<1||(archive&~archiveMask)!=0||reserved!=0)throw new InvalidDataException("Invalid point in "+path);
+            if(!ValidCoordinate(lat,lon)||(date.Year-2022)*12+date.Month-1!=month||city>=cityCount||nature>=natureSetCount||bairro>=bairroCount||district>districtCount||archive<1||(archive&~archiveMask)!=0||reserved>1440)throw new InvalidDataException("Invalid point in "+path);
         }
         return bytes.Length/24;
     }

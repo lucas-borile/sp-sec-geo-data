@@ -1,4 +1,4 @@
-param([string]$PageUri, [string]$Profile, [string]$ReportPath, [string]$ScreenshotPath, [int]$Width = 1440, [int]$Height = 1100, [switch]$LiveSmoke,[switch]$RequireVersionedAssets)
+param([string]$PageUri, [string]$Profile, [string]$ReportPath, [string]$ScreenshotPath, [int]$Width = 1440, [int]$Height = 1100, [switch]$LiveSmoke,[switch]$RequireVersionedAssets,[string]$ScenarioScript)
 $ErrorActionPreference = 'Stop'
 $edgePath = Join-Path ${env:ProgramFiles(x86)} 'Microsoft/Edge/Application/msedge.exe'
 $edgeArguments = @('--headless', '--disable-gpu', '--no-first-run', '--no-default-browser-check', '--disable-extensions', '--remote-debugging-port=0', "--user-data-dir=`"$Profile`"", 'about:blank')
@@ -95,6 +95,7 @@ new Promise((resolve, reject) => {
     if($LiveSmoke -and $RequireVersionedAssets){
         $expression=$expression.Replace("const E=SPExplorer;", "const entryAssets=[...document.querySelectorAll('script[defer][src],link[rel=stylesheet][href]')];if(!entryAssets.length||!entryAssets.every(asset=>/^[a-f0-9]{64}$/.test(new URL(asset.src||asset.href).searchParams.get('v')||'')))throw new Error('Unversioned entry assets can mix cached application versions.');const E=SPExplorer;")
     }
+    if($ScenarioScript){$expression=[IO.File]::ReadAllText((Resolve-Path -LiteralPath $ScenarioScript))}
     if($navigation.errorText){$expression='Promise.reject(new Error('+(("Navigation failed: "+$navigation.errorText) | ConvertTo-Json -Compress)+'))'}
     $result = Invoke-Cdp 'Runtime.evaluate' @{ expression = $expression; awaitPromise = $true; returnByValue = $true } -TimeoutSeconds 240
     if ($result.exceptionDetails) {

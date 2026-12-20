@@ -67,7 +67,16 @@ window.SPPointWorker = function () {
       (filter.bairro < 0 || view.getUint32(offset + 16, true) === filter.bairro) &&
       (filter.district < 0 || view.getUint16(offset + 14, true) === filter.district) &&
       (filter.category == null || filter.category < 0 || (categories[view.getUint16(offset+12,true)]||0) === filter.category) &&
-      (!allowed || allowed[view.getUint16(offset + 12, true)]) && inNeighborhood(view,offset,filter.neighborhood);
+      (!allowed || allowed[view.getUint16(offset + 12, true)]) && inNeighborhood(view,offset,filter.neighborhood) && inStreet(view,offset,filter.street);
+  }
+  function inStreet(view,offset,street){
+    if(!street)return true;
+    if(!spatial||!Array.isArray(street.path)||street.path.length<2||!(street.radius>0))return false;
+    const lat=view.getInt32(offset,true)/1e6,lon=view.getInt32(offset+4,true)/1e6,b=street.bbox;
+    if(!b||lon<b[0]||lat<b[1]||lon>b[2]||lat>b[3])return false;
+    const p=spatial.project(lat,lon),limit=street.radius**2;
+    for(let i=1;i<street.path.length;i++){const a=street.path[i-1],c=street.path[i],dx=c[0]-a[0],dy=c[1]-a[1],length=dx*dx+dy*dy,t=length?Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/length)):0;if((p[0]-a[0]-t*dx)**2+(p[1]-a[1]-t*dy)**2<=limit+1e-6)return true;}
+    return false;
   }
   function handle(message) {
     if(message.type==='geometry-test'){
@@ -111,9 +120,13 @@ window.SPPointWorker = function () {
     }
     if(message.type==='profile'){
       const filter=message.filter,reference=message.reference,allowed=filter.nature<0?null:natureSets.map(set=>set.some(nature=>filter.natures.includes(nature)));
-      const summary=()=>({total:0,categories:Array(colors.length).fill(0),natures:Array(natureCount).fill(0),monthly:[],missing:[],temporal:{weekday:Array(7).fill(0),day:Array(31).fill(0),month:Array(12).fill(0)}});
+      const summary=()=>({total:0,categories:Array(colors.length).fill(0),natures:Array(natureCount).fill(0),monthly:[],missing:[],temporal:{weekday:Array(7).fill(0),day:Array(31).fill(0),month:Array(12).fill(0)},...(message.includeHourly?{hourly:{known:0,unknown:0,counts:Array(24).fill(0),byNature:Array(natureCount).fill(null)}}:{})});
       const region=summary(),parent=reference?summary():null;
-      const add=(target,view,offset,month)=>{const set=view.getUint16(offset+12,true),category=categories[set]||0;target.total++;target.categories[category]++;month.count++;month.categories[category]++;for(const nature of natureGroups[set]||[])if(nature<target.natures.length)target.natures[nature]++;const [weekday,day,calendarMonth]=calendar(view.getUint16(offset+8,true));target.temporal.weekday[weekday]++;target.temporal.day[day]++;target.temporal.month[calendarMonth]++;};
+      const add=(target,view,offset,month)=>{const set=view.getUint16(offset+12,true),category=categories[set]||0;target.total++;target.categories[category]++;month.count++;month.categories[category]++;for(const nature of natureGroups[set]||[])if(nature<target.natures.length)target.natures[nature]++;const [weekday,day,calendarMonth]=calendar(view.getUint16(offset+8,true));target.temporal.weekday[weekday]++;target.temporal.day[day]++;target.temporal.month[calendarMonth]++;
+        if(target.hourly){const time=view.getUint16(offset+22,true),hour=time>0&&time<=1440?Math.floor((time-1)/60):-1;if(hour>=0){target.hourly.known++;target.hourly.counts[hour]++;}else target.hourly.unknown++;
+          for(const nature of natureGroups[set]||[]){if(nature>=natureCount)continue;let item=target.hourly.byNature[nature];if(!item)item=target.hourly.byNature[nature]={known:0,unknown:0,counts:Array(24).fill(0),months:[]};if(hour<0)item.unknown++;else{item.known++;item.counts[hour]++;if(item.months.at(-1)!==month.month)item.months.push(month.month);}}
+        }
+      };
       for(const month of filter.months){
         const currentMonth={month,count:0,categories:Array(colors.length).fill(0)};region.monthly.push(currentMonth);
         const referenceMonth=parent?{month,count:0,categories:Array(colors.length).fill(0)}:null;if(parent)parent.monthly.push(referenceMonth);

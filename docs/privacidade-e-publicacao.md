@@ -13,7 +13,9 @@ Revisão dos arquivos locais em 20/12/2026. Esta revisão técnica procura expos
 
 ## Ressalva: dados individuais de ocorrências
 
-O pacote do mapa **não deve ser descrito como anonimizado**. Conserva latitude/longitude com seis casas decimais, dia do fato, natureza e bairro de cada BO. A combinação desses campos pode permitir associar um evento a informações de outras fontes, inclusive quando o ponto corresponde a uma residência.
+O pacote do mapa **não deve ser descrito como anonimizado**. Conserva latitude/longitude com seis casas decimais, dia do fato, natureza e bairro de cada BO. A versão 2 também conserva o minuto local do fato quando utilizável (2.922.369 registros); não inclui identificador do BO, endereço textual completo, nome de pessoa ou contato. A combinação desses campos pode permitir associar um evento a informações de outras fontes, inclusive quando o ponto corresponde a uma residência.
+
+A integração de horários preservou exatamente os primeiros 22 bytes dos 4.086.487 registros, alterando apenas o campo antes reservado. Resultado: [auditoria da migração](results/incidents-time-upgrade.json). A análise de ruas consulta o traçado público no Overpass enviando apenas a posição clicada. Nenhum BO é enviado a esses serviços.
 
 `BAIRRO` é texto livre de origem. Foram encontradas 23 entradas com referência a residência ou à casa da vítima; parte pode ser nome de conjunto residencial, mas não há garantia de que todas sejam apenas topônimos. Não reproduzimos essas entradas neste relatório. Esse campo exige revisão de conteúdo; não deve ser tratado como um catálogo oficial de nomes inofensivos.
 

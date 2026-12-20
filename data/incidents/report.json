@@ -13,6 +13,9 @@
     "MonthCount":  58,
     "AfterCoverageBOs":  0,
     "InvalidStatisticsRows":  144,
+    "WithTime":  2922369,
+    "WithoutTime":  1164118,
+    "ConflictingTimeBOs":  7,
     "CoverageEnd":  "2026-10-31",
     "StatisticsMonths":  {
                              "SPDadosCriminais_2022.xlsx":  [

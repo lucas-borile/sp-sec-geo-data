@@ -8,13 +8,13 @@
 - Cache de seleção e orçamento de memória para meses, sem corte de dados ativos.
 - Comparação por porte e janela 2024–2025 com denominadores anuais compatíveis.
 - Distribuições por semana, dia do mês e mês do ano ajustadas pelos dias do calendário.
+- Horários do fato em esquema versionado, com cobertura explícita e preservação dos campos anteriores; perfil de trechos de rua com geometria OSM.
 - CSS organizado, configuração de edição, documentação e workflow de validação.
 
 ## Etapas que exigem preparação de dados
 
 | Etapa | Preparação e critério de aceitação |
 | --- | --- |
-| Horário | Importar `HORA_OCORRENCIA_BO` em esquema versionado, distinguindo hora conhecida, período aproximado e ignorado. Reconciliar contagens; não inventar horários. |
 | Cobertura por cidade/natureza/período | Contagens antes/depois de cada filtro na ingestão. Distinguir linhas e BOs únicos; não dividir pontos por estatísticas de outro universo. |
 | Correspondência de bairros | Tabela versionada de aliases e associações revisadas com polígonos oficiais. Marcar ambiguidade; não fundir nomes semelhantes automaticamente. |
 | População de bairros | Unidades censitárias compatíveis com os limites. Explicitar referência e incerteza em rateios; não reutilizar população municipal como denominador local. |

@@ -14,12 +14,15 @@ O mapa de ruas usa internet. Dados, análises e limites são locais. Abrir por a
 - Pontos por categoria, heatmap e grade fixa com contagens exatas.
 - Perfil, composição, frequência e comparação com o município/estado e período anterior equivalente.
 - Distribuições por dia da semana, dia do mês e mês do ano, normalizadas pelos dias elegíveis.
+- Trechos de rua: composição dos crimes, faixas horárias, dia da semana e comparação com o mesmo período do ano anterior.
 - Ranking municipal com filtros por porte e janela anual ou 2024–2025. Índice relativo com pesos ajustáveis, inicialmente 50% letal e 50% patrimonial.
 - Ranking de bairros por BOs localizados, composição e média diária. Sem população local, não representa taxa de segurança.
 - Comparação de cidades, correlações, concentração e persistência espacial, CSV com procedência.
 - Link compartilhável com território, período, filtros, ranking, camadas e enquadramento. Use o botão de copiar link no cabeçalho.
 
 Navegação: **Resumo**, **Ranking**, **Comparar** e **Filtros**. A barra inferior escolhe ano/meses e alterna entre pontos, mapa de calor e contagem por áreas. Clique em um tipo na composição para filtrar; remova o filtro pelo botão visível. No celular, o cartão recolhe ao selecionar um lugar; **Ver bairros** abre a seleção local. Ferramentas detalhadas ficam em **Mais análises**.
+
+Para analisar uma rua, aproxime o mapa, ative **Rua** e clique no trecho. O mapa destaca até 500 m de via e considera BOs até 40 m para cada lado. A consulta usa o período e o tipo de crime selecionados. Alterar esses filtros fecha o cartão; selecione novamente para recalcular. Identificar a rua requer internet. Critérios e limites: [perfil de rua](docs/perfil-de-rua.md).
 
 ## Dados
 
@@ -28,6 +31,7 @@ Navegação: **Resumo**, **Ranking**, **Comparar** e **Filtros**. A barra inferi
 | Municípios e malha | 645 municípios; IBGE |
 | Indicadores municipais de segurança | 2024 e 2025 completos; SSP-SP; população estimada do mesmo ano |
 | BOs localizados | 4.086.487 registros únicos; jan/2022–out/2026; 2026 parcial |
+| Horário do fato | 2.922.369 BOs com horário utilizável; ausentes e incertos permanecem sem horário |
 | Bairros IBGE | 2.170 polígonos em 58 municípios; referência 2022 |
 | Distritos | 96 na capital; GeoSampa |
 | Bandeiras municipais | 616 imagens locais; autoria e licença por arquivo |
@@ -47,6 +51,7 @@ Fontes, hashes, versões e critérios estão nos manifestos em `data/` e em [fon
 | `incident-loader.js`, `worker-client.js` | Carregamento, cache, retenção de meses, solicitações e falhas |
 | `incident-worker.js` | Filtragem, agregação e rasterização fora da interface |
 | `profile-panel.js`, `general-ranking-ui.js`, `spatial-study-ui.js` | Ferramentas de análise |
+| `street-core.js`, `street-data.js`, `street-ui.js` | Geometria de trechos, consulta de vias e perfil histórico no mapa |
 | `analysis-core.js`, `indicator-catalog.js`, `temporal-core.js` | Cálculos e definições |
 | `csv.js` | Exportação uniforme e proteção de texto contra fórmulas |
 | `tests/explorer-browser.js` | Suíte carregada apenas em modo de teste |
@@ -92,4 +97,4 @@ Repositório planejado: `lucas-borile/sp-sec-geo-data`. Preparação, criação 
 
 O pacote estático para GitHub Pages é gerado por `scripts/build-pages.ps1`; o workflow `Pages` publica após a validação de um push em `main`. Anos disponíveis e textos de cobertura vêm dos metadados em `dataset-config.js`. [Auditoria de publicação e compatibilidade](docs/auditoria-publicacao-pages.md).
 
-População por bairro, renda, educação, trabalho, policiamento e aluguel ainda não foram integrados. Horário requer uma nova versão do pacote de BOs. Próximas etapas: [evolução](docs/evolucao.md).
+População por bairro, renda, educação, trabalho, policiamento e aluguel ainda não foram integrados. Próximas etapas: [evolução](docs/evolucao.md).

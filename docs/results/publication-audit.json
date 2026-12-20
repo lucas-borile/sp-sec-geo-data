@@ -1,9 +1,9 @@
 {
     "status":  "no_credential_or_direct_identifier_pattern_found",
-    "executedAt":  "2026-12-20T16:15:37.6723912Z",
-    "candidateFiles":  851,
-    "textFilesScanned":  290,
-    "pointWrappers":  58,
+    "executedAt":  "2026-12-20T21:49:53.1554040Z",
+    "candidateFiles":  920,
+    "textFilesScanned":  359,
+    "pointWrappers":  116,
     "svgEmbeddedImages":  2,
     "gitMetadataPresent":  true,
     "gitHistoryReviewed":  false,

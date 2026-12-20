@@ -2,6 +2,10 @@
     "status":  "passed",
     "points":  4086487,
     "checks":  [
+                   "Excel times and textual local clocks preserve the occurrence minute",
+                   "Uncertain, invalid and unqualified midnight times stay unknown",
+                   "Known times use the former reserved field without changing record count",
+                   "The serialized minute is stored at byte 22 with zero reserved for unknown",
                    "Both workbook schemas and Excel/ISO occurrence dates are supported",
                    "Repeated BO natures are combined, not plotted twice",
                    "Distinct BOs at identical coordinates are preserved",
@@ -13,8 +17,10 @@
                    "2026 coverage ends at observed statistical month, before coordinate filters",
                    "Unpublished future months are absent rather than fabricated zeros",
                    "New source archive bits remain traceable in the binary",
+                   "Renamed period column preserves real midnight and excludes uncertain or conflicting clocks",
                    "All production months have valid dates, coordinates, catalog references and hashes",
-                   "Source rows and unique BO exclusions reconcile"
+                   "Source rows and unique BO exclusions reconcile",
+                   "Published hourly coverage reconciles with unique BOs and producer report"
                ],
-    "executedAt":  "2026-12-20T16:01:28.8622357Z"
+    "executedAt":  "2026-12-20T21:33:08.2106743Z"
 }

@@ -1,0 +1,15 @@
+{
+    "status":  "passed",
+    "executedAt":  "2026-12-20T21:40:44.6193536Z",
+    "previousBuild":  "20261218T025045912",
+    "currentBuild":  "20261220T193954923",
+    "records":  4086487,
+    "withTime":  2922369,
+    "withoutTime":  1164118,
+    "first22BytesUnchanged":  true,
+    "checks":  [
+                   "Every record retains its exact previous coordinates, day, municipality, nature set, district, bairro and source archive mask.",
+                   "Only the former reserved uint16 field is populated with local clock minutes.",
+                   "Hourly coverage matches the manifest."
+               ]
+}

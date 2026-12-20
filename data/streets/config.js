@@ -1,0 +1,1 @@
+window.SP_STREET_CONFIG={endpoints:[{name:'VK Maps Overpass',url:'https://maps.vk.com/osm/tools/overpass/api/interpreter'},{name:'Private.coffee Overpass',url:'https://overpass.private.coffee/api/interpreter'}],queryRadius:350,segmentLength:500,corridorRadius:40,minZoom:15};

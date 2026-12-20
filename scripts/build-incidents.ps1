@@ -56,7 +56,8 @@ $latestYear=([datetime]$report.CoverageEnd).Year
 $latestSource=$sources | Where-Object {$_.file -eq "raw/SPDadosCriminais_$latestYear.xlsx"}
 $manifest=[ordered]@{
     producer='SSP-SP';page='https://www.ssp.sp.gov.br/estatistica/consultas';startDate='2022-01-01';endDate=$report.CoverageEnd;buildId=$buildId
-    dateField='DATA_OCORRENCIA_BO';geographyField='CD_IBGE';archives=$years
+    dateField='DATA_OCORRENCIA_BO';geographyField='CD_IBGE';archives=$years;recordVersion=2
+    timeField='HORA_OCORRENCIA_BO';timePolicy='Minuto local publicado, sem conversão de fuso. Período incerto, hora inválida, meia-noite sem período declarado e horários conflitantes do mesmo BO ficam sem horário. Não usamos horário do registro como substituto.'
     latestYear=$latestYear;latestYearPartial=[bool]$latestSource.partial;monthCount=$report.MonthCount
     coverageBasis='Último mês encontrado em MES_ESTATISTICA e ANO_ESTATISTICA, antes dos filtros de localização; não inferido apenas a partir dos pontos. Não certifica a completude da publicação.'
     record='Um BO por cidade/unidade elaboradora/ano/número, com naturezas combinadas em catálogo. Coordenadas e data conflitantes excluem o BO.'
@@ -64,8 +65,8 @@ $manifest=[ordered]@{
     location='Somente coordenadas publicadas, não nulas, não zero e dentro da caixa aproximada de SP: lat -25.4..-19.7, lon -53.2..-44.0. Sem geocodificação de coordenadas omitidas.'
     bairro='Nome informado no BO, normalizado por município para filtro textual; não é limite oficial.'
     districts='96 distritos da capital, GeoSampa, limites atuais da coleta; associação espacial retrospectiva. Não são bairros.'
-    binary='24 bytes little-endian: int32 latitude*1e6, int32 longitude*1e6, uint16 dias desde 2022-01-01, uint16 município, uint16 conjunto naturezas, uint16 distrito (1-based;0 ausente), uint32 bairro, uint16 máscara arquivos, uint16 reservado.'
-    sources=$sources;statistics=@{rows=$report.Rows;points=$report.Points;duplicates=$report.Duplicates;conflictingBOs=$report.Conflicts;afterCoverageBOs=$report.AfterCoverageBOs;invalidStatisticsRows=$report.InvalidStatisticsRows;missingIdentity=$report.MissingIdentity;invalidDate=$report.InvalidDate;outsidePeriod=$report.OutsidePeriod;missingLocation=$report.MissingLocation;outsideBounds=$report.OutsideBounds;invalidMunicipality=$report.InvalidMunicipality};chunks=$chunks
+    binary='24 bytes little-endian: int32 latitude*1e6, int32 longitude*1e6, uint16 dias desde 2022-01-01, uint16 município, uint16 conjunto naturezas, uint16 distrito (1-based;0 ausente), uint32 bairro, uint16 máscara arquivos, uint16 minuto local+1 (1..1440;0 ausente/incerto/conflitante). Pacotes antigos usam zero neste campo.'
+    sources=$sources;statistics=@{rows=$report.Rows;points=$report.Points;withTime=$report.WithTime;withoutTime=$report.WithoutTime;conflictingTimeBOs=$report.ConflictingTimeBOs;duplicates=$report.Duplicates;conflictingBOs=$report.Conflicts;afterCoverageBOs=$report.AfterCoverageBOs;invalidStatisticsRows=$report.InvalidStatisticsRows;missingIdentity=$report.MissingIdentity;invalidDate=$report.InvalidDate;outsidePeriod=$report.OutsidePeriod;missingLocation=$report.MissingLocation;outsideBounds=$report.OutsideBounds;invalidMunicipality=$report.InvalidMunicipality};chunks=$chunks
 }
 $bundle=[ordered]@{cities=$cities;natures=$report.Natures;natureSets=$report.NatureSets;bairros=$report.Bairros;districts=$report.Districts;metadata=$manifest}
 # Each build has its own point files. Switch the index only after the complete package exists.

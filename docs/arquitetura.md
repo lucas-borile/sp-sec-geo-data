@@ -22,9 +22,13 @@ Arquivos em diretórios com `buildId` recebem cache longo no servidor local. Cat
 
 ## Consultas compartilháveis
 
+A seleção temporária de rua não entra no link compartilhável. `street-data.js` consulta geometria OSM por clique, com cache em memória e cancelamento; `street-core.js` delimita o corredor; `street-ui.js` pede o perfil ao mesmo worker dos demais painéis. Apenas as coordenadas do clique são enviadas ao provedor cartográfico. BOs e cálculos permanecem no navegador.
+
 `SPQuery` serializa IDs, meses, filtros, parâmetros municipais, ranking, cidades comparadas, regiões salvas, visualização e camadas no fragmento `#q=`, versão `v:1`. Não serializa geometrias nem BOs. Restauração valida período e controles disponíveis. O mesmo link em um snapshot futuro pode produzir valores revisados; a versão dos dados permanece no manifesto.
 
 ## Testes
+
+O pacote de ocorrências mantém registros de 24 bytes. Na versão 2, o `uint16` antes reservado, no offset 22, armazena o minuto local do fato mais um (1–1440). Zero significa horário desconhecido, inclusive nos pacotes antigos. Os primeiros 22 bytes não mudam; a auditoria `scripts/audit-time-upgrade.ps1` compara todos os registros das duas versões. As regras de leitura estão em [perfil de rua](perfil-de-rua.md).
 
 `tests/explorer-browser.js` só é carregado por queries explícitas de teste. Recebe adaptadores de leitura para estado dinâmico e fica fora do código principal da interface.
 
