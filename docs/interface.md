@@ -17,6 +17,8 @@ Resumo apresenta os crimes mais frequentes e a evolução. Ranking começa por c
 
 Fonte, cobertura, denominadores e limitações permanecem acessíveis. O índice municipal e a quantidade de BOs por bairro continuam conceitos distintos. Esta alteração não muda os cálculos nem os dados de origem.
 
+Passar o cursor sobre uma bandeira do ranking abre uma prévia ampliada com o nome do município e os créditos. A prévia também aparece ao focar a cidade pelo teclado, cabe na janela e fecha ao sair, trocar de ferramenta ou atualizar a tabela. Nas linhas de bairros, a bandeira continua identificando o município. Ela compartilha a regra de um único helper com os cards do mapa.
+
 ## Celular e acessibilidade
 
 O cartão de local recolhe ao escolher cidade ou bairro, deixando a região visível. Ver bairros/Ver resumo expande o conteúdo; Recolher retorna ao mapa. O enquadramento considera os controles que ocupam a janela. Com uma análise aberta, a navegação da própria ferramenta substitui a navegação repetida do cabeçalho.

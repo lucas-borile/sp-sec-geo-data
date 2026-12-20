@@ -44,6 +44,7 @@ try {
     # Exercise local application assets without automated requests to the public tile service.
     Invoke-Cdp 'Network.enable' | Out-Null
     Invoke-Cdp 'Network.setBlockedURLs' @{urls=@('https://tile.openstreetmap.org/*')} | Out-Null
+    Invoke-Cdp 'Emulation.setFocusEmulationEnabled' @{enabled=$true} | Out-Null
     Invoke-Cdp 'Page.addScriptToEvaluateOnNewDocument' @{source="window.__smokeErrors=[];window.addEventListener('error',e=>{if(e.message)window.__smokeErrors.push(e.message)});window.addEventListener('unhandledrejection',e=>window.__smokeErrors.push(String(e.reason)));"} | Out-Null
     Invoke-Cdp 'Emulation.setDeviceMetricsOverride' @{ width = $Width; height = $Height; deviceScaleFactor = 1; mobile = ($Width -lt 680) } | Out-Null
     $navigation=Invoke-Cdp 'Page.navigate' @{ url = $PageUri }

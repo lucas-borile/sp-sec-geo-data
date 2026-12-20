@@ -12,8 +12,10 @@ window.SPMapScene = function (options) {
     previous.forEach(layer=>layer.remove());
   }
   // Leaflet coordinates popups, but hover tooltips can otherwise remain on several layers.
-  map.on('tooltipopen',event=>closeHelpers(event.tooltip));
-  map.on('popupopen',event=>closeHelpers(event.popup));
+  map.on('tooltipopen popupopen',event=>{
+    closeHelpers(event.tooltip||event.popup);
+    window.dispatchEvent(new Event('sp:map-helper-open'));
+  });
   map.on('tooltipclose popupclose',event=>{
     const helper=event.tooltip||event.popup;
     // Closed Leaflet overlays normally leave fading nodes behind for 200 ms.

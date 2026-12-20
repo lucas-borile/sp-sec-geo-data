@@ -8,6 +8,34 @@
   const cities=new Map(D.municipalities.map(c=>[String(c.id),c]));
   const settings=SPState.create('ranking',{level:'cities',year:String(SPDatasetConfig.latestYear),city:'',metric:'score',population:'0',search:'',order:'safer'}).value;
   let page=0,listed=[],report=null,cacheKey=null,pending=false,version=0,promise=Promise.resolve(),error=null,lastRendered=null,annualCache=null;
+  const flagPreview=node('div');flagPreview.id='flag-preview';flagPreview.className='flag-preview';flagPreview.setAttribute('role','tooltip');flagPreview.hidden=true;document.body.append(flagPreview);
+  let previewTarget=null,previewButton=null,previewButtonTitle='';
+  function hideFlagPreview(){
+    flagPreview.hidden=true;previewTarget=null;
+    if(previewButton){previewButton.title=previewButtonTitle;if(previewButton.getAttribute('aria-describedby')===flagPreview.id)previewButton.removeAttribute('aria-describedby');}
+    previewButton=null;flagPreview.replaceChildren();
+  }
+  function positionFlagPreview(event){
+    if(!previewTarget||flagPreview.hidden)return;
+    const anchor=previewTarget.getBoundingClientRect(),width=flagPreview.offsetWidth,height=flagPreview.offsetHeight;
+    const x=Number.isFinite(event?.clientX)?event.clientX:anchor.right,y=Number.isFinite(event?.clientY)?event.clientY:anchor.top;
+    const left=x+16+width>innerWidth-12?x-width-16:x+16,top=y+16+height>innerHeight-12?y-height-16:y+16;
+    flagPreview.style.left=Math.max(12,Math.min(left,innerWidth-width-12))+'px';flagPreview.style.top=Math.max(12,Math.min(top,innerHeight-height-12))+'px';
+  }
+  function showFlagPreview(image,name,asset,event){
+    if(!image.isConnected||!image.getClientRects().length)return;
+    if(previewTarget===image&&!flagPreview.hidden){positionFlagPreview(event);return;}
+    hideFlagPreview();E.closeHelpers();previewTarget=image;previewButton=image.closest('button');
+    if(previewButton){previewButtonTitle=previewButton.title;previewButton.title='';previewButton.setAttribute('aria-describedby',flagPreview.id);}
+    const large=node('img');large.src=image.src;large.alt=image.alt;
+    large.onerror=()=>{if(previewTarget===image)hideFlagPreview();};
+    flagPreview.replaceChildren(node('strong',name),large,node('small',[asset.source?.autor,asset.source?.licenca].filter(Boolean).join(' · ')));
+    flagPreview.hidden=false;positionFlagPreview(event);
+  }
+  for(const event of ['sp:map-helper-open','sp:selection-start','sp:tab-change','sp:drawer-change','sp:region-change','resize','blur'])window.addEventListener(event,hideFlagPreview);
+  window.addEventListener('scroll',()=>{if(previewButton&&document.activeElement===previewButton)positionFlagPreview();else hideFlagPreview();},{capture:true,passive:true});
+  window.addEventListener('keydown',event=>{if(event.key==='Escape')hideFlagPreview();});
+  E.map.on('movestart',hideFlagPreview);
   const pageSize=40;
   for(const c of [...cities.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR'))){const opt=node('option',c.name);opt.value=c.id;$('ranking-city').append(opt);}
   const isLocal=()=>settings.level==='neighborhoods';
@@ -30,12 +58,16 @@
     $('ranking-metric').replaceChildren(...choices.map(([value,label])=>{const o=node('option',label);o.value=value;return o;}));
     $('ranking-order').value='safer';syncControls();refresh();
   }
-  function flag(id,name){
+  function flag(id,name,button){
     const asset=window.SP_FLAGS?.municipalities[id];
     if(!asset?.file){const fallback=node('span',id);fallback.className='ranking-flag-missing';fallback.title='Bandeira indisponível · código IBGE';return fallback;}
     const image=node('img');image.src='data/flags/'+asset.file;image.alt='Bandeira de '+name;image.className='ranking-flag';image.loading='lazy';image.width=30;image.height=21;
-    image.title=`${asset.source.autor} · ${asset.source.licenca}`;
-    image.onerror=()=>{const fallback=node('span',id);fallback.className='ranking-flag-missing';fallback.title='Bandeira indisponível · código IBGE';image.replaceWith(fallback);};return image;
+    image.addEventListener('mouseenter',event=>showFlagPreview(image,name,asset,event));
+    image.addEventListener('mousemove',event=>{if(previewTarget===image)positionFlagPreview(event);});
+    image.addEventListener('mouseleave',()=>{if(previewTarget===image&&document.activeElement!==button)hideFlagPreview();});
+    button.addEventListener('focus',()=>showFlagPreview(image,name,asset));
+    button.addEventListener('blur',()=>{if(previewTarget===image&&!image.matches(':hover'))hideFlagPreview();});
+    image.onerror=()=>{if(previewTarget===image)hideFlagPreview();const fallback=node('span',id);fallback.className='ranking-flag-missing';fallback.title='Bandeira indisponível · código IBGE';image.replaceWith(fallback);};return image;
   }
   function annualRows(){
     const key=metric(),year=settings.year,weight=E.state().weight;
@@ -50,7 +82,7 @@
   }
   function renderIdentity(){return JSON.stringify([settings.level,metric(),settings.city,settings.year,settings.population,settings.search,settings.order,E.state().weight,isLocal()?cacheKey:null,page]);}
   function renderCached(){if(E.rankingVisible())$('analysis-reference').textContent=isLocal()?'Bairros · período do mapa':`Cidades · ${settings.year}`;if(lastRendered!==renderIdentity())render();}
-  function clearPending(text){lastRendered=null;$('ranking-body').replaceChildren();$('ranking-flag-credits').replaceChildren();$('ranking-note').textContent=text;$('ranking-export').disabled=true;$('ranking-previous').disabled=true;$('ranking-next').disabled=true;$('ranking-page').textContent='';}
+  function clearPending(text){hideFlagPreview();lastRendered=null;$('ranking-body').replaceChildren();$('ranking-flag-credits').replaceChildren();$('ranking-note').textContent=text;$('ranking-export').disabled=true;$('ranking-previous').disabled=true;$('ranking-next').disabled=true;$('ranking-page').textContent='';}
   function refresh(){
     if(!isLocal()){renderCached();return;}
     const key=signature();
@@ -81,6 +113,7 @@
     }catch(e){$('ranking-note').textContent=e.message;}
   }
   function render(){
+    hideFlagPreview();
     const local=isLocal(),key=metric(),higher=local||key==='score',inverse=settings.order==='riskier';
     $('ranking-view').setAttribute('aria-busy','false');
     $('ranking-order').options[0].textContent=local?'Mais registros primeiro':key==='score'?'Maior índice primeiro':'Menor taxa primeiro';
@@ -94,7 +127,7 @@
     for(const row of visible){
       const tr=node('tr'),place=node('td'),button=node('button'),names=node('span'),name=node('strong',row.name),subtitle=node('small',local?row.cityName:`${fmt(row.population)} hab.`);
       button.className='ranking-place-button';button.title=local?'Ver bairro no mapa':'Ver bairros de '+row.name;
-      names.append(name,subtitle);button.append(flag(row.id,row.cityName||row.name),names);button.onclick=()=>open(row);place.append(button);
+      names.append(name,subtitle);button.append(flag(row.id,row.cityName||row.name,button),names);button.onclick=()=>open(row);place.append(button);
       const value=node('td',fmt(row.value,local?0:key==='score'?2:1));value.className='ranking-value';
       if(local){const daily=node('small',fmt(row.count/C.periodDays(E.studyFilter().months[0],E.studyFilter().months.at(-1)),2)+'/dia');daily.className='ranking-daily';value.append(daily);value.title='Média diária de todos os BOs dos filtros selecionados';
         const bar=node('div');bar.className='ranking-composition';bar.setAttribute('role','img');bar.setAttribute('aria-label',row.categories.map((n,i)=>`${C.labels[i]}: ${n}`).join('; '));
